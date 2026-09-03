@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc for="nGn/binary-clock/binary-clock.js">
+  <lane>prototype</lane>
+  <kind>ngn-expression</kind>
+  <github sha="b63bfb2cc91ad5a26dbff2c58ef0e3f470b55cda"/>
+  <provenance repo="github.com/Professor-Codephreak/BinaryClock" license="BANKON" form="custom-element"/>
+  <cleanroom>
+    <changed>Google Fonts CDN injection removed (ensureFontLoaded is a no-op); font stack falls back to the DeltaVerse mono chain.</changed>
+    <unchanged>Everything else — the element, its shadow DOM, its persistence and its numeral systems are upstream's.</unchanged>
+  </cleanroom>
+  <migration target="none" status="prototype">
+    <how>Stays JS; it is a framework-agnostic custom element and has no private or financial surface.</how>
+    <why>nGn substrate expression — visual prototyping lane.</why>
+  </migration>
+</doc>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc for="engine/ngn/periphery-menus.js">
+  <lane>prototype</lane>
+  <kind>ngn-render-core</kind>
+  <github sha="814a3cffecd2cc6b5de4c2330a8225516a029833"/>
+  <migration target="none" status="prototype">
+    <how>Stays JS; promote to .ts only if it begins handling private/financial data.</how>
+    <why>nGn substrate expression — visual prototyping lane.</why>
+  </migration>
+</doc>

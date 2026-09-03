@@ -1,0 +1,42 @@
+{
+  "name": "DeltaVerse three.js machine",
+  "policy": "Clean-room: vendored, minified, NO CDN. Lean core stays ≤10MB (lean and mean, the nodejs way); the ENGINE is a priority and MAY exceed 10MB (up to ~1GB), modular and chunked to Lighthouse permanent storage (5GB lifetime). Tiers load on demand; nothing here is in the lean first-load core. Delivery: the public IPFS app stays lean; the FULL engine ships in the Tauri2 client dapp (native, wallet-gated handheld).",
+  "tiers": {
+    "webgl": {
+      "role": "baseline raster renderer — broadest support, the zero-config floor for 3D",
+      "status": "vendored",
+      "entry": "build/three.module.min.js",
+      "deps": ["build/three.core.min.js"],
+      "revision": "legacy (pre-WebGPU); self-contained world — its own consumers (gallery-room, bubbleroom, point-lab) are unaffected by newer tiers"
+    },
+    "webgpu": {
+      "role": "GPU renderer + compute via TSL nodes — modern path, the performance/compute tier",
+      "status": "vendored",
+      "entry": "build/three.webgpu.min.js",
+      "extras": ["build/three.tsl.min.js"],
+      "revision": "r0.182 (standalone bundle; carries its own core, independent of the webgl tier)"
+    },
+    "webcpu": {
+      "role": "CPU fallback / software path when neither WebGPU nor WebGL is available",
+      "status": "fallback",
+      "note": "WebGPURenderer auto-falls back to WebGL; the pure-zero-GPU floor is the nGn 2D-canvas expression layer (e.g. engine/ngn/gutoe-4d.js, blockchain-substrate.js) — interaction + motion with no GPU at all."
+    }
+  },
+  "addons": {
+    "controls": ["addons/controls/OrbitControls.js"],
+    "environments": ["addons/environments/RoomEnvironment.js"],
+    "webxr": ["addons/webxr/VRButton.js", "addons/webxr/XRButton.js"]
+  },
+  "effects": {
+    "catalogue": "../../engine/ngn/threejs-themes.json",
+    "status": "576 examples inventoried; 394 themeable; 12 theme-extracted; 0 vendored-effect mounts yet",
+    "goal": "ALL three.js effects · motion effects · interaction effects — vendored as self-contained nGn mounts + theme entries, chunked to Lighthouse"
+  },
+  "delivery": {
+    "lean_app": "public IPFS app ≤10MB (first-load core)",
+    "engine": "modular tiers chunked to Lighthouse (5GB lifetime, permanent)",
+    "client": "Tauri2 client dapp ships the full engine (native, wallet-gated)",
+    "retrieval": "incentivized gateways — pinning/serving paid via the x402 / login333 layer"
+  },
+  "loader": "machine.mjs"
+}

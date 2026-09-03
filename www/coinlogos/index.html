@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>coinlogos — the DeltaVerse coin-logo collection</title>
+<meta name="description" content="The complete openly-licensed coin & chain logo collection held by DeltaVerse: 45k manifest records, 23.6k local images across 600+ chains (trustwallet/assets, web3icons, cosmos chain-registry, MetaMask contract-metadata, spothq, ethereum-lists). Browse by chain, ticker or contract; every file served with its source and license.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://deltaverse.pythai.net/coinlogos/">
+<style>
+  :root { --bg:#050810; --ink:#e6edf3; --dim:#8b95a7; --line:#1e2636; --accent:#56CCF2; --gold:#ffd166; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.5; }
+  .wrap { max-width:1180px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:2rem; font-weight:800; letter-spacing:-.01em; } h1 span { color:var(--accent); }
+  .lede { color:var(--dim); max-width:760px; margin:8px 0 18px; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 22px; }
+  .stat { border:1px solid var(--line); border-radius:12px; padding:10px 14px; min-width:130px; background:rgba(27,31,35,.6); }
+  .stat b { display:block; font-size:1.3rem; color:var(--accent); font-family:ui-monospace,monospace; } .stat span { font-size:.72rem; color:var(--dim); text-transform:uppercase; letter-spacing:.06em; }
+  .bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  input, select { padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:rgba(0,0,0,.45); color:#fff; font-size:.95rem; font-family:inherit; }
+  input { flex:1; min-width:240px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:12px 10px; text-align:center; background:rgba(27,31,35,.55); transition:border-color .2s, transform .2s; }
+  .card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .card img { width:56px; height:56px; object-fit:contain; border-radius:50%; background:#0b0f19; box-shadow:0 0 0 2px rgba(86,204,242,.25), 0 8px 18px rgba(0,0,0,.5); }
+  .card .s { font-weight:700; margin-top:8px; font-family:ui-monospace,monospace; } .card .n { font-size:.72rem; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .card a { color:inherit; text-decoration:none; display:block; }
+  .more { text-align:center; margin:18px 0; color:var(--dim); font-size:.85rem; }
+  .foot { margin-top:34px; color:var(--dim); font-size:.8rem; border-top:1px solid var(--line); padding-top:16px; } .foot a { color:var(--accent); text-decoration:none; }
+  .foot code { font-family:ui-monospace,monospace; color:var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span>coinlogos</span> — the collection, complete</h1>
+  <p class="lede">Every openly-licensed coin and chain mark DeltaVerse holds, in one place: chain-native logos, ticker marks and contract-keyed token logos, each served with its source and license. This is the set the <a href="/chainmarketcap.html" style="color:var(--accent)">chainmarketcap</a> orbit wears. Not pruned — the whole harvest.</p>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="search ticker, chain name, CAIP-2 (eip155:1), contract…" autocomplete="off">
+    <select id="kind"><option value="chains">chain natives</option><option value="symbols">tickers</option><option value="all">everything (caip19)</option></select>
+    <span id="count" style="color:var(--dim);font-size:.85rem"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="more" id="more"></div>
+  <div class="foot">
+    Sources + licenses: <a href="/coinlogos/SOURCES.md">SOURCES.md</a> · harvest <a href="/coinlogos/report.md">report.md</a> · the manifest <a href="/coinlogos/manifest.ndjson">manifest.ndjson</a> (45k records, NDJSON) · resolver <a href="/coinlogos/resolve.py">resolve.py</a> · indexes <code>/coinlogos/index/chains.json</code> · <code>symbols.json</code> · <code>caip19.json</code>.<br>
+    Trademark note: an open repo license permits redistributing the file; each logo remains the mark of the project it represents. Nothing from CoinGecko or CoinMarketCap is mirrored here.
+  </div>
+</div>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const PAGE = 120; let items = [], shown = 0, kind = 'chains';
+  const stats = await fetch('/coinlogos/index/stats.json').then(r => r.json()).catch(() => null);
+  if (stats) $('stats').innerHTML = [['manifest records', stats.manifest_records], ['local images', stats.local_images], ['chain natives', stats.chain_natives], ['tickers', stats.symbols], ['chains (dirs)', Object.keys(stats.by_kind || {}).length + ' families']].map(([l, v]) => `<div class="stat"><b>${typeof v === 'number' ? v.toLocaleString() : v}</b><span>${l}</span></div>`).join('');
+  const data = { chains: null, symbols: null, all: null };
+  async function load(k) {
+    if (data[k]) return data[k];
+    if (k === 'chains') { const j = await fetch('/coinlogos/index/chains.json').then(r => r.json()); data.chains = Object.entries(j.chains).map(([c2, e]) => ({ key: c2, sym: e.symbol || '', name: e.name || c2, path: e.path })); }
+    else if (k === 'symbols') { const j = await fetch('/coinlogos/index/symbols.json').then(r => r.json()); data.symbols = Object.entries(j.symbols).map(([s, p]) => ({ key: s, sym: s, name: p.split('/')[3] || '', path: p })); }
+    else { const j = await fetch('/coinlogos/index/caip19.json').then(r => r.json()); data.all = Object.entries(j.keys).map(([k2, p]) => ({ key: k2, sym: (k2.split('/').pop() || '').slice(0, 14), name: k2.split('/')[0], path: p })); }
+    return data[k];
+  }
+  function render(reset) {
+    if (reset) { $('grid').innerHTML = ''; shown = 0; }
+    const q = $('q').value.trim().toLowerCase();
+    const list = q ? items.filter(i => i.key.toLowerCase().includes(q) || i.sym.toLowerCase().includes(q) || i.name.toLowerCase().includes(q)) : items;
+    const slice = list.slice(shown, shown + PAGE);
+    $('grid').insertAdjacentHTML('beforeend', slice.map(i => `<div class="card"><a href="${i.path}" target="_blank" rel="noopener"><img loading="lazy" src="${i.path}" alt="${i.sym || i.name}" onerror="this.style.opacity=.2"><div class="s">${i.sym || '—'}</div><div class="n" title="${i.key}">${i.name}</div></a></div>`).join(''));
+    shown += slice.length; $('count').textContent = list.length.toLocaleString() + ' shown of ' + items.length.toLocaleString();
+    $('more').textContent = shown < list.length ? 'scroll for more…' : '';
+  }
+  async function reload() { kind = $('kind').value; items = await load(kind); items.sort((a, b) => (a.sym || a.name).localeCompare(b.sym || b.name)); render(true); }
+  $('kind').addEventListener('change', reload); $('q').addEventListener('input', () => render(true));
+  addEventListener('scroll', () => { if (innerHeight + scrollY > document.body.offsetHeight - 600) render(false); }, { passive: true });
+  reload();
+})();
+</script>
+</body>
+</html>

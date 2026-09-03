@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc for="nGn/ultimate-input/ultimate-input.js">
+  <lane>prototype</lane>
+  <kind>ngn-expression</kind>
+  <github sha="735d85689891bb00a058f79c816119b488c3ce1b"/>
+  <provenance repo="github.com/Professor-Codephreak/ultimate-input-field" license="MIT" form="react-component"/>
+  <cleanroom>
+    <changed>React component rewritten as a zero-dep custom element; four edge docks became the nine periphery stations; no CDN; document event contract added; terminal transcript + history added.</changed>
+    <unchanged>The behaviour: drag, resize from any corner, dock, text/terminal modes, glass + glow, persistence.</unchanged>
+  </cleanroom>
+  <migration target="none" status="prototype">
+    <how>Stays JS; promote to .tsx only if it begins carrying private or financial input.</how>
+    <why>nGn substrate expression — visual prototyping lane.</why>
+  </migration>
+</doc>

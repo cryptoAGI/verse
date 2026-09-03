@@ -1,0 +1,197 @@
+/*!
+ * DeltaVerse nGn — periphery frame renderer (DVPeripheryGL). WebGL lane: `.wjs`.
+ *
+ * `.wjs` is the WebGL sub-lane of the `.js` prototype lane (docs/CONVENTIONS.md): a module that owns a
+ * GL context and GLSL source rather than a 2D context. It carries its own `<path>.wjs.xml` <doc> exactly
+ * as a `.js` carries `<path>.js.xml`. Served as text/javascript — see nGn/PERIPHERY.md (nginx `types`
+ * mapping + scripts/serve-substrate.mjs for local work).
+ *
+ * WHAT IT DRAWS — the frame as a FRUSTUM in x·y·z, not a rectangle:
+ *
+ *     z = 1          the outer rule, the viewport inset by the border pad         (nearest the viewer)
+ *     z = 1/√2       the inner rule, the plane the four EDGE stations stand on
+ *     z = 0          the ORIGIN — the centre, the reference every motion pixel returns to
+ *
+ *   The volume between the two rules is the BORDER ZONE. Eight spokes join outer to inner, one per
+ *   station, so the zone reads as depth rather than as a stroke. A station's z is derived, never
+ *   dialled: z = |(x,y)| / √2, so a corner (±1,±1) lands at z=1 and an edge mid (0,±1) at z=0.7071.
+ *
+ *   Projection is a real perspective divide, k(z) = C / (C − z), normalised so k(1) = 1 — the outer rule
+ *   sits exactly on the inset. A motion pixel travelling z: 1 → 0 therefore RECEDES as it converges: the
+ *   return to the centre is a collapse in three axes, and the same k(z) is computed identically by the
+ *   canvas-2d fallback in periphery-frame.js, so the two renderers agree pixel for pixel.
+ *
+ * Light  : point brightness = charge × depth; the rules carry whatever light the pixels have not taken.
+ * Action : the host Field integrates the springs and hands over one interleaved Float32Array per frame.
+ *
+ *   var r = DVPeripheryGL.create(canvas); if (r && r.ok) r.draw(state);
+ */
+(function (global) {
+  'use strict';
+
+  var VERT = [
+    'attribute vec3 a_pos;',        // x,y in frame units (-1..1, y down) · z in 0..1
+    'attribute float a_charge;',
+    'uniform float u_cam;',         // camera distance C, in frame units
+    'uniform vec2  u_frame;',       // half-extent of the z=1 rule, in clip space
+    'uniform float u_size;',        // base point size in device px
+    'varying float v_charge;',
+    'varying float v_depth;',
+    'void main() {',
+    '  float k  = u_cam / (u_cam - a_pos.z);',
+    '  float k1 = u_cam / (u_cam - 1.0);',
+    '  float d  = k / k1;',                       // 1.0 at the outer rule, C-1/C at the origin plane
+    '  vec2  p  = a_pos.xy * u_frame * d;',
+    '  gl_Position = vec4(p.x, -p.y, 0.0, 1.0);', // frame units run y-down, clip space runs y-up
+    '  v_charge = a_charge;',
+    '  v_depth  = d;',
+    '  gl_PointSize = max(1.0, u_size * d * (0.55 + 0.9 * a_charge));',
+    '}'
+  ].join('\n');
+
+  var FRAG = [
+    'precision mediump float;',
+    'uniform vec3 u_cool;',
+    'uniform vec3 u_hot;',
+    'uniform float u_alpha;',
+    'varying float v_charge;',
+    'varying float v_depth;',
+    'void main() {',
+    '  vec2 q = gl_PointCoord - vec2(0.5);',
+    '  float r = length(q) * 2.0;',
+    '  if (r > 1.0) discard;',
+    '  float core = pow(1.0 - r, 1.6);',          // soft round pixel, no texture, no CDN
+    '  vec3 c = mix(u_cool, u_hot, clamp(v_charge, 0.0, 1.0));',
+    '  gl_FragColor = vec4(c, core * u_alpha * (0.35 + 0.65 * v_depth));',
+    '}'
+  ].join('\n');
+
+  var LVERT = [
+    'attribute vec3 a_pos;',
+    'attribute float a_charge;',
+    'uniform float u_cam;',
+    'uniform vec2  u_frame;',
+    'varying float v_charge;',
+    'void main() {',
+    '  float k  = u_cam / (u_cam - a_pos.z);',
+    '  float k1 = u_cam / (u_cam - 1.0);',
+    '  vec2  p  = a_pos.xy * u_frame * (k / k1);',
+    '  gl_Position = vec4(p.x, -p.y, 0.0, 1.0);',
+    '  v_charge = a_charge;',
+    '}'
+  ].join('\n');
+
+  var LFRAG = [
+    'precision mediump float;',
+    'uniform vec3 u_rule;',
+    'uniform float u_alpha;',
+    'varying float v_charge;',
+    'void main() { gl_FragColor = vec4(u_rule, u_alpha * (0.25 + 0.75 * clamp(v_charge, 0.0, 1.0))); }'
+  ].join('\n');
+
+  function compile(gl, type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); return null; }
+    return s;
+  }
+  function program(gl, vs, fs) {
+    var v = compile(gl, gl.VERTEX_SHADER, vs), f = compile(gl, gl.FRAGMENT_SHADER, fs);
+    if (!v || !f) return null;
+    var p = gl.createProgram();
+    gl.attachShader(p, v); gl.attachShader(p, f); gl.linkProgram(p);
+    gl.deleteShader(v); gl.deleteShader(f);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { gl.deleteProgram(p); return null; }
+    return p;
+  }
+
+  function Renderer(canvas) {
+    this.canvas = canvas;
+    this.ok = false;
+    var gl = null;
+    try {
+      gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false, depth: false })
+        || canvas.getContext('experimental-webgl', { alpha: true, antialias: true, depth: false });
+    } catch (e) { gl = null; }
+    if (!gl) return;
+    this.gl = gl;
+    this.pPoint = program(gl, VERT, FRAG);
+    this.pLine  = program(gl, LVERT, LFRAG);
+    if (!this.pPoint || !this.pLine) return;
+    this.bPoint = gl.createBuffer();
+    this.bLine  = gl.createBuffer();
+    this.loc = {
+      point: { pos: gl.getAttribLocation(this.pPoint, 'a_pos'), ch: gl.getAttribLocation(this.pPoint, 'a_charge'),
+               cam: gl.getUniformLocation(this.pPoint, 'u_cam'), frame: gl.getUniformLocation(this.pPoint, 'u_frame'),
+               size: gl.getUniformLocation(this.pPoint, 'u_size'), cool: gl.getUniformLocation(this.pPoint, 'u_cool'),
+               hot: gl.getUniformLocation(this.pPoint, 'u_hot'), alpha: gl.getUniformLocation(this.pPoint, 'u_alpha') },
+      line:  { pos: gl.getAttribLocation(this.pLine, 'a_pos'), ch: gl.getAttribLocation(this.pLine, 'a_charge'),
+               cam: gl.getUniformLocation(this.pLine, 'u_cam'), frame: gl.getUniformLocation(this.pLine, 'u_frame'),
+               rule: gl.getUniformLocation(this.pLine, 'u_rule'), alpha: gl.getUniformLocation(this.pLine, 'u_alpha') }
+    };
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);          // additive: light accumulates where pixels pool
+    this.ok = true;
+  }
+
+  Renderer.prototype.resize = function (w, h) {
+    if (!this.ok) return;
+    if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
+    this.gl.viewport(0, 0, w, h);
+  };
+
+  // state: { points: Float32Array (x,y,z,charge)*n, count, lines: Float32Array (x,y,z,charge)*m, lineCount,
+  //          cam, frame:[fx,fy], size, cool:[r,g,b], hot:[r,g,b], rule:[r,g,b], alpha, ruleAlpha }
+  Renderer.prototype.draw = function (st) {
+    if (!this.ok) return;
+    var gl = this.gl, L;
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    if (st.lineCount) {
+      L = this.loc.line;
+      gl.useProgram(this.pLine);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.bLine);
+      gl.bufferData(gl.ARRAY_BUFFER, st.lines, gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(L.pos); gl.vertexAttribPointer(L.pos, 3, gl.FLOAT, false, 16, 0);
+      gl.enableVertexAttribArray(L.ch);  gl.vertexAttribPointer(L.ch, 1, gl.FLOAT, false, 16, 12);
+      gl.uniform1f(L.cam, st.cam); gl.uniform2f(L.frame, st.frame[0], st.frame[1]);
+      gl.uniform3f(L.rule, st.rule[0], st.rule[1], st.rule[2]);
+      gl.uniform1f(L.alpha, st.ruleAlpha);
+      gl.drawArrays(gl.LINES, 0, st.lineCount);
+    }
+
+    if (st.count) {
+      L = this.loc.point;
+      gl.useProgram(this.pPoint);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.bPoint);
+      gl.bufferData(gl.ARRAY_BUFFER, st.points, gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(L.pos); gl.vertexAttribPointer(L.pos, 3, gl.FLOAT, false, 16, 0);
+      gl.enableVertexAttribArray(L.ch);  gl.vertexAttribPointer(L.ch, 1, gl.FLOAT, false, 16, 12);
+      gl.uniform1f(L.cam, st.cam); gl.uniform2f(L.frame, st.frame[0], st.frame[1]);
+      gl.uniform1f(L.size, st.size);
+      gl.uniform3f(L.cool, st.cool[0], st.cool[1], st.cool[2]);
+      gl.uniform3f(L.hot, st.hot[0], st.hot[1], st.hot[2]);
+      gl.uniform1f(L.alpha, st.alpha);
+      gl.drawArrays(gl.POINTS, 0, st.count);
+    }
+  };
+
+  Renderer.prototype.destroy = function () {
+    if (!this.gl) return;
+    var gl = this.gl;
+    try {
+      gl.deleteBuffer(this.bPoint); gl.deleteBuffer(this.bLine);
+      gl.deleteProgram(this.pPoint); gl.deleteProgram(this.pLine);
+      var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+    } catch (e) {}
+    this.ok = false; this.gl = null;
+  };
+
+  function create(canvas) { var r = new Renderer(canvas); return r.ok ? r : null; }
+
+  var DV = { create: create, Renderer: Renderer, lane: 'webgl', ext: 'wjs', version: '1.0.0' };
+  if (typeof module !== 'undefined' && module.exports) module.exports = DV;
+  global.DVPeripheryGL = DV;
+})(typeof window !== 'undefined' ? window : this);

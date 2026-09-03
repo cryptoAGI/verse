@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DELTAVERSE — the map</title>
+<meta name="description" content="DELTAVERSE — a fluid dynamic between participants and AI. The definition, and every URL the project holds: web properties, the DeltaV-DeltaVerse GitHub org, Web3 identity, and the PYTHAI constellation." />
+<meta name="author" content="DeltaVerse — bankon.eth (OVERLORD)" />
+<meta name="robots" content="index, follow, max-snippet:-1" />
+<meta name="theme-color" content="#000000" />
+<link rel="canonical" href="https://deltaverse.pythai.net/map" />
+<meta property="og:title" content="DELTAVERSE — the map" />
+<meta property="og:description" content="The definition of the DeltaVerse, and every URL the project holds." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://deltaverse.pythai.net/map" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"DefinedTerm","@id":"https://deltaverse.pythai.net/map#term",
+  "name":"DeltaVerse","alternateName":["DELTAVERSE","The DeltaVerse"],
+  "description":"An immersive creative realm where the boundaries between participants and augmented intelligence blur — a living, breathing entity that responds to the ebb and flow of participants' thoughts and emotions, whose environments are not static but fluid, adapting to the collective imagination of its participants. Latterly stated on the landing as: a fluid dynamic between participants and AI.",
+  "inDefinedTermSet":{"@type":"DefinedTermSet","name":"PYTHAI constellation","url":"https://pythai.net/"}},
+ {"@type":"WebPage","@id":"https://deltaverse.pythai.net/map#page",
+  "name":"DELTAVERSE — the map","url":"https://deltaverse.pythai.net/map",
+  "about":{"@id":"https://deltaverse.pythai.net/map#term"},
+  "isPartOf":{"@type":"WebSite","name":"DELTAVERSE","url":"https://deltaverse.pythai.net/"},
+  "citation":{"@type":"Article","name":"The DeltaVerse: A Fluid Dynamic Between Participants and AI",
+    "author":{"@type":"Organization","name":"DeltaV THRUST"},"datePublished":"2024-02-25",
+    "url":"https://medium.com/@deltaverse/the-delta-verse-a-fluid-dynamic-between-participants-and-ai-e92156cf5ff7"}}
+]}
+</script>
+<style>
+:root{
+  --bg0:#000; --bg1:#080a16; --txt:#fff;
+  --muted:rgba(255,255,255,.72); --quiet:rgba(255,255,255,.38); --faint:rgba(255,255,255,.13);
+  --violet:#9d4edd; --cyan:#22d3ee;
+  --cy:34,211,238; --vi:157,78,221; --am:255,176,84;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* THE SUBSTRATE BEHIND THE MAP. platonic-lattice: the five regular solids generated from their own
+   definitions — φ builds the icosahedron and its dual, the edge sets are derived by minimum separation,
+   and V−E+F=2 holds for all five. A map drawn by a platform architect stands on structure that was
+   derived rather than drawn, which is the whole argument of the page. */
+#substrate{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#substrate{opacity:.13}}
+.wrap{position:relative;z-index:1}
+body{background:radial-gradient(circle at 50% 0%,var(--bg1) 0%,var(--bg0) 62%);
+  color:var(--muted);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 26px 90px}
+
+/* masthead — the landing's identity, quieter */
+.top{padding:54px 0 34px;text-align:center;border-bottom:1px solid var(--faint)}
+.delta{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--txt);opacity:.92;
+  text-shadow:0 0 30px rgba(157,78,221,.35),0 0 20px rgba(34,211,238,.22);margin-bottom:.22em}
+.top h1{font-size:clamp(1.5rem,4.2vw,2.4rem);letter-spacing:.42em;padding-left:.42em;color:var(--txt);font-weight:400;
+  text-shadow:0 0 28px rgba(157,78,221,.14),0 0 22px rgba(34,211,238,.10)}
+.top .sub{margin-top:.9rem;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--quiet)}
+.back{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--quiet);text-decoration:none;transition:color .25s,text-shadow .25s}
+.back:hover{color:#fff;text-shadow:0 0 16px rgba(34,211,238,.55)}
+
+h2{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);
+  margin:52px 0 6px;opacity:.85}
+h3{font-size:1rem;color:var(--txt);font-weight:600;margin:26px 0 6px;letter-spacing:.01em}
+p{margin:10px 0;font-size:15px}
+p.lead{font-size:16.5px;color:var(--muted)}
+.note{font-size:13px;color:var(--quiet)}
+
+blockquote{margin:16px 0;padding:12px 0 12px 20px;border-left:2px solid var(--violet);
+  font-size:16px;color:var(--txt);opacity:.94}
+blockquote + blockquote{margin-top:10px}
+cite{display:block;margin-top:14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;
+  color:var(--quiet);font-style:normal}
+cite a{color:var(--quiet);text-decoration:none;border-bottom:1px dotted var(--faint)}
+cite a:hover{color:var(--cyan)}
+
+/* the architect */
+.arch{margin:16px 0 0;padding:14px 16px;border:1px solid var(--faint);border-radius:10px;
+  background:linear-gradient(90deg,rgba(157,78,221,.07),transparent 70%)}
+.arch .who{font-family:var(--mono);font-size:13px;color:var(--txt);letter-spacing:.04em}
+.arch .rank{display:inline-block;margin-left:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:#ffb054;border:1px solid rgba(255,176,84,.34);border-radius:999px;padding:2px 9px}
+.arch p{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+/* the layers of the tool map */
+h3.layer{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--txt);margin:38px 0 4px;font-weight:600}
+h3.layer em{font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--quiet);margin-left:10px;
+  text-transform:none}
+.r.tool{align-items:flex-start}
+.r.tool .u{flex:0 0 26%}
+.sub-list{display:block;margin-top:7px}
+.st{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--quiet);
+  border:1px solid var(--faint);border-radius:6px;padding:2px 7px;margin:0 5px 5px 0;
+  transition:color .2s,border-color .2s}
+.r.tool:hover .st{color:var(--muted);border-color:rgba(157,78,221,.34)}
+.s.inh{color:#22d3ee;border:1px solid rgba(34,211,238,.4);border-radius:999px;padding:2px 8px}
+@media(max-width:680px){.r.tool .u{flex:1 0 100%}}
+
+/* url rows — one per line, the accent picks up on hover */
+.rows{display:flex;flex-direction:column;gap:1px;margin-top:14px;
+  background:var(--faint);border:1px solid var(--faint);border-radius:10px;overflow:hidden}
+.r{display:flex;align-items:baseline;gap:16px;padding:13px 16px;background:#04040a;text-decoration:none;
+  transition:background .22s ease,box-shadow .22s ease}
+.r:hover{background:#0a0a18;box-shadow:inset 3px 0 0 var(--violet)}
+.r .u{font-family:var(--mono);font-size:12.5px;color:var(--cyan);flex:0 0 40%;word-break:break-all;opacity:.88}
+.r:hover .u{opacity:1}
+.r .d{font-size:13.5px;color:var(--muted);flex:1;min-width:0}
+.r .s{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);flex:0 0 auto}
+.r.dead{opacity:.45}
+.r.dead:hover{box-shadow:inset 3px 0 0 rgba(255,255,255,.2)}
+@media(max-width:680px){.r{flex-wrap:wrap;gap:4px 12px}.r .u{flex:1 0 100%}}
+
+.cluster{font-size:13.5px;color:var(--muted);margin:6px 0 0 0}
+.cluster b{color:var(--txt);font-weight:600}
+ul{margin:8px 0 0 18px;font-size:13.5px}
+li{margin:4px 0}
+
+.foot{margin-top:60px;padding-top:22px;border-top:1px solid var(--faint);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.foot a{color:var(--quiet);text-decoration:none;padding:6px 8px;transition:color .25s,text-shadow .25s}
+.foot a:hover{color:#fff;text-shadow:0 0 16px rgba(34,211,238,.55)}
+.foot .sep{opacity:.4}
+</style>
+</head>
+<body>
+<canvas id="substrate" aria-hidden="true"></canvas>
+<div class="wrap">
+
+  <header class="top">
+    <div class="delta">Δ</div>
+    <h1>DELTAVERSE</h1>
+    <p class="sub">A Fluid Dynamic Between Participants and AI</p>
+    <a class="back" href="/">← back to Δ DELTAVERSE</a>
+  </header>
+
+  <h2>The definition</h2>
+  <p class="lead">The landing carries the founding article’s own subtitle. The definition behind
+    that line is set down below, quoted rather than paraphrased.</p>
+
+  <blockquote>“an innovative and immersive creative realm where the boundaries between
+    participants and augmented intelligence (AI) seamlessly blur”</blockquote>
+  <blockquote>“a living, breathing entity that responds to the ebb and flow of participants’
+    thoughts and emotions”</blockquote>
+  <blockquote>environments “not static but fluid, adapting to the collective imagination of
+    its participants”</blockquote>
+  <cite>— <a href="https://medium.com/@deltaverse/the-delta-verse-a-fluid-dynamic-between-participants-and-ai-e92156cf5ff7" rel="noopener">The DeltaVerse: A Fluid Dynamic Between Participants and AI</a>
+    · DeltaV THRUST · 25 February 2024</cite>
+
+  <h3>Participants are co-creators, not audience</h3>
+  <p>AI algorithms monitor and respond to user input and emotion, shaping the landscape in
+    real time — analysing the ideas, preferences and creative input of individuals and weaving
+    them together. The realm changes because the people in it do. Named sub-concepts: the
+    DeltaVerse Engine, perpetual change, collaborative imagination, adaptive storytelling.</p>
+
+  <h3>On “delta”</h3>
+  <p class="note">The founding article uses DeltaV / DeltaVerse as a brand identifier and does
+    not define the term etymologically. The reading consistent with both the article and the
+    landing line is delta-as-<em>change</em>: the substrate is the changing story, and Δ is the
+    change itself. Recorded here as inference, not as the project’s stated definition.</p>
+
+  <h3>Two eras, one through-line</h3>
+  <p>The 2024 article describes an immersive creative realm — AR/VR, 3D, emotion-responsive
+    environments, and the fork list bears that out. The current flagship repository reads
+    <em>“True DELTA VERSE — Self-Verifying NFTs with Three Layers of Truth.”</em> A verification
+    claim, not a world-building one. The through-line is <b>provable change</b>: a story that
+    alters, and a record that proves how.</p>
+
+  <h2>The tools · github.com/Professor-Codephreak</h2>
+  <div class="arch">
+    <span class="who">Professor Codephreak — Platform Architect of the DeltaVerse</span><span class="rank">MASTERMIND</span>
+    <p>MASTERMIND is the first creator rank; Architect and Engineer are roles assigned from it. What
+      follows is drawn in the manner of a platform architect — not a list of repositories but a
+      <b>stack, in layers</b>, each tool placed by what it is <em>for</em> and what it composes, with its
+      subtools named underneath. The names, descriptions and languages are read from the account; the
+      grouping is the architecture.</p>
+  </div>
+  <!-- TOOLS:START -->
+
+  <h3 class="layer" id="layer-persona">The persona stack <em>who is speaking</em></h3>
+  <p class="note">A person’s AI model is not one program. It is a face, a voice and a rig, composed — and aivatar is the composition. Each peer is usable alone; together they are a .persona.</p>
+  <div class="rows">
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/aivatar" rel="noopener"><span class="u">aivatar</span><span class="d"><b>the composition</b> — aivatar — the definitive .persona creation tool. A person's AI model that looks (faicey), speaks (voaice), rigs (facerig) and thinks. Earned fidelity tiers: basic / professional / scientific (realism + hyperrealism), with consent, custody chain and signed provenance.<span class="sub-list"><span class="st">fidelity tiers: basic · professional · scientific (realism, hyperrealism)</span><span class="st">consent + custody chain</span><span class="st">signed provenance</span><span class="st">.persona as the artifact</span></span></span><span class="s">JavaScript</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/faicey" rel="noopener"><span class="u">faicey</span><span class="d"><b>the face</b> — The face of AI<span class="sub-list"><span class="st">MediaPipe FaceLandmarker</span><span class="st">blendshape → expression</span><span class="st">the eyes of the DeltaVerse participant (DVDirector.Senses)</span></span></span><span class="s">JavaScript</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/voaice" rel="noopener"><span class="u">voaice</span><span class="d"><b>the voice</b> — voaice — the VOICE of an AI service. In-house DSP, 18-dp scientific + forensic voiceprints, non-destructive editor, quality-tiered WAV/OGG export, torch-free neural TTS + zero-shot cloning. Peer of faicey: together, aivatar.<span class="sub-list"><span class="st">in-house DSP</span><span class="st">18-decimal scientific + forensic voiceprints</span><span class="st">non-destructive editor</span><span class="st">quality-tiered WAV / OGG export</span><span class="st">torch-free neural TTS</span><span class="st">zero-shot cloning</span><span class="st">the ears of the participant</span></span></span><span class="s">JavaScript</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/facerig" rel="noopener"><span class="u">facerig</span><span class="d"><b>the rig</b> — facerig — the canonical wireframe FACE engine + Tauri rigging app. TypeScript, vendored three.js (no CDN), the Faice facet→FACE identity mapping. The RIG peer of faicey (face) and voaice (voice); composed by aivatar.<span class="sub-list"><span class="st">wireframe FACE engine</span><span class="st">Tauri rigging app</span><span class="st">vendored three.js — no CDN</span><span class="st">Faice facet → FACE identity mapping</span></span></span><span class="s">TypeScript</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/ataraxia" rel="noopener"><span class="u">ataraxia</span><span class="d"><b>the long form</b> — audio book creation software voicey project voice to audiobook creation<span class="sub-list"><span class="st">voice → audiobook</span><span class="st">the voicey project</span></span></span><span class="s">TypeScript</span></a>
+  </div>
+
+  <h3 class="layer" id="layer-mind">The mind <em>what is thinking</em></h3>
+  <p class="note">Memory, language and agency. This is the layer that became mindX — automind moved to automindx, and the pattern it set (memory + a language model + a loop) runs underneath the rest.</p>
+  <div class="rows">
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/automind" rel="noopener"><span class="u">automind</span><span class="d"><b>the origin</b> — codephreak = memory.py + aglm.py + automind.py [codephreak automind has moved to codephreak automindx] https://github.com/pythaiml/automindx<span class="sub-list"><span class="st">memory.py</span><span class="st">aglm.py</span><span class="st">automind.py</span><span class="st">moved to pythaiml/automindx</span></span></span><span class="s">Python</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/Jaimla" rel="noopener"><span class="u">Jaimla</span><span class="d"><b>the machine-learning agent</b> — I am the machine learning agent<span class="sub-list"><span class="st">“I am the machine learning agent”</span><span class="st">a voice of the realm — derived from neural (/voices.html)</span></span></span><span class="s">—</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/contextual" rel="noopener"><span class="u">contextual</span><span class="d"><b>the terminal as utterance</b> — context aware textual based multi-modal multi-model terminal as utterance<span class="sub-list"><span class="st">context aware</span><span class="st">multi-modal</span><span class="st">multi-model</span></span></span><span class="s">Python</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/prompt.prompt" rel="noopener"><span class="u">prompt.prompt</span><span class="d"><b>the prompt language</b> — prompt.prompt prompt lanuage for .prompt .agent .action from rules.prompt<span class="sub-list"><span class="st">.prompt</span><span class="st">.agent</span><span class="st">.action</span><span class="st">from rules.prompt</span></span></span><span class="s">Python</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/parse-agent" rel="noopener"><span class="u">parse-agent</span><span class="d"><b>the parser</b> — Exported from Caffeine project: parse.agent<span class="sub-list"><span class="st">parse.agent</span><span class="st">exported from Caffeine</span></span></span><span class="s">TypeScript</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/mindXtrain" rel="noopener"><span class="u">mindXtrain</span><span class="d"><b>the training rail</b> — Production training framework for AMD MI300X with 60-second AOT autotune. AMD x lablab.ai hackathon, May 4-10 2026 tested on CPU for coach and imprint from training in classroom<span class="sub-list"><span class="st">AMD MI300X</span><span class="st">60-second AOT autotune</span><span class="st">coach + imprint from classroom training</span></span></span><span class="s">Python</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/superagiToolKitBuilder" rel="noopener"><span class="u">superagiToolKitBuilder</span><span class="d"><b>the toolkit builder</b> — no description on the account</span><span class="s">Python</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/curlllama" rel="noopener"><span class="u">curlllama</span><span class="d"><b>the one-liner</b> — bash script to interact with a llama from curl<span class="sub-list"><span class="st">talk to a llama from curl</span></span></span><span class="s">Shell</span></a>
+  </div>
+
+  <h3 class="layer" id="layer-chain">Chain and sovereignty <em>what is owned</em></h3>
+  <p class="note">Identity that cannot be transferred, organisation that cannot be captured, and a way to search the chain itself. The DeltaVerse’s own hierarchy rests on this layer.</p>
+  <div class="rows">
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/DAIO" rel="noopener"><span class="u">DAIO</span><span class="d"><b>the organisation</b> — Decentralized Autonomous Intelligent Organization<span class="sub-list"><span class="st">Decentralized Autonomous Intelligent Organization</span><span class="st">governance in the DeltaVerse (docs/DAIO.md)</span></span></span><span class="s">Python</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/NeuralNode" rel="noopener"><span class="u">NeuralNode</span><span class="d"><b>the social layer</b> — AI-generated social bubbles from on-chain interactions. Dynamic chat, media, and encrypted wallet-to-wallet communication in a sovereign protocol.<span class="sub-list"><span class="st">AI-generated social bubbles from on-chain interactions</span><span class="st">dynamic chat + media</span><span class="st">encrypted wallet-to-wallet communication</span></span></span><span class="s">Solidity</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/SoulBadger" rel="noopener"><span class="u">SoulBadger</span><span class="d"><b>the badge</b> — erc-5484 based soulbound NFT for creation of a non-transferable identity badge<span class="sub-list"><span class="st">ERC-5484 soulbound</span><span class="st">non-transferable identity</span><span class="st">the rank, worn</span></span></span><span class="s">Solidity</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/bitvector" rel="noopener"><span class="u">bitvector</span><span class="d"><b>the index</b> — vector search the Bitcoin blockchain proof of concept<span class="sub-list"><span class="st">vector search over the Bitcoin blockchain</span></span></span><span class="s">Python</span></a>
+  </div>
+
+  <h3 class="layer" id="layer-instrument">The instruments <em>what is read</em></h3>
+  <p class="note">The bit aesthetic, made usable. Every one of these is a self-contained element with no build step — which is why two of them are already in house in the DeltaVerse substrate.</p>
+  <div class="rows">
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/BinaryClock" rel="noopener"><span class="u">BinaryClock</span><span class="d"><b>the hour as bits</b> — 3D binary clock + text↔binary converter as self-contained Web Components — no build, no dependencies. Live: https://binaryclock.pythai.net<span class="sub-list"><span class="st">&lt;binary-clock&gt; · &lt;binary-converter&gt; Web Components</span><span class="st">BIN / BCD / DEC / XII numeral systems</span><span class="st">analog dial (ANA), alarm (ALM), world clock (TZ), blocktime (BLK)</span><span class="st">3D tilt, dock, persistence</span></span></span><span class="s inh" title="clean-roomed into the DeltaVerse substrate: nGn/binary-clock">IN HOUSE</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/binarytotext" rel="noopener"><span class="u">binarytotext</span><span class="d"><b>the conversion</b> — Text ↔ binary converter: terminal UI (xterm.js) + Python CLIs. Companion to BinaryClock — live demo https://binaryclock.pythai.net<span class="sub-list"><span class="st">terminal UI on xterm.js</span><span class="st">Python CLIs</span><span class="st">companion to BinaryClock</span></span></span><span class="s">JavaScript</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/ultimate-input-field" rel="noopener"><span class="u">ultimate-input-field</span><span class="d"><b>the field</b> — ultamite intput field<span class="sub-list"><span class="st">draggable · resizable · dockable</span><span class="st">text and terminal modes</span><span class="st">glass + glow</span><span class="st">in house: docks to the NINE periphery stations</span></span></span><span class="s inh" title="clean-roomed into the DeltaVerse substrate: nGn/ultimate-input">IN HOUSE</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/matrix" rel="noopener"><span class="u">matrix</span><span class="d"><b>the entry</b> — A standalone WebGL Matrix digital-rain entry experience<span class="sub-list"><span class="st">standalone WebGL digital rain</span><span class="st">parsec</span></span></span><span class="s">TypeScript</span></a>
+  </div>
+
+  <h3 class="layer" id="layer-guard">The guard <em>what is protected</em></h3>
+  <p class="note">A wallet is only as sovereign as the machine under it. This layer is about custody of the hardware, the keys and the history — the unglamorous half of cypherpunk.</p>
+  <div class="rows">
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/ice" rel="noopener"><span class="u">ice</span><span class="d"><b>the network wall</b> — ICE — CPU/temperature + radio 'network wall' controller (GTK3). The wall between the network and the wallet.<span class="sub-list"><span class="st">CPU + temperature control (GTK3)</span><span class="st">radio killswitch · rfkill</span><span class="st">airgap posture</span><span class="st">“the wall between the network and the wallet”</span></span></span><span class="s">Python</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/gnutomb" rel="noopener"><span class="u">gnutomb</span><span class="d"><b>the vault</b> — tomb as a service based on the crypto undertaker project to provide a tomb as a service. this is not actually a tomb<span class="sub-list"><span class="st">tomb as a service</span><span class="st">from the crypto undertaker</span></span></span><span class="s">Python</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/gitmind" rel="noopener"><span class="u">gitmind</span><span class="d"><b>the history</b> — Git state monitor + multi-source backup &amp; rollback for self-modifying systems. Records rollbacks/self-rollbacks; replicates the repo as git bundles to local/IPFS/Arweave. MIT, model-agnostic (GLM/Llama/Qwen/Claude).<span class="sub-list"><span class="st">git state monitor for self-modifying systems</span><span class="st">records rollbacks and self-rollbacks</span><span class="st">replicates as git bundles to local / IPFS / Arweave</span><span class="st">model-agnostic</span></span></span><span class="s">Python</span></a>
+  </div>
+
+  <h3 class="layer" id="layer-transport">Transport and record <em>what moves, and what is kept</em></h3>
+  <p class="note">The plumbing, and the statements of intent that are not code.</p>
+  <div class="rows">
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/MULTAIR" rel="noopener"><span class="u">MULTAIR</span><span class="d"><b>the routing layer</b> — Multipart Upload Layer Transfer Architecture for Intelligent Routing<span class="sub-list"><span class="st">Multipart Upload Layer Transfer Architecture</span><span class="st">intelligent routing</span><span class="st">busboy / multer / node</span></span></span><span class="s">JavaScript</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/feedme.md" rel="noopener"><span class="u">feedme.md</span><span class="d"><b>the manifest</b> — manifest instantiation<span class="sub-list"><span class="st">manifest instantiation</span></span></span><span class="s">—</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/blessed_are_the_bytes" rel="noopener"><span class="u">blessed_are_the_bytes</span><span class="d"><b>the invocation</b> — "In the name of the source, the byte, and the sacred algorithm, amen"<span class="sub-list"><span class="st">“In the name of the source, the byte, and the sacred algorithm”</span></span></span><span class="s">—</span></a>
+    <a class="r tool" data-read href="https://github.com/Professor-Codephreak/Professor-Codephreak" rel="noopener"><span class="u">Professor-Codephreak</span><span class="d"><b>the profile</b> — Config files for my GitHub profile.<span class="sub-list"><span class="st">the account’s own configuration</span></span></span><span class="s">—</span></a>
+  </div>
+
+  <h3 class="layer">The shelf <em>what it is built from</em></h3>
+  <p class="note">Of 103 repositories on the account, <b>29</b> are built here and <b>74</b> are drawn from — forks kept as the reading, not the building: the inference engines (llama.cpp, ollama, vLLM, transformers, PyTorch, TensorRT), the agent frameworks (MemGPT, tree-of-thought, AgentSpeak, opencode), the terminals and editors (xterm.js, tiptap, gradio), the custody tools (Tomb, heads, linux-heads, tor-browser-bin) and the specification that started it, <b>AIML 2.1</b> — Richard Wallace’s XML dialect, 1995–2002, which the DeltaVerse narrative layer still pays homage to.</p>
+  <p class="note">Also built, not yet placed in a layer: <a href="https://github.com/Professor-Codephreak/Professor-Codephreak-automagic" rel="noopener"><code>Professor-Codephreak-automagic</code></a>.</p>
+  <p class="note">Captured 2026-09-02 from <a href="https://github.com/Professor-Codephreak" rel="noopener">github.com/Professor-Codephreak</a>. Names, descriptions and languages are read from the account; the grouping is the architecture.</p>
+  <!-- TOOLS:END -->
+
+  <h2>Web properties</h2>
+  <div class="rows">
+    <a class="r" href="https://deltaverse.pythai.net/"><span class="u">deltaverse.pythai.net</span><span class="d">The landing — a fluid dynamic between participants and AI.</span><span class="s">live</span></a>
+    <a class="r" href="https://scientific.pythai.net/" rel="noopener"><span class="u">scientific.pythai.net</span><span class="d">SCIEN·TIFIC — shares DeltaVerse’s certificate as a SAN.</span><span class="s">live</span></a>
+    <a class="r" href="https://deltavthrust.com/" rel="noopener"><span class="u">deltavthrust.com</span><span class="d">DeltaV THRUST — the founding article’s byline domain.</span><span class="s">live</span></a>
+    <a class="r" href="https://medium.com/@deltaverse" rel="noopener"><span class="u">medium.com/@deltaverse</span><span class="d">The publication. Home of the founding article.</span><span class="s">live</span></a>
+  </div>
+  <p class="note">Both DeltaVerse hostnames resolve to <span style="font-family:var(--mono)">168.231.126.58</span>,
+    where DeltaVerse is the default vhost — an arrival by address lands on the
+    <a href="https://168.231.126.58/" style="color:var(--cyan)">host map</a> and is sent here.</p>
+
+  <h2>Code · github.com/DeltaV-DeltaVerse</h2>
+  <p>The org — <em>DELTAVERSE, decentralised cryptoverse metaDAO</em> — was created 3 June 2022
+    and holds <b>126 public repositories</b>: 7 originals and 119 forks.</p>
+  <div class="rows">
+    <a class="r" href="https://github.com/DeltaV-DeltaVerse" rel="noopener"><span class="u">github.com/DeltaV-DeltaVerse</span><span class="d">The organisation. 126 repositories.</span><span class="s">org</span></a>
+    <a class="r" href="https://github.com/deltav-deltaverse/DeltaVerse" rel="noopener"><span class="u">/DeltaVerse</span><span class="d">True DELTA VERSE — Self-Verifying NFTs with Three Layers of Truth. Solidity.</span><span class="s">origin</span></a>
+    <a class="r" href="https://github.com/deltav-deltaverse/NeuralNode" rel="noopener"><span class="u">/NeuralNode</span><span class="d">DeltaVerse Engine with NeuralNode BubbleRooms v1 expression. TypeScript.</span><span class="s">origin</span></a>
+    <a class="r" href="https://github.com/deltav-deltaverse/deltaplace" rel="noopener"><span class="u">/deltaplace</span><span class="d">NFT marketplace — direct sale and auction.</span><span class="s">repo</span></a>
+    <a class="r" href="https://github.com/deltav-deltaverse/deltaverse-layerzero-contracts" rel="noopener"><span class="u">/deltaverse-layerzero-contracts</span><span class="d">LayerZero omnichain token contracts.</span><span class="s">repo</span></a>
+    <a class="r" href="https://github.com/deltav-deltaverse/deltaverse-point-of-departure" rel="noopener"><span class="u">/deltaverse-point-of-departure</span><span class="d">x y z point of departure for DeltaVerse.</span><span class="s">repo</span></a>
+    <a class="r" href="https://github.com/deltav-deltaverse/waypoint" rel="noopener"><span class="u">/waypoint</span><span class="d">Interoperable portal connection between multiverse expressions.</span><span class="s">repo</span></a>
+    <a class="r" href="https://github.com/deltav-deltaverse/deltasearch" rel="noopener"><span class="u">/deltasearch</span><span class="d">Search engine for the Interplanetary Filesystem.</span><span class="s">repo</span></a>
+    <a class="r" href="https://github.com/deltav-deltaverse/DeltaVLM" rel="noopener"><span class="u">/DeltaVLM</span><span class="d">DeltaV language-model work.</span><span class="s">repo</span></a>
+    <a class="r" href="https://github.com/DeltaVML" rel="noopener"><span class="u">github.com/DeltaVML</span><span class="d">Sibling org — DeltaV Machine Learning, 271 repositories (ezAGI, loopgpt). Cited in the founding article.</span><span class="s">org</span></a>
+    <a class="r" href="/deltaverse-repos.txt"><span class="u">/deltaverse-repos.txt</span><span class="d">Every one of the 126 repositories, name and description, plain text.</span><span class="s">map</span></a>
+  </div>
+
+  <h3>What the forks say</h3>
+  <p class="cluster">119 of 126 are forks, and that is a bill of materials rather than an
+    embarrassment — it states what the realm was to be assembled from:</p>
+  <ul>
+    <li><b>3D and worlds</b> — hyperfy, react-three-fiber, three.js demos, Unity SDKs, unreal-engine-mcp, Hunyuan3D-2, point-e</li>
+    <li><b>AR / XR</b> — AR.js, webxr-ar-module, unity-web3-sample-ar-metaverse</li>
+    <li><b>Multiplayer</b> — colyseus, multisynq-client</li>
+    <li><b>Web3</b> — wormhole, sequence.js, thirdweb-contracts, safe-modules, ethermint, circom, pack-protocol, the Zilliqa/Scilla family</li>
+    <li><b>Agents</b> — uAgents, agentverse, dagentverse, fetchai, ai-engine-sdk-python, acme</li>
+    <li><b>Decentralised infrastructure</b> — go-multiverse, go-libp2p-relay-daemon, ArweaveWebWallet, gun-chat, yagna</li>
+    <li><b>Models</b> — llama, gemma, stable-diffusion, make-a-video-pytorch</li>
+  </ul>
+
+  <h2>Web3 identity and assets</h2>
+  <div class="rows">
+    <a class="r" href="https://ud.me/deltaverse.dao" rel="noopener"><span class="u">ud.me/deltaverse.dao</span><span class="d">deltaverse.dao — Unstoppable Domains profile. The org’s own listed blog.</span><span class="s">live</span></a>
+    <a class="r" href="https://unstoppabledomains.com/d/deltaverse.dao" rel="noopener"><span class="u">unstoppabledomains.com/d/deltaverse.dao</span><span class="d">The same name in the registry view.</span><span class="s">live</span></a>
+    <a class="r" href="https://opensea.io/deltaverse" rel="noopener"><span class="u">opensea.io/deltaverse</span><span class="d">DeltaVerse Engine NFT artwork.</span><span class="s">live</span></a>
+    <span class="r dead"><span class="u">deltav.exchange</span><span class="d">Named in the founding article. DNS does not resolve — recorded, deliberately not linked.</span><span class="s">gone</span></span>
+  </div>
+
+  <h2>The constellation</h2>
+  <div class="rows">
+    <a class="r" href="https://pythai.net/" rel="noopener"><span class="u">pythai.net</span><span class="d">PYTHAI — knowledge delivery for the knowledge economy.</span><span class="s">apex</span></a>
+    <a class="r" href="https://mindx.pythai.net/" rel="noopener"><span class="u">mindx.pythai.net</span><span class="d">mindX — autonomous multi-agent system, improving itself in the open.</span><span class="s">live</span></a>
+    <a class="r" href="https://bankon.pythai.net/" rel="noopener"><span class="u">bankon.pythai.net</span><span class="d">BANKON — identity and the treasury rails.</span><span class="s">live</span></a>
+    <a class="r" href="https://luv.pythai.net/" rel="noopener"><span class="u">luv.pythai.net</span><span class="d">SHAMBA LUV — emotonomics; attention as a measured quantity.</span><span class="s">live</span></a>
+  </div>
+
+  <p class="note" style="margin-top:34px">Captured 2026-08-09. Status is as observed on that
+    date from this host; a service that blocks automated requests is recorded as live where it
+    loads in a browser.</p>
+
+  <nav class="foot">
+    <a href="/">Δ DELTAVERSE</a><span class="sep">·</span>
+    <a href="/deltaverse-repos.txt">REPO MAP</a><span class="sep">·</span>
+    <a href="https://github.com/DeltaV-DeltaVerse" rel="noopener">DELTAV</a><span class="sep">·</span>
+    <a href="https://mindx.pythai.net" rel="noopener">MINDX</a><span class="sep">·</span>
+    <a href="/periphery.html">THE PERIPHERY</a><span class="sep">·</span>
+    <a href="/voices.html">THE VOICES</a><span class="sep">·</span>
+    <a href="https://bankon.pythai.net" rel="noopener">BANKON</a>
+  </nav>
+</div>
+
+<!-- doc.reader — LISTEN. The button is injected into this page's own <h1>; the panel is the
+     reader's own furniture. Zero dependencies, nothing fetched, nothing leaves the browser:
+     the page is read by the browser's synthesiser. neural is the default voice and is the
+     reference the others derive from — see /voices.html. -->
+<script src="/engine/ngn/platonic-lattice.js?v=d775f1f2"></script>
+<script>
+  /* The substrate is mounted before the reader so the page has its ground first. It paints its own
+     first frame; a background that only exists while requestAnimationFrame is being granted is not a
+     background — the 404 taught that. */
+  (function(){ try { if (window.DVPlatonicLattice) new DVPlatonicLattice.Field('#substrate',{demo:true}).start(); } catch(e){} })();
+</script>
+<script src="/engine/ngn/voices.js?v=d775f1f2"></script>
+<script src="/engine/ngn/doc-audio.js?v=d775f1f2"></script>
+<script src="/engine/ngn/doc-reader.js?v=d775f1f2"></script>
+<script>DVDocReader.mount();</script>
+</body>
+</html>

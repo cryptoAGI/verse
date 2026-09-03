@@ -1,0 +1,150 @@
+{
+ "doc": "voices",
+ "voice": "neural",
+ "voiceName": "Neural",
+ "derivedFrom": "the reference",
+ "engine": "mindX docspeech: piper en_GB-alan-medium -> libsndfile Ogg/Opus",
+ "encoder": {
+  "encoder": "libsndfile:opus",
+  "codec": "opus",
+  "bytes": 1049762,
+  "seconds": 354.54,
+  "sample_rate": 22050
+ },
+ "lengthScale": 1.0,
+ "sentenceSilence": 0.25,
+ "speedCalibration": 1.0,
+ "clonedFrom": "mindX docspeech_voices.json + docspeech SPEED_CALIBRATION",
+ "engineNote": "the ACTUAL neural voice mindX uses for /doc/MANIFESTO \u2014 data/config/docspeech_voices.json templates.neural",
+ "model": "en_GB-alan-medium.onnx",
+ "sampleRate": 22050,
+ "generated": "2026-09-03T03:01:57.000Z",
+ "blocks": 28,
+ "seconds": 354.537,
+ "bytes": 1049762,
+ "parts": [
+  {
+   "n": 1,
+   "file": "part-01.opus",
+   "url": "/audio/voices/neural/part-01.opus",
+   "seconds": 354.537,
+   "bytes": 1049762,
+   "from": 0,
+   "to": 27,
+   "marks": [
+    {
+     "block": 0,
+     "at": 0.0
+    },
+    {
+     "block": 1,
+     "at": 1.209
+    },
+    {
+     "block": 2,
+     "at": 4.508
+    },
+    {
+     "block": 3,
+     "at": 5.531
+    },
+    {
+     "block": 4,
+     "at": 14.073
+    },
+    {
+     "block": 5,
+     "at": 22.979
+    },
+    {
+     "block": 6,
+     "at": 37.146
+    },
+    {
+     "block": 7,
+     "at": 38.947
+    },
+    {
+     "block": 8,
+     "at": 52.649
+    },
+    {
+     "block": 9,
+     "at": 70.484
+    },
+    {
+     "block": 10,
+     "at": 85.352
+    },
+    {
+     "block": 11,
+     "at": 88.512
+    },
+    {
+     "block": 12,
+     "at": 89.698
+    },
+    {
+     "block": 13,
+     "at": 99.249
+    },
+    {
+     "block": 14,
+     "at": 101.573
+    },
+    {
+     "block": 15,
+     "at": 123.564
+    },
+    {
+     "block": 16,
+     "at": 161.457
+    },
+    {
+     "block": 17,
+     "at": 183.965
+    },
+    {
+     "block": 18,
+     "at": 185.128
+    },
+    {
+     "block": 19,
+     "at": 198.417
+    },
+    {
+     "block": 20,
+     "at": 228.24
+    },
+    {
+     "block": 21,
+     "at": 246.022
+    },
+    {
+     "block": 22,
+     "at": 256.113
+    },
+    {
+     "block": 23,
+     "at": 257.148
+    },
+    {
+     "block": 24,
+     "at": 280.829
+    },
+    {
+     "block": 25,
+     "at": 318.697
+    },
+    {
+     "block": 26,
+     "at": 319.79
+    },
+    {
+     "block": 27,
+     "at": 332.424
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ollywoo · DeltaVerse · an ovie</title>
+<!--
+  ollywoo.html — the DeltaVerse immersive ovie. Loads ?persona=<id> and stages
+  that actor (a mindX .persona = a model trained into an actor) on a SET, where
+  each participant is simultaneously DIRECTOR and PARTICIPANT.
+
+  Immersion (all opt-in, browser-gated):
+    • voicey — the actor SPEAKS its persona lines (/ollywoo/voicey.js: voaice
+               TTS tier when configured, speechSynthesis tier otherwise) with
+               the speech envelope driving the jaw — and your mic drives the
+               set (audio-reactive particles + glow)
+    • faicey — your webcam onto the set + face capture drives the actor's head
+               (/ollywoo/faicey.js: blendshapes, pose, gaze, distance finder)
+    • motion — pointer / device-orientation parallax: you direct by moving
+    • clip   — record a WebM clip of the ovie (canvas + mic + actor speech
+               when the voaice tier is live)
+  WebXR AR via ARButton. three r184 local (importmap → /vendor/three).
+  Persona data: /ollywoo/personas.json.
+-->
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
+<style>
+  :root{--accent:#5ad7ff;--bg:#05070e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);overflow:hidden;font-family:'JetBrains Mono',ui-monospace,monospace;color:#e6edf3}
+  canvas{display:block}
+  #vignette{position:fixed;inset:0;pointer-events:none;z-index:5;
+    background:radial-gradient(ellipse 120% 90% at 50% 42%,transparent 55%,rgba(2,3,8,.55) 100%)}
+  #hud{position:fixed;top:12px;left:12px;pointer-events:none;z-index:10;max-width:min(460px,calc(100vw - 24px));
+    padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+    background:linear-gradient(160deg,rgba(6,9,17,.72),rgba(6,9,17,.45));
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 0 24px -8px color-mix(in srgb,var(--accent) 45%,transparent), inset 0 1px 0 rgba(255,255,255,.05)}
+  #hud .brand{font-size:12px;letter-spacing:3px;font-weight:700;color:var(--accent);
+    text-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent)}
+  #hud .role{font-size:10.5px;color:#8b949e;letter-spacing:1px;margin-top:5px;text-transform:uppercase}
+  #hud .dual{font-size:9.5px;color:#6e7681;margin-top:3px;letter-spacing:.6px}
+  #pname{font-size:22px;font-weight:700;margin-top:4px;letter-spacing:.5px;
+    text-shadow:0 0 18px color-mix(in srgb,var(--accent) 50%,transparent)}
+  #fx{font-size:9.5px;color:#7d8590;margin-top:5px;letter-spacing:.4px;min-height:12px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sub{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:9;pointer-events:none;
+    max-width:min(760px,86vw);padding:10px 22px;border-radius:10px;text-align:center;
+    font-size:16px;line-height:1.55;color:#f0f6fc;letter-spacing:.3px;
+    background:rgba(4,6,12,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+    text-shadow:0 1px 8px rgba(0,0,0,.9);opacity:0;transition:opacity .45s ease}
+  #sub.show{opacity:1}
+  #sub .who{display:block;font-size:10px;letter-spacing:2.5px;color:var(--accent);margin-bottom:3px;text-transform:uppercase}
+  #bar{position:fixed;bottom:0;left:0;right:0;padding:10px 16px 16px;z-index:10;pointer-events:none;
+    background:linear-gradient(0deg,rgba(4,6,12,.9),rgba(4,6,12,0));font-size:10.5px;color:#8b949e;
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #bar .ovie{color:var(--accent);font-weight:700;letter-spacing:1px}
+  #bar .grow{flex:1}
+  #bar button,#bar a{pointer-events:auto;cursor:pointer;font-family:inherit;font-size:10.5px;
+    border-radius:999px;padding:6px 14px;text-decoration:none;border:1px solid rgba(121,192,255,.25);
+    background:rgba(10,14,24,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#9fb0c3;
+    transition:box-shadow .2s ease,color .15s ease,border-color .15s ease}
+  #bar button:hover{color:var(--accent);border-color:var(--accent);
+    box-shadow:0 0 14px -3px color-mix(in srgb,var(--accent) 70%,transparent)}
+  #bar button.on{color:#56d364;border-color:#56d364;background:rgba(86,211,100,.08);
+    box-shadow:0 0 14px -3px rgba(86,211,100,.55)}
+  #bar button.rec{color:#f85149;border-color:#f85149;background:rgba(248,81,73,.1);
+    box-shadow:0 0 16px -3px rgba(248,81,73,.7);animation:recpulse 1.2s ease-in-out infinite}
+  @keyframes recpulse{50%{box-shadow:0 0 26px -2px rgba(248,81,73,.9)}}
+</style>
+</head>
+<body>
+<div id="hud">
+  <div class="brand">◴ OLLYWOO · an ovie on the DeltaVerse set</div>
+  <div class="role" id="prole">loading actor…</div>
+  <div id="pname">—</div>
+  <div class="dual">you are irecto · and · articipan</div>
+  <!-- voice and vision get their own lines. Sharing one #fx meant whichever
+       spoke last erased the other, so "faicey unavailable" would vanish the
+       moment the actor said anything — the one message you most need to keep. -->
+  <div class="dual" id="fx"></div>
+  <div class="dual" id="vfx"></div>
+</div>
+<div id="sub"><span class="who" id="subwho"></span><span id="subline"></span></div>
+<canvas id="scene"></canvas>
+<div id="vignette"></div>
+<div id="bar">
+  <span class="ovie">ovie</span>
+  <button id="speak" title="voicey — the actor speaks its persona lines">▶ speak</button>
+  <button id="voice" title="your mic — the set reacts (particles + glow)">◉ mic</button>
+  <button id="cam" title="faicey — your webcam onto the set; your face drives the actor">▢ cam</button>
+  <button id="camswap" title="switch camera" style="display:none">⇄ cam</button>
+  <button id="clip" title="record a WebM clip of the ovie">⏺ clip</button>
+  <button id="theme" title="head theme — primitive ⇄ gltf (evolutionary layers)">◫ theme</button>
+  <button id="console" title="irecto console — ultimate-input-field (terminal ⇄ aiml)">⌨ console</button>
+  <span class="grow"></span>
+  <a href="/" title="DeltaVerse">deltaverse ↩</a>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const personaId = params.get('persona') || '';
+
+function accentFor(id){ let h=0; for(const c of id) h=(h*31+c.charCodeAt(0))>>>0; return new THREE.Color(`hsl(${h%360},85%,62%)`); }
+
+async function loadPersona(id){
+  try{ const all = await (await fetch(surf('personas','/ollywoo/personas.json'),{cache:'no-store'})).json();
+    return all.find(p=>p.id===id) || all.find(p=>(p.name||'').toLowerCase()===id.toLowerCase()) || all[0] || null;
+  }catch(e){ return null; }
+}
+
+function panelTexture(p, accent){
+  const c=document.createElement('canvas'); c.width=1024; c.height=512; const x=c.getContext('2d');
+  x.fillStyle='rgba(8,12,20,0.92)'; x.fillRect(0,0,c.width,c.height);
+  x.strokeStyle='#'+accent.getHexString(); x.lineWidth=6; x.strokeRect(8,8,c.width-16,c.height-16);
+  x.fillStyle='#'+accent.getHexString(); x.font='bold 64px monospace'; x.fillText((p?.name||personaId||'actor').slice(0,26),48,110);
+  x.fillStyle='#b1bac4'; x.font='30px monospace'; let y=180;
+  const line=(k,v)=>{ if(!v)return; x.fillStyle='#6e7681'; x.fillText(k,48,y); x.fillStyle='#c9d1d9'; x.fillText(String(v).slice(0,46),230,y); y+=52; };
+  line('role',p?.role); line('agent',p?.agent); line('model',p?.model||(p?.model_tiers&&Object.values(p.model_tiers)[0]));
+  line('skills',(p?.skills||[]).slice(0,3).join(', ')); if(p?.walletPublicKey) line('wallet',p.walletPublicKey);
+  x.fillStyle='#e3b341'; x.font='22px monospace'; x.fillText('▸ voicey · faicey · DeltaVerse',48,470);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+
+function buildActor(accent){
+  const g=new THREE.Group();
+  const mat=new THREE.MeshStandardMaterial({color:accent,emissive:accent.clone().multiplyScalar(0.25),metalness:0.3,roughness:0.35});
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(0.28,0.7,8,20),mat); body.position.y=0.75; g.add(body);
+  // head group — rotates with the participant's head pose; carries the face rig
+  const headGroup=new THREE.Group(); headGroup.position.y=1.5; g.add(headGroup);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.26,32,24),mat); headGroup.add(head);
+  const dark=new THREE.MeshStandardMaterial({color:0x05070e,roughness:0.6,metalness:0.1});
+  const light=new THREE.MeshStandardMaterial({color:0xe8eef6,roughness:0.4});
+  const eye=new THREE.SphereGeometry(0.05,18,14);
+  const eyeL=new THREE.Mesh(eye,light); eyeL.position.set(-0.1,0.05,0.225); headGroup.add(eyeL);
+  const eyeR=new THREE.Mesh(eye,light); eyeR.position.set(0.1,0.05,0.225); headGroup.add(eyeR);
+  const pupG=new THREE.SphereGeometry(0.022,12,10);  // pupils — driven by eye gaze
+  const pupL=new THREE.Mesh(pupG,dark); pupL.position.set(-0.1,0.05,0.272); headGroup.add(pupL);
+  const pupR=new THREE.Mesh(pupG,dark); pupR.position.set(0.1,0.05,0.272); headGroup.add(pupR);
+  const browG=new THREE.BoxGeometry(0.1,0.018,0.02);
+  const browL=new THREE.Mesh(browG,dark); browL.position.set(-0.1,0.135,0.235); headGroup.add(browL);
+  const browR=new THREE.Mesh(browG,dark); browR.position.set(0.1,0.135,0.235); headGroup.add(browR);
+  const mouth=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.03,0.02),dark); mouth.position.set(0,-0.1,0.235); headGroup.add(mouth);
+  const cheekG=new THREE.SphereGeometry(0.07,16,12);  // cheeks — driven by cheekPuff
+  const cheekL=new THREE.Mesh(cheekG,mat); cheekL.position.set(-0.17,-0.04,0.16); headGroup.add(cheekL);
+  const cheekR=new THREE.Mesh(cheekG,mat); cheekR.position.set(0.17,-0.04,0.16); headGroup.add(cheekR);
+  const nose=new THREE.Mesh(new THREE.ConeGeometry(0.035,0.09,12),mat);  // nose — driven by noseSneer
+  nose.rotation.x=Math.PI/2; nose.position.set(0,-0.01,0.255); headGroup.add(nose);
+  const ringMat=new THREE.MeshStandardMaterial({color:accent,emissive:accent,emissiveIntensity:1.2});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.02,12,64),ringMat); ring.rotation.x=Math.PI/2; ring.position.y=0.05; g.add(ring);
+  g.userData={mat,ringMat,body,head,headGroup,eyeL,eyeR,pupL,pupR,browL,browR,mouth,cheekL,cheekR,nose,
+              brow0L:browL.position.y,brow0R:browR.position.y,
+              pup0L:pupL.position.clone(),pup0R:pupR.position.clone(),mouth0z:mouth.position.z,nose0y:nose.position.y};
+  return g;
+}
+
+function buildParticles(accent){
+  const N=2400, pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){ const r=4+Math.random()*9, th=Math.random()*6.283, ph=Math.acos(2*Math.random()-1);
+    pos[i*3]=r*Math.sin(ph)*Math.cos(th); pos[i*3+1]=Math.random()*8-1; pos[i*3+2]=r*Math.sin(ph)*Math.sin(th); }
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const mat=new THREE.PointsMaterial({color:accent,size:0.035,transparent:true,opacity:0.7,depthWrite:false,blending:THREE.AdditiveBlending});
+  return new THREE.Points(geo,mat);
+}
+
+function start(p){
+  const accent=accentFor(personaId||(p&&p.id)||'ollywoo');
+  const _hsl={}; accent.getHSL(_hsl); const baseHue=_hsl.h;   // voicey pitch shifts from here
+  document.documentElement.style.setProperty('--accent','#'+accent.getHexString());
+  $('prole').textContent=(p?.role||'actor')+(p?.model?' · '+p.model:'');
+  $('pname').textContent=p?.name||personaId||'unknown actor';
+
+  const canvas=$('scene');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight); renderer.xr.enabled=true;
+
+  const scene=new THREE.Scene();
+  const pmrem=new THREE.PMREMGenerator(renderer);
+  scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+  scene.background=new THREE.Color(0x05070e); scene.fog=new THREE.Fog(0x05070e,7,22);
+
+  const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.05,100); camera.position.set(0,1.5,3.6);
+  const rig=new THREE.Group(); rig.add(camera); scene.add(rig);   // motion-parallax rig
+  const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(0,1.0,0); controls.enableDamping=true; controls.update();
+
+  const grid=new THREE.GridHelper(24,48,accent.getHex(),0x141a28); grid.material.opacity=0.22; grid.material.transparent=true; scene.add(grid);
+  scene.add(new THREE.HemisphereLight(0xbfd4ff,0x202838,1.0));
+  const key=new THREE.DirectionalLight(0xffffff,1.4); key.position.set(3,6,4); scene.add(key);
+  const rim=new THREE.DirectionalLight(accent.getHex(),2.2); rim.position.set(-2.5,3,-3.5); scene.add(rim);  // accent rim light
+
+  // floor glow — a soft accent-colored disc under the actor (stage spotlight)
+  {
+    const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
+    const gr=x.createRadialGradient(128,128,10,128,128,128);
+    gr.addColorStop(0,'rgba(255,255,255,0.85)'); gr.addColorStop(0.35,'#'+accent.getHexString()+'66');
+    gr.addColorStop(1,'transparent'); x.fillStyle=gr; x.fillRect(0,0,256,256);
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+    const glow=new THREE.Mesh(new THREE.CircleGeometry(1.35,48),
+      new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending}));
+    glow.rotation.x=-Math.PI/2; glow.position.y=0.012; scene.add(glow);
+  }
+
+  // bloom — the set gets its cinema (bypassed inside WebXR sessions, where the composer can't run)
+  const composer=new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene,camera));
+  const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.55,0.85,0.72);
+  composer.addPass(bloom); composer.addPass(new OutputPass());
+
+  const particles=buildParticles(accent); scene.add(particles);
+  const actor=buildActor(accent); scene.add(actor);
+
+  // oscilloscope ring — the raw time-domain waveform wrapped around the actor.
+  // 256 taps decimated from the 2048-sample window; radius = base + sample.
+  const SCOPE_N=256, scopePos=new Float32Array(SCOPE_N*3);
+  const scopeGeo=new THREE.BufferGeometry(); scopeGeo.setAttribute('position',new THREE.BufferAttribute(scopePos,3));
+  const scopeMat=new THREE.LineBasicMaterial({color:accent,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+  const scope=new THREE.LineLoop(scopeGeo,scopeMat); scope.position.y=0.06; scene.add(scope);
+  for(let i=0;i<SCOPE_N;i++){ const a=i/SCOPE_N*Math.PI*2;                     // rest shape: a clean circle
+    scopePos[i*3]=Math.cos(a)*0.62; scopePos[i*3+1]=0; scopePos[i*3+2]=Math.sin(a)*0.62; }
+  const panel=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.8),new THREE.MeshBasicMaterial({map:panelTexture(p,accent),transparent:true}));
+  panel.position.set(0,2.25,0); scene.add(panel);
+
+  // ── wire theme: the participant's face CLONED live as a wireframe mesh ──
+  // Built from the FaceLandmarker tesselation topology (one line segment per
+  // canonical mesh connection) and refreshed every frame from the 478 raw
+  // landmarks — actual face geometry, not blendshape puppetry.
+  let wire=null;
+  function ensureWire(){
+    if(wire || !faiceyMod || !faiceyMod.topology) return wire;
+    const conns=faiceyMod.topology(); if(!conns.length) return null;
+    const pos=new Float32Array(conns.length*2*3);
+    const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    const mat=new THREE.LineBasicMaterial({color:accent,transparent:true,opacity:0.85,
+      blending:THREE.AdditiveBlending,depthWrite:false});
+    wire={conns,pos,geo,line:new THREE.LineSegments(geo,mat)};
+    wire.line.visible=false; actor.add(wire.line);
+    return wire;
+  }
+  function updateWire(points){
+    if(!wire) return; const S=0.62, cs=wire.conns, a=wire.pos;
+    for(let i=0;i<cs.length;i++){
+      const c=cs[i], p=points[c.start], q=points[c.end], o=i*6;
+      a[o  ]=-(p.x-0.5)*S; a[o+1]=-(p.y-0.5)*S+1.5; a[o+2]=(-p.z)*S+0.12;   // mirrored: behaves like a mirror
+      a[o+3]=-(q.x-0.5)*S; a[o+4]=-(q.y-0.5)*S+1.5; a[o+5]=(-q.z)*S+0.12;
+    }
+    wire.geo.attributes.position.needsUpdate=true;
+    wire.geo.computeBoundingSphere();
+  }
+
+  // ── head themes = evolutionary layers: primitive → gltf (morph) → wire (live clone) ──
+  function setTheme(name){
+    const u=actor.userData;
+    if(name!=='faice' && faice){ faice.group.visible=false; faice.detachDrag(); controls.enableRotate=true; }
+    if(name==='gltf' && u.gltf){ u.theme='gltf'; u.headGroup.visible=false; u.gltf.root.visible=true; if(wire)wire.line.visible=false; }
+    else if(name==='wire'){ u.theme='wire'; u.headGroup.visible=true; if(u.gltf)u.gltf.root.visible=false; }   // wire shows on face; primitive covers absence
+    else if(name==='faice'){ u.theme='faice'; u.headGroup.visible=false;
+      if(u.gltf)u.gltf.root.visible=false; if(wire)wire.line.visible=false;
+      ensureFaice().then(f=>{ if(f && actor.userData.theme==='faice'){ f.group.visible=true;
+        f.setCamera(faiceyOn?video:null);
+        // The globe turns only when grabbed, so OrbitControls must stop competing
+        // for the same drag — two things claiming one gesture is why "grab it"
+        // feels broken.
+        controls.enableRotate=false; f.attachDrag(renderer.domElement); } });
+    }
+    else { u.theme='primitive'; u.headGroup.visible=true; if(u.gltf) u.gltf.root.visible=false; if(wire)wire.line.visible=false;
+      if(faice){ faice.group.visible=false; faice.detachDrag(); controls.enableRotate=true; } }
+    const btn=$('theme'); if(btn) btn.textContent='◫ '+u.theme;
+  }
+  setTheme('primitive');
+  // theme resolution: URL ?theme= override > per-persona default (p.theme) > base layer 'dojo'.
+  // Evolutionary layers: dojo (base) · primitive · gltf. In the AR set gltf → morph head;
+  // the base layers (dojo, primitive) render the primitive head.
+  const want=(params.get('theme')||(p&&p.theme)||'dojo').toLowerCase();
+  const wantTheme = want==='gltf' ? 'gltf' : 'primitive';
+  new GLTFLoader().load('/ollywoo/facecap.glb',(gltf)=>{   // gltf morph-target head theme
+    const root=gltf.scene; let mesh=null; root.traverse(o=>{ if(o.isMesh && o.morphTargetDictionary && !mesh) mesh=o; });
+    if(!mesh) return;
+    const size=new THREE.Vector3(); new THREE.Box3().setFromObject(root).getSize(size);
+    root.scale.setScalar(0.62/Math.max(size.y,0.001));
+    const c=new THREE.Vector3(); new THREE.Box3().setFromObject(root).getCenter(c);
+    root.position.sub(c); root.position.y+=1.5; root.visible=false; actor.add(root);
+    actor.userData.gltf={root,mesh,dict:mesh.morphTargetDictionary,infl:mesh.morphTargetInfluences};
+    if(wantTheme==='gltf') setTheme('gltf');
+  }, undefined, ()=>{ /* keep primitive theme on load failure */ });
+  $('theme').onclick=()=>{ const u=actor.userData;                    // cycle: primitive → gltf → wire → …
+    const order=['primitive'].concat(u.gltf?['gltf']:[]).concat(faiceyOn?['wire']:[]).concat(['faice']);
+    setTheme(order[(order.indexOf(u.theme)+1)%order.length]); };
+
+  if(p?.avatar){ new THREE.TextureLoader().load(p.avatar,(tex)=>{ tex.colorSpace=THREE.SRGBColorSpace;
+    const av=new THREE.Mesh(new THREE.PlaneGeometry(0.9,0.9),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+    av.position.set(0,0.95,0.32); actor.add(av); },undefined,()=>{}); }
+
+  // ── mic: measurement-grade audio path ──
+  // fftSize 2048 @ the device sample rate → a 42ms analysis window: RMS level
+  // from the time domain (not a spectrum average), f0 by normalized
+  // autocorrelation with parabolic sub-sample refinement (the old argmax-FFT-bin
+  // approach had ~93 Hz resolution — useless for voice), and the raw waveform
+  // feeds the oscilloscope ring.
+  let analyser=null, ftime=null, micStream=null, actx=null, level=0;
+  let f0=0, f0conf=0, rms=0;
+  $('voice').onclick=async function(){
+    if(analyser){ try{micStream&&micStream.getTracks().forEach(t=>t.stop());}catch(e){}
+      try{micRec&&micRec.state==='recording'&&micRec.stop();}catch(e){} micRec=null;
+      try{actx&&actx.close();}catch(e){} actx=null; micStream=null; analyser=null; level=0; f0=0; f0conf=0; rms=0;   // browsers cap live AudioContexts — close, don't abandon
+      if(mon) mon.hideMic();
+      this.classList.remove('on'); this.textContent='◉ mic'; return; }
+    try{
+      micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+      actx=new (window.AudioContext||window.webkitAudioContext)();
+      const src=actx.createMediaStreamSource(micStream); analyser=actx.createAnalyser(); analyser.fftSize=2048; analyser.smoothingTimeConstant=.6;
+      src.connect(analyser); ftime=new Float32Array(analyser.fftSize);
+      this.classList.add('on'); this.textContent='◉ mic on';
+      // The mic is not just an input to the particle field — it is the VOICE
+      // half of a .persona. Opening it opens the instruments and the capture.
+      await openMonitor(); mon.showMic(analyser,{pitch:(b)=>detectPitch(b,actx.sampleRate),stream:micStream});
+      micRecorder(micStream);
+      wireTools();
+    }catch(e){ this.textContent='mic denied'; setTimeout(()=>{ this.textContent='◉ mic'; },1800); }
+  };
+
+  // detectPitch — normalized autocorrelation over a 1024-sample window.
+  // Search 70–1000 Hz; confidence = peak normalized correlation; the peak lag
+  // is refined by parabolic interpolation for sub-sample (sub-Hz) accuracy.
+  const _acf=new Float32Array(1024);
+  function detectPitch(buf,sr){
+    const N=1024;
+    let e=0; for(let i=0;i<N;i++) e+=buf[i]*buf[i];
+    const _rms=Math.sqrt(e/N);
+    if(_rms<0.012) return {f0:0,conf:0,rms:_rms};
+    // McLeod NSDF (normalized square difference) + first-peak selection — the
+    // MPM algorithm. NSDF peaks at the TRUE period without the windowing tilt
+    // of raw ACF; taking the FIRST local max within 90% of the global max
+    // (searching only past the first negative zero-crossing, which kills the
+    // short-lag "neighbors always correlate" bias) rejects both octave-down
+    // errors (period multiples peak equally) and search-floor lock-on.
+    const minLag=Math.max(2,Math.floor(sr/1000)), maxLag=Math.min(Math.floor(sr/70),N-2);
+    for(let lag=2;lag<=maxLag;lag++){
+      let ac=0,m=0;
+      for(let i=0;i<N-lag;i++){ ac+=buf[i]*buf[i+lag]; m+=buf[i]*buf[i]+buf[i+lag]*buf[i+lag]; }
+      _acf[lag]=2*ac/(m+1e-9);
+    }
+    // the crossing scan runs from lag 2 (NOT from the search floor — a
+    // fundamental whose lag sits just above the floor would be skipped and
+    // the octave below reported); the peak search then starts at the floor.
+    let cross=2; while(cross<maxLag && _acf[cross]>0) cross++;
+    const start=Math.max(cross,minLag);
+    let gmax=0; for(let lag=start;lag<=maxLag;lag++) if(_acf[lag]>gmax) gmax=_acf[lag];
+    if(gmax<0.25) return {f0:0,conf:gmax,rms:_rms};
+    const thr=gmax*0.9; let bestLag=0,best=0;
+    for(let lag=start+1;lag<maxLag;lag++){
+      if(_acf[lag]>=thr && _acf[lag]>=_acf[lag-1] && _acf[lag]>=_acf[lag+1]){ bestLag=lag; best=_acf[lag]; break; }
+    }
+    if(!bestLag){ for(let lag=start;lag<=maxLag;lag++) if(_acf[lag]===gmax){ bestLag=lag; best=gmax; break; } }
+    if(!bestLag) return {f0:0,conf:gmax,rms:_rms};
+    let lag=bestLag;                                        // parabolic refinement
+    if(lag>minLag&&lag<maxLag){ const a=_acf[lag-1],b=_acf[lag],c=_acf[lag+1];
+      const d=(a-c)/(2*(a-2*b+c)||1e-9); if(Math.abs(d)<1) lag+=d; }
+    return {f0:sr/lag,conf:best,rms:_rms};
+  }
+  const noteName=(f)=>{ if(!f) return '—'; const m=Math.round(12*Math.log2(f/440))+69;
+    return ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][((m%12)+12)%12]+(Math.floor(m/12)-1); };
+
+  // ── voicey: the actor speaks (persona lines → TTS tier → jaw-sync) ──
+  // The endpoint voicey.js has always looked for and never found. Same-origin
+  // /voicey (Apache proxies it to voaice); ?voaice= overrides for a local voaice
+  // on :7350. Without this, initVoicey() finds no url and every actor is stuck on
+  // the browser tier — which is why ⏺ clips have never captured a performance.
+  // Where this set's surfaces actually are. The page is served from BOTH
+  // deltaverse.pythai.net and mindx.pythai.net, and a hardcoded '/ollywoo/...'
+  // is only correct on a host that happens to serve it — so resolve, and let
+  // the adapter say when it had to borrow from a peer.
+  let ADAPTER = null;
+  const surf = (k, path) => (ADAPTER && ADAPTER[k] && ADAPTER[k] !== location.origin)
+    ? ADAPTER[k] + path : path;
+  window.OLLYWOO_VOAICE_URL = window.OLLYWOO_VOAICE_URL
+    || new URLSearchParams(location.search).get('voaice') || '/voicey';
+  let voiceyMod=null, voiceyTier=null, lineIdx=0, actorLevel=0;
+  $('speak').onclick=async function(){
+    if(voiceyMod && voiceyMod.speaking()){ voiceyMod.stopSpeaking();
+      this.classList.remove('on'); this.textContent='▶ speak'; return; }
+    try{
+      if(!voiceyMod){ voiceyMod=await import(surf('modules','/ollywoo/voicey.js'));
+        voiceyTier=(await voiceyMod.initVoicey(p)).tier; }
+      const lines=voiceyMod.linesFor(p);
+      const line=lines[lineIdx++ % lines.length];
+      this.classList.add('on'); this.textContent='⏹ speaking';
+      $('subwho').textContent=p?.name||personaId||'actor';       // cinematic subtitle
+      $('subline').textContent=line; $('sub').classList.add('show');
+      $('fx').textContent='voicey · …';
+      await voiceyMod.speak(line);
+      // Labelled AFTER the utterance, from the server's own X-Voaice-Backend —
+      // before it, the engine that will answer is not yet known. voicey.label()
+      // still says browser·approx on the approximated tier, unchanged.
+      const label=(voiceyMod.label&&voiceyMod.label())
+        ||(((voiceyMod.tierNow&&voiceyMod.tierNow())||voiceyTier)==='voaice'?'voaice':'browser·approx');
+      $('fx').textContent=`voicey · ${label}`;
+    }catch(e){ $('fx').textContent='voicey unavailable: '+(e.message||e); }
+    this.classList.remove('on'); this.textContent='▶ speak';
+    setTimeout(()=>{ if(!(voiceyMod&&voiceyMod.speaking())) $('sub').classList.remove('show'); },900);
+  };
+
+  // ── faicey: webcam → screen on the set ──
+  let camMesh=null, camStream=null, video=null, faiceyOn=false, faiceyMod=null;
+  let lastFace=null, lastVfx=0, faceSeenAt=0;
+  $('cam').onclick=async function(){
+    if(camMesh){ try{camStream&&camStream.getTracks().forEach(t=>t.stop());}catch(e){}
+      try{ camMesh.material.map.dispose(); camMesh.material.dispose(); }catch(e){}   // free the VideoTexture (GPU) per toggle
+      scene.remove(camMesh); camMesh=null; camStream=null;
+      if(video){ try{video.srcObject=null;}catch(e){} video=null; }
+      try{ faiceyMod&&faiceyMod.disposeFaicey&&faiceyMod.disposeFaicey(); }catch(e){}   // release the FaceLandmarker wasm
+      if(wire){ wire.line.visible=false; }                                              // the clone leaves with the camera
+      if(actor.userData.theme==='wire') setTheme('primitive');
+      faiceyOn=false; lastFace=null; $('vfx').textContent='camera off';
+      if(faice) faice.setCamera(null);          // lids close rather than showing a frozen frame
+      if(mon) mon.hideCam();
+      const sw=$('camswap'); if(sw) sw.style.display='none';
+      this.classList.remove('on'); this.textContent='▢ cam'; return; }
+    // A camera can fail in six distinct ways and they need six distinct answers.
+    // This used to collapse every one of them into "cam denied", which is wrong
+    // for five of the six and tells the director nothing they can act on.
+    if(!window.isSecureContext){ $('vfx').textContent='camera needs https (or localhost) — this page is not a secure context'; return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ $('vfx').textContent='this browser exposes no camera API'; return; }
+    try{
+      $('vfx').textContent='camera · requesting permission…';
+      // `ideal`, never a bare value: a hard facingMode over-constrains on desktops
+      // with a single webcam and throws OverconstrainedError instead of just
+      // giving you the camera that exists.
+      const want={ video:{ facingMode:{ideal:'user'}, width:{ideal:1280}, height:{ideal:720} }, audio:false };
+      if(camDeviceId) want.video.deviceId={exact:camDeviceId};
+      try{ camStream=await navigator.mediaDevices.getUserMedia(want); }
+      catch(e){
+        if(e && e.name==='OverconstrainedError'){ $('vfx').textContent='camera · retrying without constraints…';
+          camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false}); }
+        else throw e;
+      }
+      video=document.createElement('video'); video.srcObject=camStream; video.muted=true; video.playsInline=true; await video.play();
+      await listCameras();
+      const vtex=new THREE.VideoTexture(video); vtex.colorSpace=THREE.SRGBColorSpace;
+      camMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.2),new THREE.MeshBasicMaterial({map:vtex}));
+      camMesh.position.set(2.0,1.3,-0.6); camMesh.rotation.y=-0.5; scene.add(camMesh);
+      this.classList.add('on'); this.textContent='▢ cam on';
+      let tr=camStream.getVideoTracks()[0];
+      // If we landed on the infrared sensor and an RGB one exists, move once,
+      // automatically, and SAY SO — the director should know the picture changed
+      // under them and why.
+      if(!camAutoSwapped && tr && looksInfrared(tr.label)){
+        try{
+          const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+          const rgb=devs.find(d=>!looksInfrared(d.label));
+          if(rgb){
+            camAutoSwapped=true;
+            $('vfx').textContent=`camera · "${tr.label}" is the infrared sensor (grey static) — switching to "${rgb.label}"…`;
+            camStream.getTracks().forEach(t=>t.stop());
+            camStream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:rgb.deviceId}},audio:false});
+            tr=camStream.getVideoTracks()[0];
+            video.srcObject=camStream; await video.play();
+          }
+        }catch(e){ /* keep the IR stream rather than none; ⇄ cam is still there */ }
+      }
+      const st=tr?tr.getSettings():{};
+      camLabel=(tr&&tr.label)||'camera';
+      $('vfx').textContent=`camera · ${camLabel} · ${st.width||'?'}×${st.height||'?'} @ ${Math.round(st.frameRate||0)}fps · loading face model (13 MB)…`;
+
+      // THE DISPLAY OPENS HERE — before faicey, and outside its try.
+      // It used to live inside the face-tracking block, so a slow or failed
+      // 13 MB MediaPipe fetch took the camera VIEWER down with it. The picture
+      // is the camera's; face tracking is a separate capability layered on top,
+      // and one must never be able to hide the other.
+      await openMonitor(); mon.showCam(camStream,{face:()=>lastFace});
+      if(faice) faice.setCamera(video);        // the globe's eyes ARE this camera
+      wireTools();
+
+      // faicey — face recognition + distance finder over the same webcam.
+      // The model is ~3.7 MB + ~9.5 MB of wasm, so say so: a silent 13 MB fetch
+      // on a slow link is indistinguishable from a hang.
+      try{
+        faiceyMod=await import(surf('modules','/ollywoo/faicey.js')); await faiceyMod.initFaicey(); faiceyOn=true;
+        this.textContent='▢ cam · faicey';
+        $('vfx').textContent=`camera · ${camLabel} · ${st.width||'?'}×${st.height||'?'} · faicey ready — looking for a face…`;
+      }
+      catch(e){ $('vfx').textContent='camera on, but faicey (face tracking) failed: '+(e.message||e); }
+    }catch(e){
+      // Name the actual failure. Every branch here is a different user action.
+      const n=(e&&e.name)||'', m=(e&&e.message)||String(e);
+      const why =
+        n==='NotAllowedError'   ? 'camera blocked — allow it via the icon in the address bar, then press cam again' :
+        n==='NotFoundError'     ? 'no camera found on this device' :
+        n==='NotReadableError'  ? 'camera is busy — another app or tab already has it' :
+        n==='OverconstrainedError' ? 'no camera matches the requested format' :
+        n==='SecurityError'     ? 'camera blocked by browser security policy' :
+        n==='AbortError'        ? 'camera start was aborted' :
+        `camera failed: ${m}`;
+      $('vfx').textContent=why;
+      this.textContent='▢ cam ✕'; setTimeout(()=>{ this.textContent='▢ cam'; },2400);
+    }
+  };
+
+  // Many laptops expose TWO camera functions: the RGB sensor and an INFRARED one
+  // for face-unlock. They are both plain videoinputs, and if the browser hands
+  // you the IR sensor the picture is grey static — a real capture of a scene lit
+  // by an illuminator that is not on. It looks exactly like a broken driver, and
+  // it is not one. Measured on an HP Wide Vision FHD: /dev/video0 is "HP W"
+  // (RGB, MJPG+YUYV), /dev/video2 is "HP I" (IR, YUYV only).
+  //
+  // This is a LABEL HEURISTIC and therefore fallible — vendors name these
+  // devices however they like. So it only ever DE-prioritises, never refuses:
+  // if every camera looks infrared we still open one, because a fuzzy picture
+  // beats no picture, and the ⇄ cam button remains the reliable manual answer.
+  const IR_HINT=/(\binfra-?red\b|\bir\b|\bdepth\b|\btof\b|[:\s]I$|\bIR\s*camera\b)/i;
+  const looksInfrared=(label)=>IR_HINT.test(String(label||''));
+
+  // Camera picker — enumerateDevices only returns real labels AFTER permission
+  // is granted, so this is called post-getUserMedia and the button only appears
+  // when there is genuinely a choice to make.
+  let camDeviceId=null, camLabel='', camAutoSwapped=false;
+  async function listCameras(){
+    try{
+      const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+      const btn=$('camswap');
+      if(!btn) return;
+      btn.style.display = devs.length>1 ? '' : 'none';
+      btn.dataset.count = devs.length;
+      btn.onclick=async()=>{
+        const cur=camStream&&camStream.getVideoTracks()[0];
+        const curId=cur&&cur.getSettings().deviceId;
+        const i=devs.findIndex(d=>d.deviceId===curId);
+        camDeviceId=devs[(i+1+devs.length)%devs.length].deviceId;
+        $('cam').click();                   // off
+        setTimeout(()=>$('cam').click(),120); // and on again, on the next device
+      };
+    }catch(e){ /* enumeration is a nicety, never a blocker */ }
+  }
+
+  // ── the instruments, and the .persona the ARTICIPAN forges from them ──
+  //
+  // ollywoo makes the articipan the IRECTO of a .persona built from their own
+  // face and voice. So the mic and the camera are not decorations feeding a
+  // particle field — they are the two capture stages:
+  //
+  //   camera → faceprint  (478 landmarks, pose, inter-ocular distance) → the FACE
+  //   mic    → voiceprint + a reference clip                           → the VOICE
+  //
+  // Both are held here until the articipan forges them into a .persona.
+  let mon=null, micRec=null, micChunks=[], voiceClip=null, facePrint=null, voicePrint=null, voiceRefId=null;
+  // Scene direction from the irecto — layered ON the .prompt, never written into it.
+  let direction='';
+  let akeu=null;   // the makeup department, loaded when first called for
+  let faice=null;  // the BASIC FAICE globe — organs that ARE the devices
+  async function ensureFaice(){
+    if(faice) return faice;
+    try{
+      const { createFaice } = await import(surf('modules','/ollywoo/faice.js'));
+      faice = createFaice(THREE, { accent:'#'+accent.getHexString(), radius:0.42 });
+      faice.group.position.y = 1.5;          // where the head sits on the body
+      faice.group.visible = false;
+      actor.add(faice.group);
+    }catch(e){ $('fx').textContent='faice unavailable: '+(e.message||e); faice=null; }
+    return faice;
+  }
+  async function openMonitor(){
+    if(!mon){ const { mountMonitor } = await import(surf('modules','/ollywoo/monitor.js'));
+      mon = mountMonitor({accent:'#'+accent.getHexString()}); }
+    return mon;
+  }
+  // A rolling recording, so "capture my voice" is instant rather than a countdown.
+  function micRecorder(stream){
+    try{
+      const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(m=>MediaRecorder.isTypeSupported?.(m))||'';
+      micRec=new MediaRecorder(stream, mime?{mimeType:mime}:undefined); micChunks=[];
+      micRec.ondataavailable=(e)=>{ if(e.data.size){ micChunks.push(e.data); if(micChunks.length>12) micChunks.shift(); } };
+      micRec.start(1000);   // one second per chunk → up to ~12s of rolling voice
+    }catch(e){ micRec=null; }
+  }
+
+  function wireTools(){
+    if(!mon) return;
+    // ── voicey tools (mic) ──
+    mon.setMicTools([
+      {label:'⊙ capture voice', title:'take a reference clip + the 18-decimal forensic voiceprint',
+       run:async({say})=>{
+         if(!micChunks.length) return 'no audio yet — speak for a second first';
+         voiceClip=new Blob(micChunks,{type:micChunks[0].type||'audio/webm'});
+         // Measure with voaice's REAL instrument, not an in-page approximation.
+         // Forensic gives six measures at 18-decimal fixed point plus a sha256
+         // identity hash — the same substrate the SoundWave voiceprint registers
+         // on chain. Computing f0/rms here instead would be choosing to be less
+         // accurate than a tool that already exists.
+         say('measuring — 18-dp forensic voiceprint…');
+         try{
+           const { toMonoWav } = await import(surf('modules','/ollywoo/monitor.js'));
+           const wav=await toMonoWav(voiceClip, 24000);
+           const r=await fetch('/voicey/measure',{method:'POST',headers:{'Content-Type':'audio/wav'},body:wav.blob});
+           const j=await r.json();
+           if(!r.ok) throw new Error(j.error||`measure failed (${r.status})`);
+           voicePrint={ ...j, source:'voaice/Forensic', at:new Date().toISOString() };
+           const f=j.features||{};
+           return `voice captured · <b>${(voiceClip.size/1024).toFixed(0)} KB</b> · ${j.seconds}s`
+                + `<br>print <b>${String(j.hash).slice(0,18)}…</b> · precision ${(+j.precision).toFixed(3)}`
+                + ` · integrity <b>${j.integrity}</b> · snr ${(+((j.snr||{}).snrDb||0)).toFixed(1)} dB`
+                + `<br><span style="opacity:.7">f0 ${(+(f.dominantFrequency||0)).toFixed(0)} Hz · HNR ${(+(f.harmonicNoiseRatio||0)).toFixed(3)} · 6 measures at 18 dp</span>`;
+         }catch(e){
+           // Fall back to the in-page numbers, and SAY they are the lesser thing.
+           const pd=ftime?detectPitch(ftime,actx.sampleRate):null;
+           voicePrint={ f0: pd&&pd.f0?+pd.f0.toFixed(2):null, conf: pd?+pd.conf.toFixed(3):null,
+                        rms:+rms.toFixed(4), source:'in-page f0/rms (approximate)', at:new Date().toISOString() };
+           return `voice captured · <b>${(voiceClip.size/1024).toFixed(0)} KB</b>`
+                + `<br><span style="opacity:.75">forensic measure unavailable (${e.message}) — kept the in-page`
+                + ` approximation instead: f0 ${voicePrint.f0??'—'} Hz. This is NOT the 18-dp print.</span>`;
+         }
+       }},
+      {label:'▷ play back', title:'hear what was captured', run:async()=>{
+         if(!voiceClip) return 'nothing captured yet';
+         const a=new Audio(URL.createObjectURL(voiceClip)); await a.play(); return 'playing your capture';
+       }},
+      {label:'⇧ clone my voice', title:'upload the capture as a reference — the actor then speaks in YOUR voice',
+       run:async({say})=>{
+         if(!voiceClip) return 'capture your voice first';
+         say('converting to WAV in the browser (the host has no transcoder)…');
+         const { toMonoWav } = await import(surf('modules','/ollywoo/monitor.js'));
+         const wav=await toMonoWav(voiceClip, 24000);
+         if(wav.seconds < 1) return `capture is only ${wav.seconds.toFixed(1)}s — speak for a second or two`;
+         say(`uploading ${(wav.blob.size/1024).toFixed(0)} KB · ${wav.seconds.toFixed(1)}s…`);
+         const r=await fetch('/voicey/ref',{method:'POST',headers:{'Content-Type':'audio/wav'},body:wav.blob});
+         const j=await r.json().catch(()=>({}));
+         if(!r.ok) throw new Error(j.error||`upload failed (${r.status})`);
+         voiceRefId=j.ref;
+         return `cloned · ref <b>${j.ref.slice(0,12)}…</b> · ${j.seconds}s @ ${j.sampleRate} Hz`
+              + `<br><span style="opacity:.75">the actor now speaks in your voice — but clone synthesis is ~6x SLOWER`
+              + ` than realtime here, so the first line takes a while. Each line is cached after.</span>`;
+       }},
+      {label:'◍ speak as me', title:'the actor says a line in YOUR cloned voice', run:async()=>{
+         if(!voiceRefId) return 'clone your voice first (⇧)';
+         const r=await sayLine(linesFor()[0]||'This is my voice.',{ref:voiceRefId});
+         return `spoke via <b>${r.backend}</b> in your cloned voice`;
+       }},
+      {label:'🔊 tts', title:'hear the actor speak', run:async()=>{
+         const r=await sayLine(linesFor()[0]||'I am here.'); return `spoke via <b>${r.backend}</b>`; }},
+      {label:'⛭ forge .persona', title:'compose the .persona from what you captured', run:()=>forgePersona()},
+    ]);
+    // ── faice clone tools (cam) ──
+    mon.setCamTools([
+      {label:'◉ capture face', title:'take a faceprint — the FACE of your .persona',
+       run:()=>{
+         const f=lastFace;
+         if(!(f&&f.present&&f.points)) return 'no face in frame — centre yourself first';
+         facePrint={ points:f.points.map(pt=>[+pt.x.toFixed(5),+pt.y.toFixed(5),+pt.z.toFixed(5)]),
+                     iod:+f.iod.toFixed(5), distance_m:f.distance_m, proximity:+f.proximity.toFixed(3),
+                     pose:f.pose?{pitch:+f.pose.pitch.toFixed(4),yaw:+f.pose.yaw.toFixed(4),roll:+f.pose.roll.toFixed(4)}:null,
+                     at:new Date().toISOString() };
+         return `face captured · <b>${facePrint.points.length}</b> landmarks · iod <b>${facePrint.iod}</b> · ${facePrint.distance_m} m`;
+       }},
+      {label:'◎ check landmarks', title:'grade what MediaPipe is actually returning — 2 second sample',
+       run:async({say})=>{
+         if(!faiceyOn) return 'camera off — /cam first';
+         // Grading, not eyeballing. Dots that LOOK like they track can still be
+         // jittery, partial, or locked to a bad pose, and none of that is
+         // visible at a glance. Sample a window and measure it.
+         const N=60, frames=[];
+         say('sampling 60 frames (~2s) — hold still and face the camera…');
+         for(let i=0;i<N;i++){ frames.push(lastFace&&lastFace.present?lastFace:null); await new Promise(r=>setTimeout(r,33)); }
+         const seen=frames.filter(Boolean);
+         if(!seen.length) return 'no face detected in 2 seconds of frames — the camera may be the IR sensor (⇄ cam) or the face is out of frame';
+         const presence=seen.length/N;
+         const pts=seen[0].points?seen[0].points.length:0;
+         // Per-vertex jitter: how much each landmark wanders while you hold still.
+         // This is the number that separates "tracking" from "twitching".
+         let jitter=null;
+         const withPts=seen.filter(f=>f.points&&f.points.length===pts);
+         if(withPts.length>8 && pts){
+           let acc=0;
+           for(let v=0;v<pts;v+=8){
+             let mx=0,my=0; for(const f of withPts){ mx+=f.points[v].x; my+=f.points[v].y; }
+             mx/=withPts.length; my/=withPts.length;
+             let s=0; for(const f of withPts){ s+=(f.points[v].x-mx)**2+(f.points[v].y-my)**2; }
+             acc+=Math.sqrt(s/withPts.length);
+           }
+           jitter=acc/Math.ceil(pts/8);
+         }
+         const iods=seen.map(f=>f.iod).filter(Boolean);
+         const iodM=iods.reduce((a,b)=>a+b,0)/(iods.length||1);
+         const iodS=Math.sqrt(iods.reduce((a,b)=>a+(b-iodM)**2,0)/(iods.length||1));
+         const poses=seen.map(f=>f.pose).filter(Boolean);
+         const yaw=poses.length?poses.reduce((a,p)=>a+Math.abs(p.yaw),0)/poses.length:null;
+         const pitch=poses.length?poses.reduce((a,p)=>a+Math.abs(p.pitch),0)/poses.length:null;
+         // The verdict names the WORST thing found, because a mean of good and
+         // bad reads as fine and is not.
+         const bad=[];
+         if(presence<0.9) bad.push(`intermittent detection (${(presence*100)|0}% of frames)`);
+         if(pts!==478) bad.push(`${pts} landmarks, expected 478`);
+         if(jitter!==null && jitter>0.004) bad.push(`jittery (${(jitter*1000).toFixed(2)} milli-units/vertex)`);
+         if(iodM<0.06) bad.push(`too far from the camera (iod ${iodM.toFixed(3)})`);
+         if(yaw!==null && yaw>0.45) bad.push(`turned away (mean |yaw| ${yaw.toFixed(2)} rad)`);
+         const verdict = !bad.length ? 'USABLE'
+                       : bad.length===1 ? 'MARGINAL' : 'UNUSABLE';
+         return `landmarks <b>${verdict}</b>`
+           + `<br>presence ${(presence*100)|0}% · points <b>${pts}</b> · jitter ${jitter===null?'—':(jitter*1000).toFixed(2)+' mu/vtx'}`
+           + `<br>iod ${iodM.toFixed(4)} ±${iodS.toFixed(4)} · |yaw| ${yaw===null?'—':yaw.toFixed(2)} · |pitch| ${pitch===null?'—':pitch.toFixed(2)} rad`
+           + (bad.length?`<br><span style="opacity:.8">${bad.join(' · ')}</span>`:'<br><span style="opacity:.7">geometry is steady and complete — safe to capture a faceprint</span>');
+       }},
+      {label:'◫ clone on set', title:'render your captured face as the actor (the wire clone)', toggle:true,
+       run:()=>{ if(!faiceyOn) return 'camera off'; setTheme(actor.userData.theme==='wire'?'primitive':'wire');
+                 return `head layer → <b>${actor.userData.theme}</b>`; }},
+      {label:'⛭ forge .persona', title:'compose the .persona from what you captured', run:()=>forgePersona()},
+    ]);
+  }
+
+  // forgePersona — the articipan becomes the irecto of their own actor.
+  //
+  // HONEST about the three facets: .actor and .agent are composed here from what
+  // was actually captured. .model is NOT — an imprinted model comes from
+  // mindXtrain's dream → weights → imprint on a node, and no browser can make
+  // one. So the bundle names the model facet as PENDING rather than shipping a
+  // field that looks trained and is not.
+  function forgePersona(){
+    if(!facePrint && !voiceClip) return 'capture a face and/or a voice first';
+    const id=(p?.id||personaId||'articipan')+'-'+Date.now().toString(36);
+    const bundle={
+      persona_version:1, id, name:`${p?.name||'articipan'} (forged)`,
+      forged_by:'ollywoo', forged_at:new Date().toISOString(), staged_from:p?.id||personaId||null,
+      actor:{ face:facePrint?{landmarks:facePrint.points.length,iod:facePrint.iod,pose:facePrint.pose,captured_at:facePrint.at}:null,
+              voice:voicePrint?{...voicePrint, reference_clip_bytes:voiceClip?voiceClip.size:0, ref:voiceRefId||null, cloneable:!!voiceRefId}:null,
+              theme:actor.userData.theme },
+      agent:{ role:p?.role||null, traits:p?.traits||[], skills:p?.skills||[] },
+      mind:{ prompt:p?.prompt||null, direction:direction||null,
+             source:p?.id?`persona:${p.id}`:null,
+             note:'the .prompt is the actor\'s instruction; direction is what the irecto added for this scene' },
+      model:{ status:'pending_imprint',
+              note:'a .model facet is produced by mindXtrain (dream → weights → imprint) on a node; the browser captures face and voice only' },
+      voice_examples:(p?.voice_examples||[]).slice(0,8),
+    };
+    const blob=new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${id}.persona.json`; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    return `forged <b>${id}.persona.json</b> · face ${facePrint?'✓':'—'} · voice ${voiceClip?'✓':'—'}`
+         + ` · model <b>pending imprint</b> (mindXtrain, on a node)`;
+  }
+
+  // ── irecto console: the ultimate-input-field, wired to this set ──
+  // terminal ⇄ aiml is the device's dual role made operable: aiml addresses the
+  // actor, terminal directs the set. Connection strings are named and probeable
+  // (☎ home) so the console can always say where it is talking to and prove it.
+  let uif=null;
+  const CMDS=[
+    {name:'speak',   args:'<line>',   help:"the actor speaks a line (its own corpus plays from /voicey)"},
+    {name:'persona', args:'<id>',     help:'recast — load another actor onto the set'},
+    {name:'cast',    args:'',         help:'list the personas on this set'},
+    {name:'theme',   args:'[name]',   help:'head layer — primitive · gltf · wire'},
+    {name:'cam',     args:'',         help:'toggle the webcam (faicey)'},
+    {name:'mic',     args:'',         help:'toggle your mic — the set reacts'},
+    {name:'clip',    args:'',         help:'start / stop recording the ovie'},
+    {name:'voice',   args:'',         help:'which engine is actually speaking'},
+    {name:'look',    args:'',         help:'what the camera can see right now'},
+    {name:'prompt',  args:'[direction]', help:"the actor's .prompt — the MIND facet; add text to direct the scene"},
+    {name:'mind',    args:'',         help:'can this actor reason here, and through what'},
+    {name:'akeu',    args:'[skin] [hair] [colour]', help:'MAKEUP — skin and hair for the actor; bare /akeu lists what is stocked'},
+    {name:'adapter', args:'',         help:'where this set found its surfaces, and what it had to borrow'},
+  ];
+  async function openConsole(){
+    if(uif){ uif.toggle(); return; }
+    const { mountUIF } = await import(surf('modules','/ollywoo/uif.js'));
+    uif = mountUIF({
+      accent:'#'+accent.getHexString(),
+      title:`irecto · ${p?.name||personaId||'set'}`,
+      commands:CMDS,
+      // Named connection strings. /voicey is same-origin here (the deltaverse
+      // vhost proxies it), so the actor's voice is one hop away.
+      connections:[
+        {id:'voicey', label:'voicey', url:'/voicey', home:'/voicey/health', voices:'/voicey/voices'},
+        {id:'set',    label:'set',    url:''},
+      ],
+      onSpeak:(text)=>sayLine(text),
+      // TTS: type a line, hear the actor say it. Free text is synthesised by
+      // audiocpp on the server (bounded + cached); ◑ picks any preset voice, so
+      // the same line can be auditioned across the whole cast.
+      onTTS:async(text,{voice})=>{
+        const r=await sayLine(text,{voice});
+        if(!r.ok) throw new Error(r.why||'no voice tier');
+        return r.backend;
+      },
+      onTTSStop:()=>{ try{ voiceyMod&&voiceyMod.stopSpeaking&&voiceyMod.stopSpeaking(); }catch(e){} },
+      // Hear ONE named actor without recasting the set. No text is sent, so the
+      // server plays that persona's own first line — pre-rendered, hence instant
+      // and free, which is what lets the whole cast be auditioned on a click.
+      onCast:async(id,voice)=>{
+        const r=await sayLine('',{persona:id,voice,who:id});
+        if(!r.ok) throw new Error(r.why||'no voice tier');
+        return r.backend;
+      },
+      onAsk:async(text,conn)=>{
+        // aiml: address the actor. Its OWN lines are pre-rendered and served;
+        // anything else is not in the corpus, and /voicey answers 400 by design
+        // rather than synthesising arbitrary text on a 2-core box. Say so, and
+        // fall back to the browser voice, labelled.
+        const said=await sayLine(text);
+        return said.ok ? `spoke via ${said.backend}` : `${said.why} — spoke via ${said.backend}`;
+      },
+      onCommand:async(name,args,rest)=>{
+        switch(name){
+          case 'speak':  { const r=await sayLine(rest||linesFor()[0]); return `spoke via ${r.backend}`; }
+          case 'persona':{ if(!args[0]) return 'usage: /persona <id>';
+                           location.search=`?persona=${encodeURIComponent(args[0])}`; return 'recasting…'; }
+          case 'cast':   { const all=await (await fetch(surf('personas','/ollywoo/personas.json'))).json();
+                           return all.map(x=>`  ${x.id.padEnd(18)} ${x.name||''}`).join('\n'); }
+          case 'theme':  { $('theme').click(); return 'theme → '+actor.userData.theme; }
+          case 'cam':    { $('cam').click(); return 'camera toggled'; }
+          case 'mic':    { $('voice').click(); return 'mic toggled'; }
+          case 'clip':   { $('clip').click(); return 'clip toggled'; }
+          case 'voice':  { const t=(voiceyMod&&voiceyMod.label&&voiceyMod.label())||'not initialised';
+                           return `voice tier: ${t}`; }
+          case 'prompt': {
+            if(!p?.prompt) return `${p?.name||personaId} carries no .prompt`;
+            if(rest){ direction=(direction?direction+' ':'')+rest;
+              return `direction added — the actor is now also: <b>${rest}</b>`
+                   + `<br><span style="opacity:.7">scene direction rides ON TOP of the .prompt; it is never written back into the persona</span>`; }
+            return p.prompt + (direction?`\n\n[irecto direction] ${direction}`:'');
+          }
+          case 'mind': {
+            // The honest answer, probed rather than assumed. ollywoo can make an
+            // actor SPEAK; whether it can make one THINK depends on a reasoning
+            // endpoint this page can actually reach, and today none of them are.
+            const lines=[`.prompt: ${p?.prompt?String(p.prompt).length+' chars':'absent'}`,
+                         `direction: ${direction||'(none)'}`];
+            for(const [label,url] of [['mindx /llm/chat','https://mindx.pythai.net/llm/chat'],
+                                      ['mindx /chat/docs','https://mindx.pythai.net/chat/docs?question=ping']]){
+              try{ const r=await fetch(url,{method:'POST',mode:'cors'});
+                   lines.push(`${label}: HTTP ${r.status}`); }
+              catch(e){ lines.push(`${label}: unreachable from this origin (CORS)`); }
+            }
+            lines.push('the actor SPEAKS from its corpus and your lines; it does not reason here');
+            return lines.join('\n');
+          }
+          case 'akeu': {
+            // Makeup is its own department: it owns materials and hair, nothing
+            // functional. The actor works identically without it.
+            if(!akeu){ const { createAkeu } = await import(surf('modules','/ollywoo/akeu.js'));
+              akeu = createAkeu(THREE,{accent:'#'+accent.getHexString()}); }
+            if(!args.length) return `skin:   ${akeu.skins().join(' ')}\nhair:   ${akeu.hairs().join(' ')}\ncolour: ${akeu.colors().join(' ')}\nnow:    ${JSON.stringify(akeu.look())}`;
+            const ud=actor.userData;
+            // Makeup follows the actor onto whichever head is staged. The globe
+            // is a different skin surface and a different crown radius, so the
+            // department is told which body it is working on rather than
+            // assuming the primitive one.
+            const onFaice = ud.theme==='faice' && faice;
+            const target = onFaice
+              ? { skinMeshes:[faice.group.children[0]], crown:faice.group, radius:0.42 }
+              : { skinMeshes:[ud.head,ud.cheekL,ud.cheekR,ud.nose,ud.body].filter(Boolean),
+                  crown:ud.headGroup, radius:0.26 };
+            const r=akeu.apply(target, { skin:args[0], hair:args[1], hairColor:args[2] });
+            return `akeu · on <b>${onFaice?'faice':ud.theme}</b> · skin <b>${r.skin}</b> · hair <b>${r.hair}</b> ${r.hairColor}`
+                 + (r.unknown.length?`<br><span style="opacity:.7">not stocked, fell back: ${r.unknown.join(', ')}</span>`:'');
+          }
+          case 'adapter': {
+            const ad=window.OLLYWOO_ADAPTER;
+            if(!ad) return 'adapter did not load — running on same-origin paths';
+            const r=ad.resolved()||await ad.resolve();
+            return ad.report() + (r.notes.length? '\n'+r.notes.join('\n') : '\nnothing borrowed — every surface is on this host');
+          }
+          case 'look':   { const f=lastFace;
+                           if(!faiceyOn) return 'camera off — /cam to open it';
+                           return f&&f.present ? `face ✓ ${f.distance_m}m · ${Math.round(f.proximity*100)}% near`
+                                               : `${camLabel||'camera'} on · no face in frame`; }
+          default: return `unknown command "${name}" — /help`;
+        }
+      },
+    });
+    uif.setActions([
+      {label:'🗣 speak', title:"the actor speaks the current line", run:()=>uif.ask('/speak '+ (uif.el.querySelector('[data-ta]').value||''))},
+      {label:'◫ theme', title:'cycle the head layer', run:()=>$('theme').click()},
+      {label:'▢ cam',   title:'toggle the webcam',    run:()=>$('cam').click()},
+      {label:'⏺ clip',  title:'record the ovie',      run:()=>$('clip').click()},
+    ]);
+    uif.open();
+  }
+  $('console').onclick=()=>openConsole();
+  // ` opens the console the way a terminal does, but never while typing in one.
+  addEventListener('keydown',(e)=>{ if(e.key==='`' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'')){ e.preventDefault(); openConsole(); } });
+
+  // sayLine — one path to the actor's voice for every caller (button, console,
+  // aiml). Returns what ACTUALLY spoke, so the caller can report it honestly.
+  async function sayLine(text,opts={}){
+    try{
+      if(!voiceyMod){ voiceyMod=await import(surf('modules','/ollywoo/voicey.js')); voiceyTier=(await voiceyMod.initVoicey(p)).tier; }
+      // The subtitle names WHO is speaking. During a cast audition that is not
+      // the staged actor, so it must follow the request rather than the set.
+      $('subwho').textContent=(opts.who||p?.name||personaId||'actor')+(opts.voice?` · ${opts.voice}`:'');
+      $('subline').textContent=text||'…'; $('sub').classList.add('show');
+      await voiceyMod.speak(text,{voice:opts.voice,persona:opts.persona,ref:opts.ref});
+      setTimeout(()=>{ if(!voiceyMod.speaking()) $('sub').classList.remove('show'); },900);
+      const backend=(voiceyMod.label&&voiceyMod.label())||'voaice';
+      const ok=/audiocpp|voaice/.test(backend);
+      return {ok, backend, why: ok?'':'not one of this actor’s corpus lines'};
+    }catch(e){ return {ok:false, backend:'none', why:e.message||String(e)}; }
+  }
+  const linesFor=()=>(voiceyMod&&voiceyMod.linesFor)?voiceyMod.linesFor(p):[''];
+
+  // ── clip: record the ovie (canvas + mic if on) — webm where supported, mp4 on Safari ──
+  let rec=null, chunks=[];
+  $('clip').onclick=function(){
+    if(rec && rec.state==='recording'){ rec.stop(); return; }
+    try{
+      const mime=['video/webm;codecs=vp9,opus','video/webm','video/mp4']
+        .find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+      const cs=renderer.domElement.captureStream(30);
+      if(micStream) micStream.getAudioTracks().forEach(t=>cs.addTrack(t));
+      // actor speech into the clip — the voaice tier exposes a real audio track;
+      // the browser speechSynthesis tier has no capturable output (honest limit)
+      if(voiceyMod) voiceyMod.getAudioTracks().forEach(t=>cs.addTrack(t));
+      rec=new MediaRecorder(cs, mime?{mimeType:mime}:undefined); chunks=[];
+      rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+      rec.onstop=()=>{ const type=mime||'video/webm', ext=type.includes('mp4')?'mp4':'webm';
+        const blob=new Blob(chunks,{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a');
+        a.href=url; a.download=`ovie-${personaId||(p&&p.id)||'actor'}-${Date.now()}.${ext}`; a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),4000);
+        this.classList.remove('rec'); this.textContent='⏺ clip'; };
+      rec.start(); this.classList.add('rec'); this.textContent='⏹ stop';
+    }catch(e){ this.textContent='clip n/a'; }
+  };
+
+  // ── motion: pointer + device-orientation parallax (you direct by moving) ──
+  const tilt={x:0,y:0};
+  addEventListener('pointermove',e=>{ tilt.x=(e.clientX/innerWidth-0.5); tilt.y=(e.clientY/innerHeight-0.5); });
+  addEventListener('deviceorientation',e=>{ if(e.gamma!=null){ tilt.x=Math.max(-0.5,Math.min(0.5,e.gamma/45)); tilt.y=Math.max(-0.5,Math.min(0.5,(e.beta-40)/45)); } });
+
+  import('three/addons/webxr/ARButton.js').then(({ARButton})=>{ try{
+    const b=ARButton.createButton(renderer,{optionalFeatures:['dom-overlay'],domOverlay:{root:document.body}}); b.id='ARButton';
+    b.style.bottom='58px'; document.body.appendChild(b);
+  }catch(e){} }).catch(()=>{});
+
+  addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight);
+    composer.setSize(innerWidth,innerHeight); bloom.resolution.set(innerWidth,innerHeight); });   // DPR follows the monitor
+
+  const t0=performance.now(); let fxAt=0; const _camPos=new THREE.Vector3();
+  renderer.setAnimationLoop(()=>{
+    const t=(performance.now()-t0)/1000;
+    if(analyser){
+      analyser.getFloatTimeDomainData(ftime);
+      const pd=detectPitch(ftime,actx.sampleRate); rms=pd.rms; f0conf=pd.conf;
+      if(pd.f0 && pd.conf>0.3){   // temporal smoothing: frames vote; single-frame noise (±25 cents) averages out
+        f0=(f0 && Math.abs(1200*Math.log2(pd.f0/f0))<200) ? f0+(pd.f0-f0)*0.35 : pd.f0;
+      }
+      level += (Math.min(1,rms*3.2) - level)*0.3;                       // level = RMS, not spectrum average
+      if(pd.f0 && pd.conf>0.3){                                          // pitch-class → hue: same note, same color
+        const pc=(((12*Math.log2(pd.f0/440))%12)+12)%12;
+        particles.material.color.setHSL((baseHue+pc/12*0.5)%1,0.85,0.62);
+      }
+      const step=ftime.length/SCOPE_N|0;                                 // oscilloscope: waveform → ring radius
+      for(let i=0;i<SCOPE_N;i++){ const a=i/SCOPE_N*Math.PI*2, r=0.62+Math.max(-0.45,Math.min(0.45,ftime[i*step]*1.6));
+        scopePos[i*3]=Math.cos(a)*r; scopePos[i*3+2]=Math.sin(a)*r; }
+      scopeGeo.attributes.position.needsUpdate=true;
+      scopeMat.opacity+=(Math.min(0.9,level*3)-scopeMat.opacity)*0.2;
+    } else if(scopeMat.opacity>0.01){ scopeMat.opacity*=0.9; }
+    let jaw=0, facePresent=false; const ud=actor.userData;
+    actorLevel=voiceyMod?voiceyMod.level():0;   // voicey: the actor's own speech envelope
+    if(faiceyOn && faiceyMod){ const f=faiceyMod.detect(video, performance.now());
+      lastFace=f;   // hoisted so the HUD can report what the camera is actually seeing
+      if(f && f.present){ facePresent=true; const bs=f.blendshapes;
+        const wantScale=0.8+f.proximity*0.6;                 // distance finder: lean in → the actor grows (eased)
+        actor.scale.setScalar(actor.scale.x+(wantScale-actor.scale.x)*0.15);
+        tilt.x=f.head.x; tilt.y=f.head.y;                    // your face directs the camera (parallax)
+        // the shared expression vocabulary (faicey.derive — same read as the Director's senses)
+        const d=faiceyMod.derive(bs); jaw=d.jaw;
+        const gx=d.gazeX, gy=d.gazeY, smile=d.smile, pucker=d.pucker, puff=d.puff,
+              sneer=d.sneer, brow=bs['browInnerUp']||0, bdl=d.browDownL, bdr=d.browDownR, wide=d.wide;
+        if(ud.theme==='wire' && f.points){
+          // wire theme: the face CLONE — 478 live landmarks through the canonical
+          // tesselation; geometry, pose and expression arrive in the points themselves
+          if(ensureWire()){ updateWire(f.points); wire.line.visible=true; ud.headGroup.visible=false; }
+        } else if(ud.theme==='gltf' && ud.gltf){
+          // gltf morph-target head — drive every matching ARKit morph generically
+          const dict=ud.gltf.dict, infl=ud.gltf.infl;
+          for(const n in bs){ const i=dict[n]; if(i!==undefined) infl[i] += (bs[n]-infl[i])*0.5; }
+          if(f.pose){ const r=ud.gltf.root;
+            r.rotation.x+=(f.pose.pitch-r.rotation.x)*0.4; r.rotation.y+=(-f.pose.yaw-r.rotation.y)*0.4; r.rotation.z+=(-f.pose.roll-r.rotation.z)*0.4; }
+        } else {
+          // primitive head theme — procedural rig
+          if(f.pose){ ud.headGroup.rotation.x+=(f.pose.pitch-ud.headGroup.rotation.x)*0.4;
+            ud.headGroup.rotation.y+=(-f.pose.yaw-ud.headGroup.rotation.y)*0.4; ud.headGroup.rotation.z+=(-f.pose.roll-ud.headGroup.rotation.z)*0.4; }
+          ud.eyeL.scale.y+=((1-(bs['eyeBlinkLeft']||0)*0.9+(bs['eyeWideLeft']||0)*0.5)-ud.eyeL.scale.y)*0.5;
+          ud.eyeR.scale.y+=((1-(bs['eyeBlinkRight']||0)*0.9+(bs['eyeWideRight']||0)*0.5)-ud.eyeR.scale.y)*0.5;
+          ud.pupL.position.x=ud.pup0L.x-gx*0.028; ud.pupR.position.x=ud.pup0R.x-gx*0.028;
+          ud.pupL.position.y=ud.pup0L.y+gy*0.025; ud.pupR.position.y=ud.pup0R.y+gy*0.025;
+          ud.mouth.scale.y+=((1+jaw*6)-ud.mouth.scale.y)*0.5;
+          ud.mouth.scale.x+=((1+smile*0.7-pucker*0.5)-ud.mouth.scale.x)*0.4;
+          ud.mouth.scale.z+=((1+pucker*2.5)-ud.mouth.scale.z)*0.4; ud.mouth.position.z=ud.mouth0z+pucker*0.03;
+          ud.cheekL.scale.setScalar(1+puff*0.7); ud.cheekR.scale.setScalar(1+puff*0.7);
+          ud.nose.position.y=ud.nose0y+sneer*0.03; ud.nose.scale.setScalar(1+sneer*0.5);
+          ud.browL.position.y=ud.brow0L+brow*0.03-bdl*0.03; ud.browR.position.y=ud.brow0R+brow*0.03-bdr*0.03;
+          ud.browL.rotation.z=bdl*0.4; ud.browR.rotation.z=-bdr*0.4;
+        }
+        if(performance.now()-fxAt>120){ fxAt=performance.now();   // readout at ~8 Hz — the HUD is for eyes, not for frames
+          const mic=analyser&&f0conf>0.3?` · f0 ${f0.toFixed(1)} Hz ${noteName(f0)}`:'';
+          $('fx').textContent=`faicey · ${ud.theme} · ~${f.distance_m} m · yaw ${((f.pose?.yaw||0)*57.3|0)}° pitch ${((f.pose?.pitch||0)*57.3|0)}° · jaw ${(jaw*100|0)}% smile ${(smile*100|0)}% gaze ${(gx*100|0)},${(gy*100|0)} puff ${(puff*100|0)}% pucker ${(pucker*100|0)}% wide ${(wide*100|0)}% brow ${(((bdl+bdr)/2)*100|0)}% sneer ${(sneer*100|0)}%${mic}`; }
+      } else if(f){ $('fx').textContent='faicey · searching for a face…'; } }
+    if(analyser && !faiceyOn && performance.now()-fxAt>120){ fxAt=performance.now();   // mic-only readout: the oscilloscope's numbers
+      $('fx').textContent=`mic · rms ${(rms*100).toFixed(1)}% · f0 ${f0&&f0conf>0.3?f0.toFixed(1)+' Hz · '+noteName(f0):'—'} · conf ${(f0conf*100|0)}%`; }
+    // voicey jaw-sync. VISEMES FIRST: the mouth shape whisper measured for this
+    // moment of this line. Loudness cannot tell "oo" from "ah", and a closed-lip
+    // "m" is often louder than an open "a" — so an amplitude jaw is a level
+    // meter wearing a mouth. The envelope stays as the fallback for the moments
+    // before the track lands, and for hosts with no aligner at all.
+    const vis = (voiceyMod && voiceyMod.viseme) ? voiceyMod.viseme() : null;
+    if(!facePresent && (vis || actorLevel>0.02)){
+      // (articipan face capture takes precedence: the irecto's face outranks the actor's autopilot)
+      const jawTarget = vis ? vis.jaw : Math.min(1, actorLevel*1.4);
+      if(ud.theme==='gltf' && ud.gltf){ const d=ud.gltf.dict, infl=ud.gltf.infl;
+        const i=d['jawOpen'];
+        if(i!==undefined) infl[i]+=(jawTarget-infl[i])*0.6;
+        // A real viseme carries lip shape too, not just an opening — that is what
+        // makes it read as speech rather than a hinge.
+        if(vis){
+          const pu=d['mouthPucker'], sl=d['mouthSmileLeft'], sr=d['mouthSmileRight'];
+          if(pu!==undefined) infl[pu]+=(vis.pucker-infl[pu])*0.5;
+          if(sl!==undefined) infl[sl]+=(vis.spread-infl[sl])*0.5;
+          if(sr!==undefined) infl[sr]+=(vis.spread-infl[sr])*0.5;
+        }
+      } else if(ud.mouth){
+        ud.mouth.scale.y+=((1+jawTarget*5)-ud.mouth.scale.y)*0.55;
+        if(vis) ud.mouth.scale.x+=((1+vis.spread*0.6-vis.pucker*0.45)-ud.mouth.scale.x)*0.5;
+      }
+      if(vis && performance.now()-fxAt>200){ fxAt=performance.now();
+        $('fx').textContent=`voicey · ${(voiceyMod.label&&voiceyMod.label())||'voaice'} · viseme ${vis.v}`; }
+    } else if(!facePresent){                   // rest to neutral when no face (per theme)
+      if(ud.theme==='wire'){ if(wire){ wire.line.visible=false; } ud.headGroup.visible=true; }   // no face → primitive covers; never headless
+      if(ud.theme==='gltf' && ud.gltf){ const infl=ud.gltf.infl, r=ud.gltf.root;
+        for(let i=0;i<infl.length;i++) infl[i]*=0.85; r.rotation.x*=0.9; r.rotation.y*=0.9; r.rotation.z*=0.9;
+      } else if(ud.headGroup){
+        ud.headGroup.rotation.x*=0.9; ud.headGroup.rotation.y*=0.9; ud.headGroup.rotation.z*=0.9;
+        ud.eyeL.scale.y+=(1-ud.eyeL.scale.y)*0.2; ud.eyeR.scale.y+=(1-ud.eyeR.scale.y)*0.2;
+        ud.mouth.scale.y+=(1-ud.mouth.scale.y)*0.2; ud.mouth.scale.x+=(1-ud.mouth.scale.x)*0.2; ud.mouth.scale.z+=(1-ud.mouth.scale.z)*0.2;
+        ud.pupL.position.x+=(ud.pup0L.x-ud.pupL.position.x)*0.2; ud.pupL.position.y+=(ud.pup0L.y-ud.pupL.position.y)*0.2;
+        ud.pupR.position.x+=(ud.pup0R.x-ud.pupR.position.x)*0.2; ud.pupR.position.y+=(ud.pup0R.y-ud.pupR.position.y)*0.2;
+        ud.cheekL.scale.setScalar(ud.cheekL.scale.x+(1-ud.cheekL.scale.x)*0.2);
+        ud.cheekR.scale.setScalar(ud.cheekR.scale.x+(1-ud.cheekR.scale.x)*0.2);
+        ud.nose.position.y+=(ud.nose0y-ud.nose.position.y)*0.2; ud.nose.scale.setScalar(ud.nose.scale.x+(1-ud.nose.scale.x)*0.2);
+        ud.browL.rotation.z*=0.8; ud.browR.rotation.z*=0.8;
+      }
+    }
+    const energy=Math.max(level,actorLevel);   // set energy: participant mic OR the actor's speech
+    const pulse=1+energy*1.6;
+    actor.position.y=Math.sin(t*1.4)*0.06;
+    if(facePresent){ /* the director's face holds the pose */ }
+    else if(actorLevel>0.02){ actor.rotation.y%=6.283; actor.rotation.y*=0.9; }  // speaking: face the audience
+    else actor.rotation.y=t*0.4;                                                 // idle: turntable
+    actor.userData.mat.emissiveIntensity=0.25+energy*2.2; actor.userData.head.scale.setScalar(1+level*0.4);
+    actor.userData.ringMat.emissiveIntensity=1.2+energy*4; actor.userData.ring.scale.setScalar(pulse);
+    particles.rotation.y=t*0.03; particles.material.size=0.035+energy*0.08; particles.material.opacity=0.5+energy*0.5;
+    panel.lookAt(camera.getWorldPosition(_camPos));
+    rig.position.x += (tilt.x*0.8 - rig.position.x)*0.05; rig.position.y += (-tilt.y*0.5 - rig.position.y)*0.05;  // parallax
+    controls.update();
+    bloom.strength=0.55+energy*0.5;                       // the set blooms with its energy
+    // "can the camera see?" answered continuously, not just at startup — a camera
+    // that opened successfully and sees nothing looks identical to a broken one
+    // unless the HUD says which. Throttled to ~4 Hz; the loop runs at 60.
+    if(faiceyOn && performance.now()-lastVfx>250){
+      lastVfx=performance.now();
+      const f=lastFace;
+      if(f && f.present){
+        faceSeenAt=performance.now();
+        $('vfx').textContent = `faicey · face ✓ ${f.distance_m}m · ${Math.round(f.proximity*100)}% near · ${f.landmarks||478} points`
+          + (actor.userData.theme==='wire' ? ' · cloning' : '');
+      } else {
+        // Label-independent safety net. If we have seen no face for a while and
+        // there IS another camera, the most likely cause is that this one cannot
+        // see — a covered lens, or the infrared sensor the label heuristic above
+        // failed to recognise. Say which button fixes it.
+        const dry=(performance.now()-faceSeenAt)/1000;
+        const alt=$('camswap') && $('camswap').style.display!=='none';
+        $('vfx').textContent = `faicey · ${camLabel||'camera'} on · no face in frame`
+          + (dry>6 && alt ? ' — if the picture is static or grey, press ⇄ cam: this may be the infrared sensor'
+                          : ' — centre yourself and light your face');
+      }
+    }
+    // The FAICE globe: every organ fed its REAL signal, so what the face is doing
+    // is what the machine is doing. No signal, no motion — a still organ here
+    // means that device is not running, which is information.
+    if(faice && actor.userData.theme==='faice'){
+      faice.update({
+        wave: voiceyMod&&voiceyMod.wave?voiceyMod.wave():null,   // mouth = the speaker
+        speaking: !!(voiceyMod&&voiceyMod.speaking&&voiceyMod.speaking()),
+        level: actorLevel,
+        micLevel: analyser?level:0,                              // ears = the microphones
+        f0, f0conf,                                              // brows = inflection
+        camOn: faiceyOn && !!video,                              // eyes = the camera
+      });
+    }
+    if(renderer.xr.isPresenting) renderer.render(scene,camera);   // XR: composer can't drive the headset
+    else composer.render();
+  });
+}
+
+(async ()=>{
+  // Resolve the world first: loadPersona() fetches the cast, and every module
+  // import after this point routes through whatever the adapter found.
+  try{
+    const ad=await import('/ollywoo/adapter.js');
+    ADAPTER=await ad.resolve();
+    if(ADAPTER.notes.length) console.warn('[ollywoo adapter]', ADAPTER.notes.join(' | '));
+    window.OLLYWOO_ADAPTER=ad;
+  }catch(e){ console.warn('[ollywoo] adapter unavailable, using same-origin paths:', e.message); }
+  const p=await loadPersona(personaId);
+  start(p);
+  // loadPersona falls back to the first actor, so signal the default staging on the fx line
+  if(!personaId) $('fx').textContent='no ?persona=<id> — staging the default actor'+(p?.name?' · '+p.name:'');
+})();
+</script>
+</body>
+</html>

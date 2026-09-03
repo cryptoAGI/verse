@@ -1,0 +1,37 @@
+{
+ "key": "0cb629936742fc4f7246209c",
+ "voice": "zen",
+ "voiceName": "ZEN",
+ "source": "t",
+ "title": "",
+ "engine": "mindX docspeech: espeak-ng en-zen+zen -> libsndfile Ogg/Opus",
+ "engineNote": "ZEN \u2014 one English assembled from the Englishes of East Asia: syllable-timed, unhurried",
+ "layered": false,
+ "wpm": null,
+ "sampleRate": 22050,
+ "generated": "2026-09-03T04:40:57.000Z",
+ "renderSeconds": 0.17,
+ "realtimeFactor": 32.0,
+ "blocks": 1,
+ "words": 9,
+ "seconds": 5.395,
+ "bytes": 16030,
+ "download": "/audio/paste/0cb629936742fc4f7246209c/part-01.opus",
+ "parts": [
+  {
+   "n": 1,
+   "file": "part-01.opus",
+   "url": "/audio/paste/0cb629936742fc4f7246209c/part-01.opus",
+   "seconds": 5.395,
+   "bytes": 16030,
+   "from": 0,
+   "to": 0,
+   "marks": [
+    {
+     "block": 0,
+     "at": 0.0
+    }
+   ]
+  }
+ ]
+}

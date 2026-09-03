@@ -1,0 +1,16 @@
+{
+  "name": "chainmarketcap — ALLCHAIN",
+  "short_name": "chainmarketcap",
+  "description": "Every EVM chain ranked by the market cap of the token it actually runs on: verified RPC endpoints, block explorers, chain IDs and one-click MetaMask add-chain.",
+  "start_url": "/chainmarketcap.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e0e13",
+  "theme_color": "#2ecc71",
+  "icons": [
+    { "src": "/gfx/chainmarketcap/chainmarketcap-mark-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/gfx/chainmarketcap/chainmarketcap-mark-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/gfx/chainmarketcap/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/gfx/chainmarketcap/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

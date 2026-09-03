@@ -1,0 +1,201 @@
+{
+ "key": "c5cfbc2852a395c64087274d",
+ "voice": "kitt",
+ "voiceName": "K.I.T.T",
+ "source": "https://deltaverse.pythai.net/docsreader",
+ "title": "docsreader",
+ "engine": "mindX docspeech: espeak-ng en-kitt+kitt -> libsndfile Ogg/Opus",
+ "engineNote": "K.I.T.T \u2014 the voice of the car from the Knight Rider television show",
+ "layered": false,
+ "wpm": null,
+ "sampleRate": 22050,
+ "generated": "2026-09-03T04:53:36.000Z",
+ "renderSeconds": 9.37,
+ "realtimeFactor": 44.2,
+ "blocks": 42,
+ "words": 978,
+ "seconds": 413.862,
+ "bytes": 1198635,
+ "download": "/audio/paste/c5cfbc2852a395c64087274d/part-01.opus",
+ "parts": [
+  {
+   "n": 1,
+   "file": "part-01.opus",
+   "url": "/audio/paste/c5cfbc2852a395c64087274d/part-01.opus",
+   "seconds": 413.862,
+   "bytes": 1198635,
+   "from": 0,
+   "to": 41,
+   "marks": [
+    {
+     "block": 0,
+     "at": 0.0
+    },
+    {
+     "block": 1,
+     "at": 1.992
+    },
+    {
+     "block": 2,
+     "at": 9.521
+    },
+    {
+     "block": 3,
+     "at": 11.332
+    },
+    {
+     "block": 4,
+     "at": 30.993
+    },
+    {
+     "block": 5,
+     "at": 33.827
+    },
+    {
+     "block": 6,
+     "at": 65.389
+    },
+    {
+     "block": 7,
+     "at": 74.466
+    },
+    {
+     "block": 8,
+     "at": 78.257
+    },
+    {
+     "block": 9,
+     "at": 92.127
+    },
+    {
+     "block": 10,
+     "at": 112.494
+    },
+    {
+     "block": 11,
+     "at": 113.798
+    },
+    {
+     "block": 12,
+     "at": 118.787
+    },
+    {
+     "block": 13,
+     "at": 127.024
+    },
+    {
+     "block": 14,
+     "at": 134.498
+    },
+    {
+     "block": 15,
+     "at": 135.982
+    },
+    {
+     "block": 16,
+     "at": 148.642
+    },
+    {
+     "block": 17,
+     "at": 168.189
+    },
+    {
+     "block": 18,
+     "at": 169.652
+    },
+    {
+     "block": 19,
+     "at": 191.283
+    },
+    {
+     "block": 20,
+     "at": 232.266
+    },
+    {
+     "block": 21,
+     "at": 245.642
+    },
+    {
+     "block": 22,
+     "at": 247.65
+    },
+    {
+     "block": 23,
+     "at": 253.075
+    },
+    {
+     "block": 24,
+     "at": 270.816
+    },
+    {
+     "block": 25,
+     "at": 279.544
+    },
+    {
+     "block": 26,
+     "at": 283.918
+    },
+    {
+     "block": 27,
+     "at": 294.848
+    },
+    {
+     "block": 28,
+     "at": 313.585
+    },
+    {
+     "block": 29,
+     "at": 327.584
+    },
+    {
+     "block": 30,
+     "at": 329.851
+    },
+    {
+     "block": 31,
+     "at": 349.246
+    },
+    {
+     "block": 32,
+     "at": 371.141
+    },
+    {
+     "block": 33,
+     "at": 372.836
+    },
+    {
+     "block": 34,
+     "at": 377.824
+    },
+    {
+     "block": 35,
+     "at": 383.657
+    },
+    {
+     "block": 36,
+     "at": 389.207
+    },
+    {
+     "block": 37,
+     "at": 392.798
+    },
+    {
+     "block": 38,
+     "at": 394.086
+    },
+    {
+     "block": 39,
+     "at": 398.941
+    },
+    {
+     "block": 40,
+     "at": 403.643
+    },
+    {
+     "block": 41,
+     "at": 407.792
+    }
+   ]
+  }
+ ]
+}

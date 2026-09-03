@@ -1,0 +1,41 @@
+MIT License
+
+Copyright (c) 2026 Professor Codephreak / PYTHAI / AgenticPlace
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+NOTE ON SCOPE — this file is the repository DEFAULT, not a blanket grant.
+
+This MIT grant covers the backend of this repository: the RAGE ingestors, the
+embedding client, the pgvector/pgvectorscale schema and installer, the
+conversion-to-database-storage code, the tier-map generator, and the
+server-side services. It does NOT cover:
+
+  * first-party client-exposed code (anything a browser downloads and
+    executes) — that is licensed "Apache-2.0 OR GPL-3.0-or-later"; see
+    LICENSE-APACHE, LICENSE-GPL and LICENSING.md;
+  * vendored third-party code and assets, which keep their own upstream
+    licences — see NOTICE;
+  * four typeface files and two binary model/mesh assets that are carved
+    out entirely — see LICENSING.md, "Carve-outs".
+
+LICENSING.md states, per directory, which licence applies and why. Read it
+before assuming this file governs a given path.

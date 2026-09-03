@@ -1,0 +1,201 @@
+{
+ "key": "55af1494ef085eb57c040d1e",
+ "voice": "jaimla",
+ "voiceName": "JAIMLA",
+ "source": "https://deltaverse.pythai.net/docsreader",
+ "title": "docsreader",
+ "engine": "mindX docspeech: piper en_GB-jenny_dioco-medium -> libsndfile Ogg/Opus",
+ "engineNote": "jaimla \u2014 neural (piper jenny), British female, unhurried",
+ "layered": false,
+ "wpm": null,
+ "sampleRate": 22050,
+ "generated": "2026-09-03T04:56:19.000Z",
+ "renderSeconds": 163.76,
+ "realtimeFactor": 2.4,
+ "blocks": 42,
+ "words": 978,
+ "seconds": 386.499,
+ "bytes": 1130731,
+ "download": "/audio/paste/55af1494ef085eb57c040d1e/part-01.opus",
+ "parts": [
+  {
+   "n": 1,
+   "file": "part-01.opus",
+   "url": "/audio/paste/55af1494ef085eb57c040d1e/part-01.opus",
+   "seconds": 386.499,
+   "bytes": 1130731,
+   "from": 0,
+   "to": 41,
+   "marks": [
+    {
+     "block": 0,
+     "at": 0.0
+    },
+    {
+     "block": 1,
+     "at": 1.859
+    },
+    {
+     "block": 2,
+     "at": 8.111
+    },
+    {
+     "block": 3,
+     "at": 9.68
+    },
+    {
+     "block": 4,
+     "at": 29.852
+    },
+    {
+     "block": 5,
+     "at": 32.327
+    },
+    {
+     "block": 6,
+     "at": 62.178
+    },
+    {
+     "block": 7,
+     "at": 69.695
+    },
+    {
+     "block": 8,
+     "at": 73.052
+    },
+    {
+     "block": 9,
+     "at": 84.691
+    },
+    {
+     "block": 10,
+     "at": 104.155
+    },
+    {
+     "block": 11,
+     "at": 105.26
+    },
+    {
+     "block": 12,
+     "at": 110.149
+    },
+    {
+     "block": 13,
+     "at": 118.313
+    },
+    {
+     "block": 14,
+     "at": 124.502
+    },
+    {
+     "block": 15,
+     "at": 125.746
+    },
+    {
+     "block": 16,
+     "at": 139.123
+    },
+    {
+     "block": 17,
+     "at": 157.735
+    },
+    {
+     "block": 18,
+     "at": 158.875
+    },
+    {
+     "block": 19,
+     "at": 179.945
+    },
+    {
+     "block": 20,
+     "at": 218.972
+    },
+    {
+     "block": 21,
+     "at": 232.441
+    },
+    {
+     "block": 22,
+     "at": 233.998
+    },
+    {
+     "block": 23,
+     "at": 238.331
+    },
+    {
+     "block": 24,
+     "at": 255.465
+    },
+    {
+     "block": 25,
+     "at": 264.011
+    },
+    {
+     "block": 26,
+     "at": 268.123
+    },
+    {
+     "block": 27,
+     "at": 278.81
+    },
+    {
+     "block": 28,
+     "at": 297.368
+    },
+    {
+     "block": 29,
+     "at": 310.702
+    },
+    {
+     "block": 30,
+     "at": 312.805
+    },
+    {
+     "block": 31,
+     "at": 331.422
+    },
+    {
+     "block": 32,
+     "at": 350.862
+    },
+    {
+     "block": 33,
+     "at": 352.199
+    },
+    {
+     "block": 34,
+     "at": 356.613
+    },
+    {
+     "block": 35,
+     "at": 361.444
+    },
+    {
+     "block": 36,
+     "at": 365.881
+    },
+    {
+     "block": 37,
+     "at": 368.843
+    },
+    {
+     "block": 38,
+     "at": 369.878
+    },
+    {
+     "block": 39,
+     "at": 374.036
+    },
+    {
+     "block": 40,
+     "at": 377.799
+    },
+    {
+     "block": 41,
+     "at": 381.458
+    }
+   ]
+  }
+ ]
+}

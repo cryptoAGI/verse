@@ -1,0 +1,605 @@
+================================================================================
+NOTICE
+verse — github.com/cryptoAGI/verse
+================================================================================
+
+This product includes software developed by
+    Professor Codephreak / PYTHAI / AgenticPlace
+Copyright (c) 2026 Professor Codephreak / PYTHAI / AgenticPlace
+
+First-party client-exposed code in this repository is licensed
+"Apache-2.0 OR GPL-3.0-or-later" (see LICENSE-APACHE and LICENSE-GPL).
+First-party backend code is licensed MIT (see LICENSE).
+LICENSING.md states, per directory, which licence applies and why.
+
+This NOTICE file is delivered under section 4(d) of the Apache License,
+Version 2.0. It also carries the attribution notices required by the MIT,
+ISC, BSD-3-Clause, CC0-1.0, SIL OFL 1.1 and MgOpen terms of the third-party
+works redistributed here, because those obligations are of the same kind and
+keeping one list is more auditable than keeping six.
+
+Redistributors: this file must travel with the work.
+
+STATUS OF THE LICENSES/ DIRECTORY: the entries below reference full upstream
+licence texts under LICENSES/. That directory is NOT YET POPULATED. Four of
+the ten texts are available from verified local sources and six must be
+fetched from upstream; see LICENSING.md section 8, item 12, for the per-file
+status. Do not retype any of them from memory.
+
+--------------------------------------------------------------------------------
+HOW TO READ THIS FILE
+--------------------------------------------------------------------------------
+
+Each entry gives: the path AS IT SITS IN THIS REPOSITORY, the upstream
+project and its address, the licence, and where the full licence text lives.
+Entries marked [GAP FIXED HERE] are cases where the upstream licence text was
+NOT present in the bytes as served on deltaverse.pythai.net and has been added
+for this publication. Entries marked [UNRESOLVED] are honest gaps: the work is
+redistributed but its exact terms could not be established locally, and an
+operator decision is recorded in LICENSING.md before it ships.
+
+Paths assume the live docroot is published at `www/` in this repository. If it
+is published at the repository root instead, drop the `www/` prefix; nothing
+else changes.
+
+================================================================================
+1. CLIENT-EXPOSED THIRD-PARTY CODE (the browser downloads and executes this)
+================================================================================
+
+--------------------------------------------------------------------------------
+1.1  three.js
+--------------------------------------------------------------------------------
+Path:      www/vendor/three/build/ (three.core.min.js, three.module.min.js,
+           three.tsl.min.js, three.webgpu.min.js) and www/vendor/three/addons/
+           (360 addon modules)
+Upstream:  three.js — https://github.com/mrdoob/three.js
+Licence:   MIT
+Text:      www/vendor/three/LICENSE (present in-tree, verbatim upstream)
+Notice:    "The MIT License — Copyright (c) 2010-2026 three.js authors"
+
+Version note, recorded because the tree is not internally consistent:
+  three.core.min.js and three.module.min.js carry
+      @license / Copyright 2010-2026 Three.js Authors / SPDX-License-Identifier: MIT
+  and declare  const t = "184"  (r184).
+  three.tsl.min.js and three.webgpu.min.js carry
+      Copyright 2010-2025 Three.js Authors
+  and www/vendor/three/MANIFEST.json describes that tier as
+      "r0.182 (standalone bundle; carries its own core)".
+  Two three.js revisions therefore ship side by side. Both are MIT; only the
+  provenance record was imprecise, and this note is the correction.
+
+Not covered by www/vendor/three/LICENSE, despite living inside that tree —
+see 1.2, 1.3, 1.4 and 4.1. www/vendor/three/machine.mjs and the 49
+www/vendor/**/index.html folder guards are NOT three.js at all — see 5.
+
+--------------------------------------------------------------------------------
+1.2  lil-gui
+--------------------------------------------------------------------------------
+Path:      www/vendor/three/addons/libs/lil-gui.module.min.js
+Upstream:  lil-gui — https://github.com/georgealways/lil-gui
+Version:   0.17.0
+Licence:   MIT
+Copyright: Copyright (c) George Michael Brower
+Text:      LICENSES/MIT-lil-gui.txt   [GAP FIXED HERE]
+
+A separate copyright holder redistributed inside the three.js addons tree.
+www/vendor/three/LICENSE does not cover it. The file's own header declares
+"@version 0.17.0 / @author George Michael Brower / @license MIT" but the MIT
+text itself is not reproduced in the served bytes; MIT requires the copyright
+notice and permission notice to accompany the copy, so the text is added.
+The icon webfont embedded in that file as a base64 data: URI is lil-gui's own
+asset and is covered by the same MIT grant.
+
+--------------------------------------------------------------------------------
+1.3  potpack
+--------------------------------------------------------------------------------
+Path:      www/vendor/three/addons/libs/potpack.module.js
+Upstream:  potpack (v2) — https://github.com/mapbox/potpack
+Licence:   ISC
+Copyright: Copyright (c) Vladimir Agafonkin
+Text:      LICENSES/ISC-potpack.txt   [GAP FIXED HERE]
+
+ISC, not MIT — a different licence text, and it cannot be folded into the
+three.js entry. The in-tree file already carries the correct provenance trail
+in its own header ("Source/algorithm: github.com/mapbox/potpack (v2) —
+(c) Vladimir Agafonkin, ISC License"); what was missing is the permission
+notice ISC requires to accompany the copy, which is added.
+
+--------------------------------------------------------------------------------
+1.4  TinyEXR and OpenEXR (inside EXRLoader)
+--------------------------------------------------------------------------------
+Path:      www/vendor/three/addons/loaders/EXRLoader.js
+Upstream:  TinyEXR — https://github.com/syoyo/tinyexr
+           OpenEXR — https://github.com/AcademySoftwareFoundation/openexr
+Licence:   BSD-3-Clause (both)
+Copyright: Copyright (c) 2014-2017, Syoyo Fujita
+           Copyright (c) 2002, Industrial Light & Magic, a division of
+           Lucasfilm Entertainment Company Ltd.
+Text:      reproduced in full IN THE FILE ITSELF, lines 15-80.
+
+No action was required. This file is the correct pattern and the rest of the
+vendored tree should be brought up to it: the addon's author preserved both
+upstream notices inline rather than citing them. Recorded here so an auditor
+who greps for BSD in this NOTICE is not left wondering where it went.
+
+--------------------------------------------------------------------------------
+1.5  fflate — REFERENCED BUT NOT REDISTRIBUTED (no obligation)
+--------------------------------------------------------------------------------
+Referenced by: www/vendor/three/addons/loaders/EXRLoader.js line 12,
+               import * as fflate from '../libs/fflate.module.js'
+Upstream:      fflate — https://github.com/101arrowz/fflate — MIT
+Licence:       none owed — the file is not here.
+
+www/vendor/three/addons/libs/ contains exactly three entries: index.html (a
+generated folder guard), lil-gui.module.min.js and potpack.module.js.
+fflate.module.js is absent from the live docroot AND from
+~/DeltaVerse/vendor/three/addons/libs/ — `find` across both vendor trees for
+'*fflate*' returns nothing. No fflate bytes are redistributed, so no MIT
+notice obligation arises.
+
+Functional consequence, recorded because it is the more useful half of this
+finding: EXRLoader.js is non-functional as shipped, since its import target
+does not resolve. Same class as DRACOLoader/KTX2Loader in section 6. Either
+vendor fflate (and then it needs an entry here) or accept that the EXR path
+is dead.
+
+--------------------------------------------------------------------------------
+1.6  jsascii
+--------------------------------------------------------------------------------
+Path:      www/vendor/three/addons/effects/AsciiEffect.js
+Upstream:  jsascii — https://github.com/hassadee/jsascii
+Licence:   MIT (cited in the file; no copyright line supplied upstream)
+Text:      cited only. See LICENSING.md, "Open gaps".
+
+The addon states: "Throw in ascii library from
+https://github.com/hassadee/jsascii/blob/master/jsascii.js (MIT License)".
+A second borrow from github.com/saw/Canvas-ASCII-Art is cited in the same file
+with NO licence named. Both borrows predate this repository and travel with
+the three.js addon; neither can be resolved from the local bytes.
+
+--------------------------------------------------------------------------------
+1.7  MediaPipe Tasks Vision, TensorFlow Lite, XNNPACK, Emscripten runtime
+--------------------------------------------------------------------------------
+Path:      www/vendor/mediapipe/vision_bundle.mjs                  (139,710 B)
+           www/vendor/mediapipe/wasm/vision_wasm_internal.js
+           www/vendor/mediapipe/wasm/vision_wasm_internal.wasm   (9,514,390 B)
+           www/vendor/mediapipe/wasm/vision_wasm_nosimd_internal.js
+           www/vendor/mediapipe/wasm/vision_wasm_nosimd_internal.wasm
+                                                                 (9,379,090 B)
+Upstream:  MediaPipe — https://github.com/google-ai-edge/mediapipe
+Licence:   Apache-2.0
+Copyright: Copyright 2019-2026 The MediaPipe Authors
+           Copyright The TensorFlow Authors
+           Copyright Google LLC and XNNPACK contributors
+Text:      LICENSES/Apache-2.0-mediapipe.txt  +  LICENSES/NOTICE-mediapipe.txt
+           [GAP FIXED HERE]
+
+This product includes software developed by Google LLC and the MediaPipe
+Authors, licensed under the Apache License, Version 2.0.
+
+THIS IS THE LARGEST NOTICE REPAIR IN THIS FILE, and an auditor should be told
+plainly what was wrong. As served, these five artifacts carry NO licence text,
+NO copyright string, NO SPDX identifier and NO version: grepping
+vision_bundle.mjs for "copyright", "apache" and "licen[cs]e" returns zero
+matches, the two .wasm loaders are bare Emscripten output ("// Build
+676155176"), and www/vendor/mediapipe/ contains no LICENSE and no README.
+These are the only two .wasm files on the site and they total ~19 MB of
+Apache-2.0 binary that the browser downloads and executes. Apache-2.0 section
+4 requires a copy of the licence, retention of notices, and any upstream
+NOTICE to accompany redistribution in any medium, source or object form. None
+of that travelled. It travels now.
+
+Statically linked into the .wasm binaries, confirmed by `strings` on
+vision_wasm_internal.wasm (embedded MediaPipe framework protos
+"third_party/mediapipe/framework/calculator.proto",
+"drishti.InferenceCalculatorOptions.Delegate.Xnnpack",
+"mediapipe.tasks.vision.*"):
+    MediaPipe framework        Apache-2.0   Google LLC / MediaPipe Authors
+    TensorFlow Lite            Apache-2.0   The TensorFlow Authors
+    XNNPACK                    BSD-3-Clause Google LLC and contributors
+The .js loaders are Emscripten-generated; the Emscripten runtime is
+MIT / University of Illinois NCSA (Copyright (c) 2010-2026 Emscripten
+authors, see https://github.com/emscripten-core/emscripten LICENSE).
+
+Version is not determinable from the shipped bytes. Identified as MediaPipe
+Tasks Vision from www/ollywoo/faicey.js, which imports FaceLandmarker and
+FilesetResolver from vision_bundle.mjs. Pin an exact upstream version before
+the next publication.
+
+--------------------------------------------------------------------------------
+1.8  React, ReactDOM, scheduler, react-jsx-runtime
+--------------------------------------------------------------------------------
+Path:      www/engine/ngn/audio_rack.js  (bundled; 229,832 B esbuild output)
+Upstream:  React — https://github.com/facebook/react
+Version:   18.3.1
+Licence:   MIT
+Copyright: Copyright (c) Facebook, Inc. and its affiliates
+Text:      LICENSES/MIT-react.txt
+
+The bundle's own trailing "Bundled license information:" block reproduces the
+@license headers for react/cjs/react.production.min.js,
+scheduler/cjs/scheduler.production.min.js,
+react-dom/cjs/react-dom.production.min.js and
+react/cjs/react-jsx-runtime.production.min.js. Those headers refer to "the
+MIT license found in the LICENSE file in the root directory of this source
+tree" — a file that is not in the bundle. The full MIT text is supplied at
+LICENSES/MIT-react.txt so the reference resolves.
+
+--------------------------------------------------------------------------------
+1.9  dreamknob
+--------------------------------------------------------------------------------
+Path:      www/engine/ngn/audio_rack.js  (bundled)
+Upstream:  DreamKnob 1.1.4 — Dreamodus Software Inc.
+           (distributed as a release tarball from git.dreamodus.software;
+           the vendored copy verified at
+           ~/mindX/mindx_backend_service/rack/vendor/dreamknob-1.1.4.tgz and
+           ~/mindX/mindx_backend_service/rack/node_modules/dreamknob/LICENSE)
+Licence:   MIT
+Copyright: Copyright (c) 2026 Dreamodus Software Inc.
+Text:      LICENSES/MIT-dreamknob.txt   [GAP FIXED HERE]
+
+A LIVE MIT-ATTRIBUTION GAP, and the reason this entry exists separately from
+1.8. audio_rack.js statically bundles dreamknob 1.1.4 alongside React, but its
+"Bundled license information:" footer lists ONLY the four React licences —
+dreamknob's copyright notice and permission notice appear nowhere in the
+229,832 bytes the browser receives. MIT requires both to be included in all
+copies or substantial portions. The notice is reproduced above and the text is
+added.
+
+--------------------------------------------------------------------------------
+1.10  BinaryClock                                              [UNRESOLVED]
+--------------------------------------------------------------------------------
+Path:      www/nGn/binary-clock/binary-clock.js
+           www/nGn/binary-clock/binary-converter.js
+Upstream:  https://github.com/Professor-Codephreak/BinaryClock
+Version:   1.1.0
+Declared:  "License: BANKON" (binary-clock.js line 10);
+           nGn/binary-clock/README.md: "binaryclock (c) 2025
+           Gregory L. Magnusson BANKON License"
+Licence:   SEE LICENSING.md — "Carve-outs", item C4. An operator decision is
+           required before this ships.
+
+BANKON is a licence identified by name only. Grepping this repository and
+~/DeltaVerse for BANKON licence TEXT returns references to it
+(docs/links.md:223, GNUGUI/gnugui.md:102) but no terms anywhere. A licence
+that names itself and grants nothing an auditor can read is not a licence an
+auditor can rely on.
+
+This is vendored, not rewritten: the in-tree IMPORT.md records that the ONLY
+change from upstream is removal of a Google Fonts CDN injection. So the
+first-party dual-licence rule does not reach it by authorship.
+
+Mitigating fact, and the reason this is solvable rather than blocking: the
+copyright holder is the same person who owns this repository. It is his to
+restate. See LICENSING.md for the two clean options.
+
+--------------------------------------------------------------------------------
+1.11  ultimate-input-field (ancestry, not redistribution)
+--------------------------------------------------------------------------------
+Path:      www/nGn/ultimate-input/ultimate-input.js
+Upstream:  https://github.com/Professor-Codephreak/ultimate-input-field
+           (the vendored package.json in ~/DeltaVerse/interaction/
+           ultimate-input-field declares repository.url
+           https://github.com/AgenticPlace/uif.git — the two addresses
+           disagree upstream and are recorded here unreconciled)
+Licence:   upstream MIT; THIS FILE is first-party
+           "Apache-2.0 OR GPL-3.0-or-later"
+
+No upstream code is redistributed. This is a clean-room custom-element
+reimplementation: React removed, four docks became nine periphery stations,
+props became attributes plus a dv:input event contract, terminal history
+added — all enumerated in the file header and in
+nGn/ultimate-input/IMPORT.md. Substantially new expression, so it is
+first-party under the client rule. The MIT ancestry is recorded here rather
+than dropped, because the honest trail is the point of this file.
+
+www/ollywoo/uif.js has the same relationship: a from-scratch, dependency-free
+ES-module port of the same upstream, first-party by authorship, ancestry
+recorded here.
+
+================================================================================
+2. THIRD-PARTY IMAGE ASSETS
+================================================================================
+
+--------------------------------------------------------------------------------
+2.1  coinlogos — ADDRESSING LAYER ONLY. The 23,649 image files (~697 MB) drawn
+     from eight upstream projects are NOT distributed in this repository; the
+     attribution below is retained because manifest.ndjson and ipfs-map.json
+     describe those assets and point at them.
+--------------------------------------------------------------------------------
+Path:      www/coinlogos/ (index/, manifest.ndjson, ipfs-map.json, resolve.py,
+           SOURCES.md). The logos/ tree itself is absent by design.
+Provenance: www/coinlogos/SOURCES.md and www/coinlogos/report.md, which ship
+           verbatim alongside the images and are the authoritative record.
+Harvested: 2026-08-15
+
+  Source                                  Files   Licence
+  --------------------------------------  ------  ---------------------------
+  trustwallet/assets                      12,189  MIT
+    https://github.com/trustwallet/assets
+  0xa3k5/web3icons                         3,612  CC0-1.0
+    https://github.com/0xa3k5/web3icons
+  cosmos/chain-registry                    2,052  "open (raw GitHub)" [see below]
+    https://github.com/cosmos/chain-registry
+  MetaMask/contract-metadata               1,634  "open (frozen repo)" [see below]
+    https://github.com/MetaMask/contract-metadata
+  spothq/cryptocurrency-icons                404  CC0
+    https://github.com/spothq/cryptocurrency-icons
+  bgd-labs/web3-icons                        536  MIT
+    https://github.com/bgd-labs/web3-icons
+  polkadot-js/apps                           283  Apache-2.0
+    https://github.com/polkadot-js/apps
+  ethereum-lists/chains               (URLs only) "open" [see below]
+    https://github.com/ethereum-lists/chains
+
+Full MIT, CC0-1.0 and Apache-2.0 texts: LICENSES/MIT-trustwallet-assets.txt,
+LICENSES/MIT-bgd-labs-web3-icons.txt, LICENSES/CC0-1.0.txt,
+LICENSES/Apache-2.0-polkadot-js-apps.txt.   [GAP FIXED HERE]
+Not one upstream LICENSE file travelled with the images as served; MIT and
+Apache-2.0 both require the notice to travel.
+
+Three rows say "open" rather than naming a licence. SOURCES.md is honest that
+this is what was recorded at harvest time; an unnamed licence is not a
+verified one, and LICENSING.md carries this as an open item to resolve
+upstream-by-upstream before the next publication.
+
+SOURCES.md and report.md disagree on the source list: report.md includes
+bgd-labs/web3-icons (536, MIT) and polkadot-js/apps (283, Apache-2.0), while
+SOURCES.md's "Not implemented" section says polkadot-js/apps "and the Uniswap
+token-lists ecosystem were registered in the build but never ran". Both are
+listed above so the NOTICE over-discloses rather than under-discloses. The
+discrepancy is flagged in LICENSING.md.
+
+TRADEMARK CAVEAT — reproduced verbatim from www/coinlogos/SOURCES.md because
+it is the single most important sentence in this file and it was written by
+the project itself:
+
+    "every one of these repos is openly licensed, but the individual logos
+    remain the trademarks of the projects they represent. An open repo
+    license is permission to redistribute the file, not permission to imply
+    endorsement. Check before using a mark commercially."
+
+An open-source licence on a repository of marks settles copyright. It does
+not settle trademark, and nothing in this repository grants any right to use
+any third party's mark to imply that party's endorsement, sponsorship or
+affiliation.
+
+REQUIRED ATTRIBUTION — CoinGecko:
+
+    Data provided by CoinGecko
+
+Anything that displays this data must carry that string with a link wherever
+CoinGecko-derived metadata is shown. The cross-map that gives 27,977 of these
+assets their identity came from CoinGecko's free
+/coins/list?include_platform=true endpoint.
+
+DELIBERATELY NOT MIRRORED, and this must stay true downstream: CoinGecko and
+CoinMarketCap images. CoinGecko's ToS prohibits mirroring; CoinMarketCap
+permits "cache for performance, not redistribution" and imposes branding
+rules. Both appear in each record's remote_urls tagged "rehostable": false,
+and www/coinlogos/resolve.py's rehostable_only=True filters them out for any
+caller that intends to cache or redistribute. Nothing from either provider was
+downloaded. Do not change that default.
+
+================================================================================
+3. BACKEND THIRD-PARTY DEPENDENCIES (not redistributed; declared only)
+================================================================================
+
+These are server-side Python packages installed from PyPI at deployment time.
+No upstream bytes enter this repository, so no redistribution obligation
+arises. Licences were read off the installed dist-info METADATA in
+~/mindX/.mindx_env rather than assumed.
+
+  asyncpg          Apache-2.0
+  aiohttp          Apache-2.0 AND MIT
+  pypdf            BSD-3-Clause
+  psutil           BSD-3-Clause
+  pgvector-python  MIT
+  numpy            BSD-3-Clause
+  python-dotenv    (not installed in the verified venv; UNVERIFIED)
+
+Likewise pgvector and pgvectorscale: ingest/install_pgvectorscale.sh adds the
+PGDG apt repository and downloads the Timescale pgvectorscale .deb
+(PGVS_VERSION default 0.9.0) at run time. Neither project's source enters this
+repository. Stated explicitly so nobody hunts for a licence that was never
+owed.
+  pgvector       https://github.com/pgvector/pgvector          PostgreSQL licence
+  pgvectorscale  https://github.com/timescale/pgvectorscale    PostgreSQL licence
+
+RAGEnet, if vendored, is NOT covered by this repository's MIT grant:
+  RAGEnet   https://github.com/GATERAGE/RAGEnet   Apache-2.0
+  ~/ragenet/LICENSE is the full Apache-2.0 text and pyproject.toml declares
+  license = { text = "Apache-2.0" }, author GATERAGE. It is a separate
+  organisation's released package. Vendor it whole under its own Apache-2.0
+  with its LICENSE file intact, or depend on it. Do not absorb it into an MIT
+  tree. Note for upstream: its copyright line is still the unfilled Apache
+  boilerplate "Copyright [yyyy] [name of copyright owner]" at line 190.
+
+  gitmind   https://github.com/Professor-Codephreak/gitmind   MIT
+  Already MIT ("Copyright (c) 2026 Professor Codephreak / mindX"), already
+  self-consistent, no relicensing needed.
+
+================================================================================
+4. WORKS CARVED OUT OF THIS REPOSITORY'S LICENCE ENTIRELY
+================================================================================
+
+The repository LICENSE, LICENSE-APACHE and LICENSE-GPL do NOT purport to
+govern the following. They are redistributed under their own terms, which
+permit redistribution as part of a larger package.
+
+--------------------------------------------------------------------------------
+4.1  Typeface outlines in three.js addons
+--------------------------------------------------------------------------------
+Path:      www/vendor/three/addons/fonts/
+Upstream:  three.js examples/fonts — https://github.com/mrdoob/three.js
+           (converted with typeface.js; rights sit with the original
+           foundries, not the three.js authors)
+
+  helvetiker_regular.typeface.json   MgOpen Font License
+  helvetiker_bold.typeface.json      MgOpen Font License
+  optimer_regular.typeface.json      MgOpen Font License
+  optimer_bold.typeface.json         MgOpen Font License
+      Copyright (c) 2004 by MAGENTA Ltd. All Rights Reserved.
+      (font_family_name "Helvetiker" / "Optimer"; the embedded
+      original_font_information.copyright reads "Copyright (c) Magenta Ltd.,
+      2004")
+
+  gentilis_regular.typeface.json     SIL Open Font License 1.1
+  gentilis_bold.typeface.json        SIL Open Font License 1.1
+      Copyright (c) 2003-2008, SIL International (http://www.sil.org/)
+      with Reserved Font Names "Gentium" and "SIL"
+
+The full licence text of each is embedded inside the JSON itself, in
+original_font_information.license_description, and therefore already travels
+with the file. That is why these ship at all.
+
+They are carved out because they are GENUINELY INCOMPATIBLE with the
+first-party dual grant, not as a precaution:
+  * MgOpen forbids selling any one typeface by itself and requires renaming on
+    modification. That is a field-of-use restriction; GPL-3.0 section 7 does
+    not permit adding it, so these four CANNOT be conveyed under
+    GPL-3.0-or-later.
+  * OFL 1.1 clause 5 states the Font Software "must be distributed entirely
+    under this license, and must not be distributed under any other license."
+    A repository LICENSE claiming "Apache-2.0 OR GPL-3.0-or-later" over these
+    two would be a false statement of terms.
+Both licences expressly permit bundling in a larger package, which is what
+this is. See LICENSING.md for the option of dropping them.
+
+--------------------------------------------------------------------------------
+4.2  facecap.glb                                               [UNRESOLVED]
+--------------------------------------------------------------------------------
+Path:      www/ollywoo/facecap.glb
+Upstream:  three.js examples/models/gltf —
+           https://github.com/mrdoob/three.js
+           (credited upstream to the Face Cap iOS app / Bannaflak)
+Licence:   UNDETERMINED
+
+Loaded at ollywoo.html line 285 by GLTFLoader as the morph-target head. The
+file has been repacked ("generator":"gltfpack 0.16" in its JSON chunk) and
+`strings` finds no copyright, author, licence or creator field. three.js's
+LICENSE covers the LIBRARY; its example models carry per-asset credits and are
+not all MIT. Nothing local establishes a grant. Resolve against the three.js
+repository's own asset credits, or replace the model, before publication.
+
+--------------------------------------------------------------------------------
+4.3  face_landmarker.task                                      [UNRESOLVED]
+--------------------------------------------------------------------------------
+Path:      www/vendor/mediapipe/face_landmarker.task   (3,758,596 B)
+Upstream:  Google MediaPipe model index —
+           https://github.com/google-ai-edge/mediapipe
+Licence:   UNDETERMINED — trained model weights
+
+Downloaded and executed by the browser through FaceLandmarker as
+modelAssetPath. Google licenses MediaPipe MODEL BUNDLES under their own model
+card terms, which are not necessarily the repository's Apache-2.0. No model
+card, licence or version accompanies the file. Do NOT assume entry 1.7's
+Apache-2.0 reaches it. Look the terms up at the Google AI Edge model card
+before this ships.
+
+================================================================================
+5. FIRST-PARTY CODE THAT LOOKS THIRD-PARTY (classification corrections)
+================================================================================
+
+Any rule of the form "everything under vendor/ keeps its upstream licence"
+mislicenses the following DeltaVerse-authored files as three.js MIT. They are
+first-party and dual-licensed "Apache-2.0 OR GPL-3.0-or-later":
+
+  www/vendor/three/machine.mjs      "/*! DeltaVerse three.js machine —
+                                    modular tier loader"; dynamic-imports the
+                                    vendored builds and selects the
+                                    webgl / webgpu / webcpu tier.
+  www/vendor/three/MANIFEST.json    First-party record of why the tiers are
+                                    cut as they are. Data; repository LICENSE.
+  www/vendor/**/index.html          49 generated DV-FOLDER-GUARD stubs, each
+                                    1,932 B, each carrying a real inline
+                                    <script> calling location.replace('/').
+                                    Generated by scripts/guard-folders.mjs.
+
+Those 49 guards each carry
+    <meta name="copyright" content="(c) 2026 DeltaVerse — OVERLORD. All rights reserved.">
+sprayed through www/vendor/three/, www/vendor/three/addons/*/ ,
+www/vendor/mediapipe/ and www/vendor/mediapipe/wasm/. An all-rights-reserved
+first-party notice sitting inside a third-party MIT and Apache-2.0 tree reads
+as a proprietary claim over three.js and MediaPipe and destroys the licence
+boundary. LICENSING.md carries the fix as a required action, not a suggestion.
+
+================================================================================
+6. RUNTIME REMOTE DEPENDENCIES (no bytes redistributed; recorded for audit)
+================================================================================
+
+Five vendored three.js addons fetch third-party code from a CDN at run time
+rather than using a vendored copy. No redistribution occurs, so no notice
+obligation attaches — they are listed because an audit motivated by client
+security will treat an unreviewed remote dependency as a finding regardless of
+licence, and because the project's own stated clean-room posture is no-CDN.
+
+  www/vendor/three/addons/physics/RapierPhysics.js         line 3
+      https://cdn.skypack.dev/@dimforge/rapier3d-compat@0.17.3
+      Rapier — https://github.com/dimforge/rapier — Apache-2.0
+  www/vendor/three/addons/physics/JoltPhysics.js           line 3
+      https://cdn.jsdelivr.net/npm/jolt-physics@0.23.0/dist/jolt-physics.wasm-compat.js
+      JoltPhysics.js — https://github.com/jrouwe/JoltPhysics.js — MIT
+  www/vendor/three/addons/loaders/3DMLoader.js             line 45
+      https://cdn.jsdelivr.net/npm/rhino3dm@8.0.1
+      rhino3dm — https://github.com/mcneel/rhino3dm — MIT
+  www/vendor/three/addons/webxr/XRControllerModelFactory.js line 16
+  www/vendor/three/addons/webxr/XRHandMeshModel.js          line 3
+      https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0/...
+      webxr-input-profiles —
+      https://github.com/immersive-web/webxr-input-profiles — Apache-2.0
+  www/vendor/three/addons/inspector/ui/Style.js            line 23
+      @import url('https://fonts.googleapis.com/css2?family=Inter...&family=Fira+Code...')
+      Google Fonts (the fonts themselves are SIL OFL 1.1)
+
+The last is the only third-party network beacon left in the docroot. The
+project's own first-party code strips these deliberately — nGn/binary-clock
+no-ops its VT323 font injection for exactly this reason — and the vendored
+addon is the exception.
+
+Honest negative finding, in the project's favour: the Draco decoder
+(Apache-2.0, https://github.com/google/draco) referenced by DRACOLoader.js and
+the Basis/KTX2 transcoder (Apache-2.0) referenced by KTX2Loader.js are NOT
+vendored — www/vendor/three/addons/libs/ contains only lil-gui, potpack and
+fflate, and DRACOLoader's decoderPath defaults to ''. No Apache-2.0 notice
+obligation arises from either. The consequence is that both loaders are
+non-functional as shipped unless a path is set.
+
+================================================================================
+7. NOT PRESENT IN THIS REPOSITORY (recorded to close the question)
+================================================================================
+
+The following vendored bundles exist in ~/DeltaVerse/vendor/ but are NOT part
+of the live docroot and therefore NOT part of this publication. If a later
+change copies ~/DeltaVerse/vendor/ rather than the mirror, each needs its own
+entry above first:
+
+  ethers.umd.min.js       ethers v6.16.0   MIT   no licence header in the copy
+                          https://github.com/ethers-io/ethers.js
+  algosdk.min.js          algosdk 3.5.x    MIT   ** its first line is
+                          "/*! For license information please see
+                          algosdk.min.js.LICENSE.txt */" and that sidecar file
+                          does not exist in the tree. The bundle names the
+                          document it needs and the document is missing. **
+                          https://github.com/algorand/js-algorand-sdk
+  solana-web3.iife.js     @solana/web3.js 1.98.0   MIT   partial inline
+                          notices present (Bitcoin Core base58, base-x, Paul
+                          Johnston); top-level notice absent
+                          https://github.com/solana-labs/solana-web3.js
+  arweave.min.js          arweave 1.15.7   MIT   no licence header
+  viem.bundle.mjs         viem            MIT   no licence header
+  preact.bundle.mjs       preact ^10.20.0 MIT   no licence header
+  erc6492-validator.json  ERC-6492 reference (AmbireTech)   MIT
+                          Self-documenting in-band with name/standard/source/
+                          license/vendored fields — the template the rest of
+                          the vendor tree should follow.
+                          https://github.com/AmbireTech/signature-validator
+
+Likewise ~/DeltaVerse/interaction/ (532 files, including 494 three.js example
+ports derived from three.js examples/ under MIT, and a whole vendored
+ultimate-input-field repository whose README references a LICENSE file that is
+absent from the folder) is repository-only and not part of the live docroot.
+
+================================================================================
+END OF NOTICE
+================================================================================

@@ -1,0 +1,200 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 — congratulations, you have found DELTAVERSE</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="DeltaVerse — A Fluid Dynamic Between Participants and AI. This address does not resolve, but the realm does: D E L T A V E R S E, ten letters, nine aspects and a footer.">
+<meta property="og:title" content="Congratulations — you have found DELTAVERSE">
+<meta property="og:description" content="404. The address did not resolve — but you are inside the realm, and the realm has ten letters.">
+<style>
+/* The constants are the site's own: deltaverse/index.html already defines --pi,
+   --phi, --rphi and a 10*pi drift. A 404 that invented a new palette would be a
+   different site apologising on this one's behalf. */
+:root{
+  --bg0:#000000; --bg1:#080a16; --txt:#ffffff;
+  --muted:rgba(255,255,255,.72); --quiet:rgba(255,255,255,.38);
+  --cy:34,211,238; --vi:157,78,221; --am:255,176,84;
+  --pi:3.1415926536; --phi:1.6180339887; --rphi:1.2720196495;
+  --drift:31.4159265s;                     /* 10 pi seconds */
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,var(--bg1) 0%,var(--bg0) 62%);
+  color:var(--txt);font-family:var(--sans);display:grid;place-items:center;
+  /* the finding made this page taller than one screen: it scrolls rather than clipping its own text */
+  overflow-x:hidden;overflow-y:auto}
+canvas#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.62}
+main{position:relative;z-index:1;text-align:center;padding:34px 26px 62px;max-width:62ch}
+/* the figure is 1/phi of the short side, exactly as artist.agent frames it */
+.code{font-family:var(--mono);font-weight:700;letter-spacing:.14em;line-height:1;
+  font-size:clamp(58px,13vw,132px);
+  background:linear-gradient(100deg,rgb(var(--cy)),rgb(var(--vi)) 62%,rgb(var(--am)));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(var(--cy),.22))}
+h1{margin:.5rem 0 .3rem;font-size:clamp(17px,2.4vw,23px);font-weight:600;letter-spacing:.01em}
+p.sub{margin:0 auto 1.1rem;color:var(--muted);font-size:14.5px;line-height:1.62;max-width:52ch}
+.rule{width:calc(100% / var(--phi));height:1px;margin:1.15rem auto;
+  background:linear-gradient(90deg,transparent,rgba(var(--cy),.5),rgba(var(--vi),.5),transparent)}
+nav{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:.2rem}
+nav a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-decoration:none;
+  padding:8px 13px;border-radius:7px;color:var(--muted);
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);
+  transition:border-color .18s,color .18s,background .18s}
+nav a:hover{color:#fff;border-color:rgba(var(--cy),.65);background:rgba(var(--cy),.09)}
+nav a.k{color:rgb(var(--am));border-color:rgba(var(--am),.4)}
+/* the proof line: what the drawing behind you has actually established */
+.proof{margin-top:1.5rem;font-family:var(--mono);font-size:10.5px;line-height:1.75;
+  color:var(--quiet);letter-spacing:.03em}
+.proof b{color:rgba(var(--cy),.92);font-weight:600}
+.proof i{font-style:normal;color:rgba(var(--vi),.92)}
+/* THE FINDING. A 404 is where someone arrives by accident; it is the one page in the realm that
+   can afford to explain itself, because whoever is reading it was not looking for anything else. */
+.found{margin:1.4rem 0 .2rem;font-family:var(--mono);font-size:11px;letter-spacing:.3em;
+  text-transform:uppercase;color:rgba(var(--am),.92)}
+.word{display:flex;flex-wrap:wrap;gap:clamp(2px,.9vw,8px);justify-content:center;margin:.85rem 0 .3rem}
+.ltr{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:clamp(19px,4.4vw,38px);
+  text-decoration:none;padding:7px 2px 6px;border-radius:8px;border:1px solid transparent;
+  transition:border-color .22s,background .22s,transform .22s}
+.ltr b{font-family:var(--mono);font-size:clamp(17px,3.9vw,26px);font-weight:700;line-height:1;
+  color:rgba(255,255,255,.86)}
+.ltr s{font-family:var(--mono);font-size:7.5px;letter-spacing:.02em;text-decoration:none;
+  color:var(--quiet);text-transform:uppercase;white-space:nowrap}
+.ltr:hover{border-color:rgba(var(--cy),.45);background:rgba(var(--cy),.07);transform:translateY(-2px)}
+.ltr:hover b{color:rgb(var(--cy))}
+.ltr:hover s{color:var(--muted)}
+/* the tenth letter is not one of the nine aspects — it is the footer, and it reads as one */
+.ltr.tenth b{color:rgba(var(--am),.9)}
+.ltr.tenth:hover{border-color:rgba(var(--am),.5);background:rgba(var(--am),.07)}
+.ltr.tenth:hover b{color:rgb(var(--am))}
+/* Once the page can scroll, a FIXED strip at the bottom is a strip printed over whatever is under it.
+   The line joins the flow instead, and closes the page the way it was always meant to. */
+.drift{margin:0 auto 30px;z-index:1;text-align:center;
+  font-family:var(--mono);font-size:10px;color:var(--quiet);letter-spacing:.16em}
+@media (prefers-reduced-motion:reduce){canvas#field{opacity:.34}}
+</style>
+
+<canvas id="field" aria-hidden="true"></canvas>
+
+<main>
+  <div class="code">404</div>
+  <h1>A fold with no other side.</h1>
+  <p class="sub">DeltaVerse is <b>a fluid dynamic between participants and AI</b> — but this
+    address does not resolve. Nothing was lost; this particular path was never laid.</p>
+
+  <div class="rule"></div>
+
+  <p class="found">Congratulations — you have found</p>
+  <div class="word">
+    <a class="ltr" href="/periphery.html" title="D — the verse: play, hold, back, skip"><b>D</b><s>verse</s></a>
+    <a class="ltr" href="/periphery.html" title="E — emergence: the theme each bundle wears"><b>E</b><s>emergence</s></a>
+    <a class="ltr" href="/periphery.html" title="L — layers: shimmer, refine, replay"><b>L</b><s>layers</s></a>
+    <a class="ltr" href="/periphery.html" title="T — time: the pace of the realm"><b>T</b><s>time</s></a>
+    <a class="ltr" href="/periphery.html" title="A — ai: the participant model, and what it may decide"><b>A</b><s>ai</s></a>
+    <a class="ltr" href="/periphery.html" title="V — view: the frame&#39;s own depth of field"><b>V</b><s>view</s></a>
+    <a class="ltr" href="/periphery.html" title="E — engine: webgl or canvas, and how many pixels"><b>E</b><s>engine</s></a>
+    <a class="ltr" href="/voices.html" title="R — reference: the input field, the terminal, the voices"><b>R</b><s>reference</s></a>
+    <a class="ltr" href="/periphery.html" title="S — substrate: the origin, and what is arriving"><b>S</b><s>substrate</s></a>
+    <a class="ltr tenth" href="/map.html" title="E — the tenth letter closes the word and the document: the footer"><b>E</b><s>footer</s></a>
+  </div>
+  <p class="sub" style="margin-top:1rem">Ten letters. <b>Nine</b> of them are the aspects of the realm —
+    eight docked around the frame and one at the centre, which is the reference every motion pixel
+    returns to. The tenth closes the word the way a footer closes a document. You did not find a missing
+    page; you found the thing the pages are made of.</p>
+
+  <div class="rule"></div>
+  <nav>
+    <a class="k" href="/">◂ THE DOORWAY</a>
+    <a href="/periphery.html">PERIPHERY</a>
+    <a href="/voices.html">VOICES</a>
+    <a href="/map.html">MAP</a>
+    <a href="/chainmarketcap.html">CHAINMARKETCAP</a>
+  </nav>
+  <div class="proof" id="proof">&nbsp;</div>
+</main>
+<div class="drift">A FLUID DYNAMIC BETWEEN PARTICIPANTS AND AI</div>
+
+
+<!-- doc.reader — LISTEN. The button is injected into this page's own <h1>; the panel is the
+     reader's own furniture. Zero dependencies, nothing fetched, nothing leaves the browser:
+     the page is read by the browser's synthesiser. neural is the default voice and is the
+     reference the others derive from — see /voices.html. -->
+<script src="/engine/ngn/voices.js?v=d775f1f2"></script>
+<script src="/engine/ngn/doc-audio.js?v=d775f1f2"></script>
+<script src="/engine/ngn/doc-reader.js?v=d775f1f2"></script>
+<script>DVDocReader.mount();</script>
+<script>
+/* A SPINNING TRIANGLE IS A CIRCLE.
+   The field behind this page is the same construction artist.agent renders as
+   its `geometry` skill: a seed polygon rotated by 2*pi/(n*turns) — the step that
+   makes every vertex distinct, rather than 2*pi/turns, which would land the
+   second square on the first. It is not decoration: the figure brackets pi from
+   both sides (Archimedes, n*sin(pi/n) < pi < n*tan(pi/n)) and the page prints
+   the interval it has proven. A 404 is a good place to be exact about something. */
+(function(){
+  var cv=document.getElementById('field'), c=cv.getContext('2d'), W,H,t0=performance.now();
+  var reduced=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N=3, TURNS=32;                       // 3-gon x 32 = Archimedes' 96-gon
+  var PHI=1.6180339887, TWO=Math.PI*2;
+  function rs(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+  rs();
+
+  function bounds(v){ return {lo:v*Math.sin(Math.PI/v), hi:v*Math.tan(Math.PI/v)}; }
+  var b=bounds(N*TURNS);
+  document.getElementById('proof').innerHTML =
+    'the field behind this page is a <b>'+N+'-gon</b> spun <b>'+TURNS+'</b> times — '+
+    (N*TURNS)+' distinct vertices<br>'+
+    'which proves &pi; &isin; (<i>'+b.lo.toFixed(9)+'</i>, <i>'+b.hi.toFixed(9)+'</i>) '+
+    '&middot; width '+(b.hi-b.lo).toExponential(3)+'<br>'+
+    'Archimedes got 223/71 &lt; &pi; &lt; 22/7 by hand, in rationals, in 250 BC';
+
+  var pointer={x:-1e4,y:-1e4,on:false};
+  addEventListener('pointermove',function(e){pointer.x=e.clientX;pointer.y=e.clientY;pointer.on=true;},{passive:true});
+  addEventListener('pointerleave',function(){pointer.on=false;},{passive:true});
+
+  function draw(now){
+    requestAnimationFrame(draw);
+    if(document.hidden) return;
+    paint(now);
+  }
+  /* THE FIGURE MUST EXIST WHETHER OR NOT THE LOOP IS RUNNING.
+     Drawing only from requestAnimationFrame means a throttled or backgrounded tab shows an EMPTY
+     canvas — the substrate is simply absent until the browser decides to grant a frame, and a
+     background that disappears when the page is not the frontmost thing is not a background. So the
+     first frame is painted synchronously, and the figure is repainted whenever the page becomes
+     visible or is resized. The animation is then an enhancement on top of a figure that is always
+     there, which is also exactly what prefers-reduced-motion asks for. */
+  function paint(now){
+    var el=(now-t0)/1000;
+    c.clearRect(0,0,W,H);
+    // the figure occupies 1/phi of the shorter side — the site's own proportion
+    var cx=W/2, cy=H/2, R=Math.min(W,H)/(2*PHI);
+    // a participant leans the figure toward them: the dynamic is fluid
+    if(pointer.on){ cx += (pointer.x-W/2)*0.045; cy += (pointer.y-H/2)*0.045; }
+    var spin = reduced ? 0 : (el/31.4159265)*TWO;    // one revolution per 10*pi seconds
+    for(var k=0;k<TURNS;k++){
+      // THE STEP THAT MATTERS: 2*pi/(n*turns), not 2*pi/turns
+      var rot = spin + (k*TWO)/(N*TURNS);
+      c.beginPath();
+      for(var i=0;i<N;i++){
+        var a2 = rot + i*TWO/N;
+        var x=cx+R*Math.cos(a2), y=cy+R*Math.sin(a2);
+        i?c.lineTo(x,y):c.moveTo(x,y);
+      }
+      c.closePath();
+      var f = 1-Math.abs(0.5-(k/(TURNS-1)))*2;
+      c.strokeStyle = (k%2 ? 'rgba(157,78,221,' : 'rgba(34,211,238,') + (0.10+0.26*f) + ')';
+      c.lineWidth = 1;
+      c.stroke();
+    }
+    // the limit the spin is converging on
+    c.beginPath(); c.arc(cx,cy,R,0,TWO);
+    c.strokeStyle='rgba(255,176,84,.20)'; c.lineWidth=1; c.stroke();
+  }
+  paint(t0);                                            // there before the first frame is granted
+  addEventListener('resize', function(){ rs(); paint(performance.now()); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) paint(performance.now()); });
+  requestAnimationFrame(draw);
+})();
+</script>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc for="engine/ngn/emergent-menu.js">
+  <lane>prototype</lane>
+  <kind>ngn-ui-module</kind>
+  <github sha="2be9a09ab2830cfb078743eefee59693f3e55e70"/>
+  <migration target="none" status="prototype">
+    <how>Stays JS; promote to .ts only if it begins handling private/financial data.</how>
+    <why>nGn interaction module — reusable menu furniture for the prototyping lane.</why>
+  </migration>
+</doc>

@@ -1,0 +1,3578 @@
+{
+ "v": 1,
+ "note": "chain-native logos from the DeltaVerse coinlogos collection (openly licensed; see /coinlogos/SOURCES.md)",
+ "chains": {
+  "algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k": {
+   "path": "/coinlogos/logos/algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k/_native.svg",
+   "symbol": "ALGO",
+   "name": "Algorand",
+   "coingecko_id": "algorand"
+  },
+  "aptos:mainnet": {
+   "path": "/coinlogos/logos/aptos:mainnet/_native.png",
+   "symbol": "APT",
+   "name": "Aptos",
+   "coingecko_id": null
+  },
+  "bip122:000000000000000000651ef99cb9fcbe": {
+   "path": "/coinlogos/logos/bip122:000000000000000000651ef99cb9fcbe/_native.png",
+   "symbol": "BCH",
+   "name": "Bitcoin Cash",
+   "coingecko_id": "bitcoin-cash"
+  },
+  "bip122:000000000019d6689c085ae165831e93": {
+   "path": "/coinlogos/logos/bip122:000000000019d6689c085ae165831e93/_native.svg",
+   "symbol": "BTC",
+   "name": "Bitcoin",
+   "coingecko_id": "bitcoin"
+  },
+  "bip122:00000000d0bc4271bcefaa7eb25000d3": {
+   "path": "/coinlogos/logos/bip122:00000000d0bc4271bcefaa7eb25000d3/_native.png",
+   "symbol": "XEC",
+   "name": "eCash",
+   "coingecko_id": "ecash"
+  },
+  "bip122:0000006b444bc2f2ffe627be9d9e7e7a": {
+   "path": "/coinlogos/logos/bip122:0000006b444bc2f2ffe627be9d9e7e7a/_native.png",
+   "symbol": "RVN",
+   "name": "Ravencoin",
+   "coingecko_id": "ravencoin"
+  },
+  "bip122:000007d91d1254d60e2dd1ae58038307": {
+   "path": "/coinlogos/logos/bip122:000007d91d1254d60e2dd1ae58038307/_native.png",
+   "symbol": "DASH",
+   "name": "Dash",
+   "coingecko_id": "dash"
+  },
+  "bip122:0007bc227e1c57a4a70e237cad00e7b7": {
+   "path": "/coinlogos/logos/bip122:0007bc227e1c57a4a70e237cad00e7b7/_native.png",
+   "symbol": "ZEC",
+   "name": "Zcash",
+   "coingecko_id": "zcash"
+  },
+  "bip122:12a765e31ffd4059bada1e25190f6e98": {
+   "path": "/coinlogos/logos/bip122:12a765e31ffd4059bada1e25190f6e98/_native.svg",
+   "symbol": "LTC",
+   "name": "Litecoin",
+   "coingecko_id": "litecoin"
+  },
+  "bip122:1a91e3dace36e2be3bf030a65679fe82": {
+   "path": "/coinlogos/logos/bip122:1a91e3dace36e2be3bf030a65679fe82/_native.png",
+   "symbol": "DOGE",
+   "name": "Dogecoin",
+   "coingecko_id": "dogecoin"
+  },
+  "antelope:1064487b3cd1a897ce03ae5b6a865651": {
+   "path": "/coinlogos/logos/antelope:1064487b3cd1a897ce03ae5b6a865651/_native.svg",
+   "symbol": "wax",
+   "name": "WAX",
+   "coingecko_id": null
+  },
+  "antelope:a9c481dfbc7d9506dc7e87e9a137c931": {
+   "path": "/coinlogos/logos/antelope:a9c481dfbc7d9506dc7e87e9a137c931/_native.svg",
+   "symbol": "UOS",
+   "name": "Ultra",
+   "coingecko_id": null
+  },
+  "cip-34:1-764824073": {
+   "path": "/coinlogos/logos/cip-34:1-764824073/_native.svg",
+   "symbol": "cardano",
+   "name": "Cardano",
+   "coingecko_id": null
+  },
+  "cosmos:1919": {
+   "path": "/coinlogos/logos/cosmos:1919/_native.png",
+   "symbol": null,
+   "name": "Turkchain",
+   "coingecko_id": null
+  },
+  "cosmos:Antora": {
+   "path": "/coinlogos/logos/cosmos:Antora/_native.svg",
+   "symbol": null,
+   "name": "IDEP",
+   "coingecko_id": null
+  },
+  "cosmos:FUND-MainNet-2": {
+   "path": "/coinlogos/logos/cosmos:FUND-MainNet-2/_native.svg",
+   "symbol": null,
+   "name": "Unification",
+   "coingecko_id": null
+  },
+  "cosmos:LumenX": {
+   "path": "/coinlogos/logos/cosmos:LumenX/_native.svg",
+   "symbol": null,
+   "name": "LumenX",
+   "coingecko_id": null
+  },
+  "cosmos:Neutaro-1": {
+   "path": "/coinlogos/logos/cosmos:Neutaro-1/_native.svg",
+   "symbol": null,
+   "name": "Neutaro",
+   "coingecko_id": null
+  },
+  "cosmos:Oraichain": {
+   "path": "/coinlogos/logos/cosmos:Oraichain/_native.svg",
+   "symbol": null,
+   "name": "Oraichain",
+   "coingecko_id": null
+  },
+  "cosmos:PUNDIX": {
+   "path": "/coinlogos/logos/cosmos:PUNDIX/_native.svg",
+   "symbol": null,
+   "name": "Pundi X Chain",
+   "coingecko_id": null
+  },
+  "cosmos:ShareRing-VoyagerNet": {
+   "path": "/coinlogos/logos/cosmos:ShareRing-VoyagerNet/_native.svg",
+   "symbol": null,
+   "name": "Shareledger",
+   "coingecko_id": null
+  },
+  "cosmos:acre_9052-1": {
+   "path": "/coinlogos/logos/cosmos:acre_9052-1/_native.svg",
+   "symbol": null,
+   "name": "Acrechain",
+   "coingecko_id": null
+  },
+  "cosmos:aioz_168-1": {
+   "path": "/coinlogos/logos/cosmos:aioz_168-1/_native.svg",
+   "symbol": null,
+   "name": "AIOZ Network",
+   "coingecko_id": null
+  },
+  "cosmos:akiro-1": {
+   "path": "/coinlogos/logos/cosmos:akiro-1/_native.svg",
+   "symbol": null,
+   "name": "Akiro",
+   "coingecko_id": null
+  },
+  "cosmos:allora-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:allora-mainnet-1/_native.svg",
+   "symbol": null,
+   "name": "Allora",
+   "coingecko_id": null
+  },
+  "cosmos:althea_258432-1": {
+   "path": "/coinlogos/logos/cosmos:althea_258432-1/_native.png",
+   "symbol": null,
+   "name": "Althea",
+   "coingecko_id": null
+  },
+  "cosmos:andromeda-1": {
+   "path": "/coinlogos/logos/cosmos:andromeda-1/_native.png",
+   "symbol": null,
+   "name": "Andromeda",
+   "coingecko_id": null
+  },
+  "cosmos:archway-1": {
+   "path": "/coinlogos/logos/cosmos:archway-1/_native.svg",
+   "symbol": null,
+   "name": "Archway",
+   "coingecko_id": null
+  },
+  "cosmos:arkeo-main-v1": {
+   "path": "/coinlogos/logos/cosmos:arkeo-main-v1/_native.svg",
+   "symbol": null,
+   "name": "Arkeo",
+   "coingecko_id": null
+  },
+  "cosmos:arkh": {
+   "path": "/coinlogos/logos/cosmos:arkh/_native.png",
+   "symbol": null,
+   "name": "Arkhadian",
+   "coingecko_id": null
+  },
+  "cosmos:atomone-1": {
+   "path": "/coinlogos/logos/cosmos:atomone-1/_native.svg",
+   "symbol": null,
+   "name": "AtomOne",
+   "coingecko_id": null
+  },
+  "cosmos:aura_6322-2": {
+   "path": "/coinlogos/logos/cosmos:aura_6322-2/_native.svg",
+   "symbol": null,
+   "name": "Aura Network",
+   "coingecko_id": null
+  },
+  "cosmos:axiome-1": {
+   "path": "/coinlogos/logos/cosmos:axiome-1/_native.png",
+   "symbol": null,
+   "name": "Axiome",
+   "coingecko_id": null
+  },
+  "cosmos:axone-1": {
+   "path": "/coinlogos/logos/cosmos:axone-1/_native.png",
+   "symbol": null,
+   "name": "Axone",
+   "coingecko_id": null
+  },
+  "cosmos:bbn-1": {
+   "path": "/coinlogos/logos/cosmos:bbn-1/_native.svg",
+   "symbol": null,
+   "name": "Babylon Genesis",
+   "coingecko_id": null
+  },
+  "cosmos:bcx_323-1": {
+   "path": "/coinlogos/logos/cosmos:bcx_323-1/_native.png",
+   "symbol": null,
+   "name": "BuyCex Infinity Chain",
+   "coingecko_id": null
+  },
+  "cosmos:beezee-1": {
+   "path": "/coinlogos/logos/cosmos:beezee-1/_native.svg",
+   "symbol": null,
+   "name": "BeeZee",
+   "coingecko_id": null
+  },
+  "cosmos:bitbadges-1": {
+   "path": "/coinlogos/logos/cosmos:bitbadges-1/_native.png",
+   "symbol": null,
+   "name": "BitBadges",
+   "coingecko_id": null
+  },
+  "cosmos:bitcanna-1": {
+   "path": "/coinlogos/logos/cosmos:bitcanna-1/_native.svg",
+   "symbol": null,
+   "name": "BitCanna",
+   "coingecko_id": null
+  },
+  "cosmos:bitsong-2b": {
+   "path": "/coinlogos/logos/cosmos:bitsong-2b/_native.svg",
+   "symbol": null,
+   "name": "BitSong",
+   "coingecko_id": null
+  },
+  "cosmos:bitway-1": {
+   "path": "/coinlogos/logos/cosmos:bitway-1/_native.svg",
+   "symbol": null,
+   "name": "Bitway",
+   "coingecko_id": null
+  },
+  "cosmos:blockx_19191-1": {
+   "path": "/coinlogos/logos/cosmos:blockx_19191-1/_native.png",
+   "symbol": null,
+   "name": "BlockX",
+   "coingecko_id": null
+  },
+  "cosmos:bluechip-3": {
+   "path": "/coinlogos/logos/cosmos:bluechip-3/_native.png",
+   "symbol": null,
+   "name": "Bluechip",
+   "coingecko_id": null
+  },
+  "cosmos:bluzelle-9": {
+   "path": "/coinlogos/logos/cosmos:bluzelle-9/_native.svg",
+   "symbol": null,
+   "name": "Bluzelle",
+   "coingecko_id": null
+  },
+  "cosmos:bostrom": {
+   "path": "/coinlogos/logos/cosmos:bostrom/_native.svg",
+   "symbol": null,
+   "name": "bostrom",
+   "coingecko_id": null
+  },
+  "cosmos:bouachain": {
+   "path": "/coinlogos/logos/cosmos:bouachain/_native.svg",
+   "symbol": null,
+   "name": "Bouachain",
+   "coingecko_id": null
+  },
+  "cosmos:carbon-1": {
+   "path": "/coinlogos/logos/cosmos:carbon-1/_native.svg",
+   "symbol": null,
+   "name": "Carbon",
+   "coingecko_id": null
+  },
+  "cosmos:cataclysm-1": {
+   "path": "/coinlogos/logos/cosmos:cataclysm-1/_native.svg",
+   "symbol": null,
+   "name": "Nibiru",
+   "coingecko_id": null
+  },
+  "cosmos:centauri-1": {
+   "path": "/coinlogos/logos/cosmos:centauri-1/_native.svg",
+   "symbol": null,
+   "name": "Picasso",
+   "coingecko_id": null
+  },
+  "cosmos:cerberus-chain-1": {
+   "path": "/coinlogos/logos/cosmos:cerberus-chain-1/_native.svg",
+   "symbol": null,
+   "name": "Cerberus",
+   "coingecko_id": null
+  },
+  "cosmos:cheqd-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:cheqd-mainnet-1/_native.svg",
+   "symbol": null,
+   "name": "Cheqd",
+   "coingecko_id": null
+  },
+  "cosmos:chihuahua-1": {
+   "path": "/coinlogos/logos/cosmos:chihuahua-1/_native.svg",
+   "symbol": null,
+   "name": "Chihuahua",
+   "coingecko_id": null
+  },
+  "cosmos:chimba": {
+   "path": "/coinlogos/logos/cosmos:chimba/_native.svg",
+   "symbol": null,
+   "name": "Chimba",
+   "coingecko_id": null
+  },
+  "cosmos:cifer-1": {
+   "path": "/coinlogos/logos/cosmos:cifer-1/_native.svg",
+   "symbol": null,
+   "name": "Cifer",
+   "coingecko_id": null
+  },
+  "cosmos:cifer-2": {
+   "path": "/coinlogos/logos/cosmos:cifer-2/_native.svg",
+   "symbol": null,
+   "name": "Cifer",
+   "coingecko_id": null
+  },
+  "cosmos:cnho_stables-1": {
+   "path": "/coinlogos/logos/cosmos:cnho_stables-1/_native.svg",
+   "symbol": null,
+   "name": "CNHO Stables",
+   "coingecko_id": null
+  },
+  "cosmos:colosseum-1": {
+   "path": "/coinlogos/logos/cosmos:colosseum-1/_native.svg",
+   "symbol": null,
+   "name": "FIRMACHAIN",
+   "coingecko_id": null
+  },
+  "cosmos:commercio-3": {
+   "path": "/coinlogos/logos/cosmos:commercio-3/_native.svg",
+   "symbol": null,
+   "name": "Commercio.network",
+   "coingecko_id": null
+  },
+  "cosmos:coss-1": {
+   "path": "/coinlogos/logos/cosmos:coss-1/_native.png",
+   "symbol": null,
+   "name": "COSS",
+   "coingecko_id": null
+  },
+  "cosmos:cronosmainnet_25-1": {
+   "path": "/coinlogos/logos/cosmos:cronosmainnet_25-1/_native.svg",
+   "symbol": null,
+   "name": "Cronos",
+   "coingecko_id": null
+  },
+  "cosmos:cudos-1": {
+   "path": "/coinlogos/logos/cosmos:cudos-1/_native.svg",
+   "symbol": null,
+   "name": "Cudos",
+   "coingecko_id": null
+  },
+  "cosmos:cvn_2032-1": {
+   "path": "/coinlogos/logos/cosmos:cvn_2032-1/_native.png",
+   "symbol": null,
+   "name": "ConsciousDAO",
+   "coingecko_id": null
+  },
+  "cosmos:darchub": {
+   "path": "/coinlogos/logos/cosmos:darchub/_native.png",
+   "symbol": null,
+   "name": "Konstellation",
+   "coingecko_id": null
+  },
+  "cosmos:desmos-mainnet": {
+   "path": "/coinlogos/logos/cosmos:desmos-mainnet/_native.svg",
+   "symbol": null,
+   "name": "Desmos",
+   "coingecko_id": null
+  },
+  "cosmos:dhealth": {
+   "path": "/coinlogos/logos/cosmos:dhealth/_native.svg",
+   "symbol": null,
+   "name": "dHealth",
+   "coingecko_id": null
+  },
+  "cosmos:diamond-1": {
+   "path": "/coinlogos/logos/cosmos:diamond-1/_native.png",
+   "symbol": null,
+   "name": "Zenrock Mainnet",
+   "coingecko_id": null
+  },
+  "cosmos:dig-1": {
+   "path": "/coinlogos/logos/cosmos:dig-1/_native.png",
+   "symbol": null,
+   "name": "Dig Chain",
+   "coingecko_id": null
+  },
+  "cosmos:dimension_37-1": {
+   "path": "/coinlogos/logos/cosmos:dimension_37-1/_native.svg",
+   "symbol": null,
+   "name": "XPLA",
+   "coingecko_id": null
+  },
+  "cosmos:divine-1": {
+   "path": "/coinlogos/logos/cosmos:divine-1/_native.png",
+   "symbol": null,
+   "name": "Divine",
+   "coingecko_id": null
+  },
+  "cosmos:dungeon-1": {
+   "path": "/coinlogos/logos/cosmos:dungeon-1/_native.png",
+   "symbol": null,
+   "name": "Dungeon Chain",
+   "coingecko_id": null
+  },
+  "cosmos:dymension_1100-1": {
+   "path": "/coinlogos/logos/cosmos:dymension_1100-1/_native.svg",
+   "symbol": null,
+   "name": "Dymension Hub",
+   "coingecko_id": null
+  },
+  "cosmos:dyson-mainnet-01": {
+   "path": "/coinlogos/logos/cosmos:dyson-mainnet-01/_native.svg",
+   "symbol": null,
+   "name": "Dyson Protocol",
+   "coingecko_id": null
+  },
+  "cosmos:echelon_3000-3": {
+   "path": "/coinlogos/logos/cosmos:echelon_3000-3/_native.svg",
+   "symbol": null,
+   "name": "Echelon",
+   "coingecko_id": null
+  },
+  "cosmos:eightball-1": {
+   "path": "/coinlogos/logos/cosmos:eightball-1/_native.svg",
+   "symbol": null,
+   "name": "8ball",
+   "coingecko_id": null
+  },
+  "cosmos:elys-1": {
+   "path": "/coinlogos/logos/cosmos:elys-1/_native.png",
+   "symbol": null,
+   "name": "Elys Network",
+   "coingecko_id": null
+  },
+  "cosmos:emoney-3": {
+   "path": "/coinlogos/logos/cosmos:emoney-3/_native.svg",
+   "symbol": null,
+   "name": "e-Money",
+   "coingecko_id": null
+  },
+  "cosmos:empowerchain-1": {
+   "path": "/coinlogos/logos/cosmos:empowerchain-1/_native.svg",
+   "symbol": null,
+   "name": "EmpowerChain",
+   "coingecko_id": null
+  },
+  "cosmos:epix_1916-1": {
+   "path": "/coinlogos/logos/cosmos:epix_1916-1/_native.svg",
+   "symbol": null,
+   "name": "Epix",
+   "coingecko_id": null
+  },
+  "cosmos:ethos_7003-1": {
+   "path": "/coinlogos/logos/cosmos:ethos_7003-1/_native.svg",
+   "symbol": null,
+   "name": "Ethos",
+   "coingecko_id": null
+  },
+  "cosmos:evmos_9001-2": {
+   "path": "/coinlogos/logos/cosmos:evmos_9001-2/_native.svg",
+   "symbol": null,
+   "name": "Evmos",
+   "coingecko_id": null
+  },
+  "cosmos:exchain-66": {
+   "path": "/coinlogos/logos/cosmos:exchain-66/_native.png",
+   "symbol": null,
+   "name": "OKExChain",
+   "coingecko_id": null
+  },
+  "cosmos:fandomChain": {
+   "path": "/coinlogos/logos/cosmos:fandomChain/_native.png",
+   "symbol": null,
+   "name": "fandomChain",
+   "coingecko_id": null
+  },
+  "cosmos:finschia-2": {
+   "path": "/coinlogos/logos/cosmos:finschia-2/_native.svg",
+   "symbol": null,
+   "name": "Finschia",
+   "coingecko_id": null
+  },
+  "cosmos:furya-1": {
+   "path": "/coinlogos/logos/cosmos:furya-1/_native.svg",
+   "symbol": null,
+   "name": "furya",
+   "coingecko_id": null
+  },
+  "cosmos:galaxy-1": {
+   "path": "/coinlogos/logos/cosmos:galaxy-1/_native.svg",
+   "symbol": null,
+   "name": "Galaxy",
+   "coingecko_id": null
+  },
+  "cosmos:genesis_29-2": {
+   "path": "/coinlogos/logos/cosmos:genesis_29-2/_native.svg",
+   "symbol": null,
+   "name": "GenesisL1",
+   "coingecko_id": null
+  },
+  "cosmos:ggezchain": {
+   "path": "/coinlogos/logos/cosmos:ggezchain/_native.svg",
+   "symbol": null,
+   "name": "GGEZ1 Chain",
+   "coingecko_id": null
+  },
+  "cosmos:gitopia": {
+   "path": "/coinlogos/logos/cosmos:gitopia/_native.png",
+   "symbol": null,
+   "name": "Gitopia",
+   "coingecko_id": null
+  },
+  "cosmos:gnodi": {
+   "path": "/coinlogos/logos/cosmos:gnodi/_native.png",
+   "symbol": null,
+   "name": "Gnodi",
+   "coingecko_id": null
+  },
+  "cosmos:gonka-mainnet": {
+   "path": "/coinlogos/logos/cosmos:gonka-mainnet/_native.svg",
+   "symbol": null,
+   "name": "Gonka",
+   "coingecko_id": null
+  },
+  "cosmos:govgen-1": {
+   "path": "/coinlogos/logos/cosmos:govgen-1/_native.svg",
+   "symbol": null,
+   "name": "GovGen",
+   "coingecko_id": null
+  },
+  "cosmos:gravity-bridge-3": {
+   "path": "/coinlogos/logos/cosmos:gravity-bridge-3/_native.png",
+   "symbol": null,
+   "name": "Gravity Bridge",
+   "coingecko_id": null
+  },
+  "cosmos:haqq_11235-1": {
+   "path": "/coinlogos/logos/cosmos:haqq_11235-1/_native.svg",
+   "symbol": null,
+   "name": "Haqq Network",
+   "coingecko_id": null
+  },
+  "cosmos:hazinachain-1": {
+   "path": "/coinlogos/logos/cosmos:hazinachain-1/_native.svg",
+   "symbol": null,
+   "name": "HazinaChain",
+   "coingecko_id": null
+  },
+  "cosmos:helichain": {
+   "path": "/coinlogos/logos/cosmos:helichain/_native.svg",
+   "symbol": null,
+   "name": "HeliChain",
+   "coingecko_id": null
+  },
+  "cosmos:highbury_710-1": {
+   "path": "/coinlogos/logos/cosmos:highbury_710-1/_native.svg",
+   "symbol": null,
+   "name": "Highbury",
+   "coingecko_id": null
+  },
+  "cosmos:hipcf_7777-1": {
+   "path": "/coinlogos/logos/cosmos:hipcf_7777-1/_native.png",
+   "symbol": null,
+   "name": "Hipercapital Finance",
+   "coingecko_id": null
+  },
+  "cosmos:hippo-protocol-1": {
+   "path": "/coinlogos/logos/cosmos:hippo-protocol-1/_native.svg",
+   "symbol": null,
+   "name": "Hippo Protocol",
+   "coingecko_id": null
+  },
+  "cosmos:humans_1089-1": {
+   "path": "/coinlogos/logos/cosmos:humans_1089-1/_native.svg",
+   "symbol": null,
+   "name": "Humans.ai",
+   "coingecko_id": null
+  },
+  "cosmos:imversed_5555555-1": {
+   "path": "/coinlogos/logos/cosmos:imversed_5555555-1/_native.svg",
+   "symbol": null,
+   "name": "Imversed",
+   "coingecko_id": null
+  },
+  "cosmos:injective-1": {
+   "path": "/coinlogos/logos/cosmos:injective-1/_native.svg",
+   "symbol": null,
+   "name": "Injective",
+   "coingecko_id": null
+  },
+  "cosmos:int3face-1": {
+   "path": "/coinlogos/logos/cosmos:int3face-1/_native.png",
+   "symbol": null,
+   "name": "Int3face",
+   "coingecko_id": null
+  },
+  "cosmos:interwoven-1": {
+   "path": "/coinlogos/logos/cosmos:interwoven-1/_native.svg",
+   "symbol": null,
+   "name": "Initia",
+   "coingecko_id": null
+  },
+  "cosmos:iov-mainnet-ibc": {
+   "path": "/coinlogos/logos/cosmos:iov-mainnet-ibc/_native.svg",
+   "symbol": null,
+   "name": "Starname",
+   "coingecko_id": null
+  },
+  "cosmos:irishub-1": {
+   "path": "/coinlogos/logos/cosmos:irishub-1/_native.svg",
+   "symbol": null,
+   "name": "IRISnet",
+   "coingecko_id": null
+  },
+  "cosmos:ixo-5": {
+   "path": "/coinlogos/logos/cosmos:ixo-5/_native.svg",
+   "symbol": null,
+   "name": "Impact Hub",
+   "coingecko_id": null
+  },
+  "cosmos:jackal-1": {
+   "path": "/coinlogos/logos/cosmos:jackal-1/_native.svg",
+   "symbol": null,
+   "name": "Jackal",
+   "coingecko_id": null
+  },
+  "cosmos:joltify_1729-1": {
+   "path": "/coinlogos/logos/cosmos:joltify_1729-1/_native.svg",
+   "symbol": null,
+   "name": "Joltify",
+   "coingecko_id": null
+  },
+  "cosmos:kava-4": {
+   "path": "/coinlogos/logos/cosmos:kava-4/_native.svg",
+   "symbol": "kava",
+   "name": "Kava",
+   "coingecko_id": null
+  },
+  "cosmos:kichain-2": {
+   "path": "/coinlogos/logos/cosmos:kichain-2/_native.svg",
+   "symbol": null,
+   "name": "Ki",
+   "coingecko_id": null
+  },
+  "cosmos:kiichain_1783-1": {
+   "path": "/coinlogos/logos/cosmos:kiichain_1783-1/_native.png",
+   "symbol": null,
+   "name": "KiiChain",
+   "coingecko_id": null
+  },
+  "cosmos:kima_network": {
+   "path": "/coinlogos/logos/cosmos:kima_network/_native.svg",
+   "symbol": null,
+   "name": "Kima Network",
+   "coingecko_id": null
+  },
+  "cosmos:kyve-1": {
+   "path": "/coinlogos/logos/cosmos:kyve-1/_native.svg",
+   "symbol": null,
+   "name": "KYVE",
+   "coingecko_id": null
+  },
+  "cosmos:lambda_92000-1": {
+   "path": "/coinlogos/logos/cosmos:lambda_92000-1/_native.svg",
+   "symbol": null,
+   "name": "Lambda",
+   "coingecko_id": null
+  },
+  "cosmos:lava-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:lava-mainnet-1/_native.png",
+   "symbol": null,
+   "name": "Lava",
+   "coingecko_id": null
+  },
+  "cosmos:lefeef-mainnet": {
+   "path": "/coinlogos/logos/cosmos:lefeef-mainnet/_native.svg",
+   "symbol": null,
+   "name": "lefeef",
+   "coingecko_id": null
+  },
+  "cosmos:likecoin-mainnet-2": {
+   "path": "/coinlogos/logos/cosmos:likecoin-mainnet-2/_native.svg",
+   "symbol": null,
+   "name": "LikeCoin",
+   "coingecko_id": null
+  },
+  "cosmos:logos_7002-1": {
+   "path": "/coinlogos/logos/cosmos:logos_7002-1/_native.svg",
+   "symbol": null,
+   "name": "Logos",
+   "coingecko_id": null
+  },
+  "cosmos:loop-1": {
+   "path": "/coinlogos/logos/cosmos:loop-1/_native.svg",
+   "symbol": null,
+   "name": "Loop",
+   "coingecko_id": null
+  },
+  "cosmos:lorenzo_8329-1": {
+   "path": "/coinlogos/logos/cosmos:lorenzo_8329-1/_native.svg",
+   "symbol": null,
+   "name": "Lorenzo Protocol",
+   "coingecko_id": null
+  },
+  "cosmos:loyal-main-02": {
+   "path": "/coinlogos/logos/cosmos:loyal-main-02/_native.svg",
+   "symbol": null,
+   "name": "Loyal",
+   "coingecko_id": null
+  },
+  "cosmos:ltrst-chain-1": {
+   "path": "/coinlogos/logos/cosmos:ltrst-chain-1/_native.png",
+   "symbol": null,
+   "name": "LTRST Chain",
+   "coingecko_id": null
+  },
+  "cosmos:lum-network-1": {
+   "path": "/coinlogos/logos/cosmos:lum-network-1/_native.svg",
+   "symbol": null,
+   "name": "Lum Network",
+   "coingecko_id": null
+  },
+  "cosmos:lumen": {
+   "path": "/coinlogos/logos/cosmos:lumen/_native.png",
+   "symbol": null,
+   "name": "Lumen",
+   "coingecko_id": null
+  },
+  "cosmos:lumera-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:lumera-mainnet-1/_native.png",
+   "symbol": null,
+   "name": "Lumera",
+   "coingecko_id": null
+  },
+  "cosmos:lumiwaveprotocol": {
+   "path": "/coinlogos/logos/cosmos:lumiwaveprotocol/_native.svg",
+   "symbol": null,
+   "name": "LumiWave Protocol",
+   "coingecko_id": null
+  },
+  "cosmos:luwak-1": {
+   "path": "/coinlogos/logos/cosmos:luwak-1/_native.svg",
+   "symbol": null,
+   "name": "Kopi",
+   "coingecko_id": null
+  },
+  "cosmos:mainnet": {
+   "path": "/coinlogos/logos/cosmos:mainnet/_native.png",
+   "symbol": null,
+   "name": "Mises",
+   "coingecko_id": null
+  },
+  "cosmos:mainnet-3": {
+   "path": "/coinlogos/logos/cosmos:mainnet-3/_native.svg",
+   "symbol": null,
+   "name": "Decentr",
+   "coingecko_id": null
+  },
+  "cosmos:mande_18071918-1": {
+   "path": "/coinlogos/logos/cosmos:mande_18071918-1/_native.svg",
+   "symbol": null,
+   "name": "Mande Network",
+   "coingecko_id": null
+  },
+  "cosmos:manifest-ledger-mainnet": {
+   "path": "/coinlogos/logos/cosmos:manifest-ledger-mainnet/_native.svg",
+   "symbol": null,
+   "name": "Manifest",
+   "coingecko_id": null
+  },
+  "cosmos:mantle-1": {
+   "path": "/coinlogos/logos/cosmos:mantle-1/_native.svg",
+   "symbol": null,
+   "name": "AssetMantle",
+   "coingecko_id": null
+  },
+  "cosmos:mantra-1": {
+   "path": "/coinlogos/logos/cosmos:mantra-1/_native.svg",
+   "symbol": null,
+   "name": "MANTRA",
+   "coingecko_id": null
+  },
+  "cosmos:medasdigital-2": {
+   "path": "/coinlogos/logos/cosmos:medasdigital-2/_native.png",
+   "symbol": null,
+   "name": "Medas Digital Network",
+   "coingecko_id": null
+  },
+  "cosmos:meme-1": {
+   "path": "/coinlogos/logos/cosmos:meme-1/_native.svg",
+   "symbol": null,
+   "name": "MEME",
+   "coingecko_id": null
+  },
+  "cosmos:microtick-1": {
+   "path": "/coinlogos/logos/cosmos:microtick-1/_native.svg",
+   "symbol": null,
+   "name": "Microtick",
+   "coingecko_id": null
+  },
+  "cosmos:migaloo-1": {
+   "path": "/coinlogos/logos/cosmos:migaloo-1/_native.svg",
+   "symbol": null,
+   "name": "Migaloo",
+   "coingecko_id": null
+  },
+  "cosmos:milkyway": {
+   "path": "/coinlogos/logos/cosmos:milkyway/_native.svg",
+   "symbol": null,
+   "name": "MilkyWay",
+   "coingecko_id": null
+  },
+  "cosmos:mirage-1": {
+   "path": "/coinlogos/logos/cosmos:mirage-1/_native.png",
+   "symbol": null,
+   "name": "Mirage",
+   "coingecko_id": null
+  },
+  "cosmos:moo-1": {
+   "path": "/coinlogos/logos/cosmos:moo-1/_native.png",
+   "symbol": null,
+   "name": "MilkyWay",
+   "coingecko_id": null
+  },
+  "cosmos:morocco-1": {
+   "path": "/coinlogos/logos/cosmos:morocco-1/_native.png",
+   "symbol": null,
+   "name": "Terp-Network",
+   "coingecko_id": null
+  },
+  "cosmos:mtgbp-1": {
+   "path": "/coinlogos/logos/cosmos:mtgbp-1/_native.svg",
+   "symbol": null,
+   "name": "mtgbp",
+   "coingecko_id": null
+  },
+  "cosmos:mucoin-1": {
+   "path": "/coinlogos/logos/cosmos:mucoin-1/_native.png",
+   "symbol": null,
+   "name": "MuCoin",
+   "coingecko_id": null
+  },
+  "cosmos:mun-1": {
+   "path": "/coinlogos/logos/cosmos:mun-1/_native.png",
+   "symbol": null,
+   "name": "Mun",
+   "coingecko_id": null
+  },
+  "cosmos:mythos_7001-1": {
+   "path": "/coinlogos/logos/cosmos:mythos_7001-1/_native.svg",
+   "symbol": null,
+   "name": "Mythos",
+   "coingecko_id": null
+  },
+  "cosmos:neura_266-1": {
+   "path": "/coinlogos/logos/cosmos:neura_266-1/_native.png",
+   "symbol": null,
+   "name": "Neura",
+   "coingecko_id": null
+  },
+  "cosmos:nillion-1": {
+   "path": "/coinlogos/logos/cosmos:nillion-1/_native.svg",
+   "symbol": null,
+   "name": "Nillion",
+   "coingecko_id": null
+  },
+  "cosmos:nim_1122-1": {
+   "path": "/coinlogos/logos/cosmos:nim_1122-1/_native.svg",
+   "symbol": null,
+   "name": "Nim Network",
+   "coingecko_id": null
+  },
+  "cosmos:nois-1": {
+   "path": "/coinlogos/logos/cosmos:nois-1/_native.png",
+   "symbol": null,
+   "name": "Nois",
+   "coingecko_id": null
+  },
+  "cosmos:nomic-stakenet-3": {
+   "path": "/coinlogos/logos/cosmos:nomic-stakenet-3/_native.svg",
+   "symbol": null,
+   "name": "Nomic",
+   "coingecko_id": null
+  },
+  "cosmos:nyx": {
+   "path": "/coinlogos/logos/cosmos:nyx/_native.svg",
+   "symbol": null,
+   "name": "Nym",
+   "coingecko_id": null
+  },
+  "cosmos:octa": {
+   "path": "/coinlogos/logos/cosmos:octa/_native.svg",
+   "symbol": null,
+   "name": "Octa",
+   "coingecko_id": null
+  },
+  "cosmos:odin-mainnet-freya": {
+   "path": "/coinlogos/logos/cosmos:odin-mainnet-freya/_native.png",
+   "symbol": null,
+   "name": "Odin Protocol",
+   "coingecko_id": null
+  },
+  "cosmos:omniflixhub-1": {
+   "path": "/coinlogos/logos/cosmos:omniflixhub-1/_native.svg",
+   "symbol": null,
+   "name": "OmniFlix",
+   "coingecko_id": null
+  },
+  "cosmos:onex-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:onex-mainnet-1/_native.png",
+   "symbol": null,
+   "name": "ONEX",
+   "coingecko_id": null
+  },
+  "cosmos:onomy-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:onomy-mainnet-1/_native.svg",
+   "symbol": null,
+   "name": "Onomy",
+   "coingecko_id": null
+  },
+  "cosmos:opct_1": {
+   "path": "/coinlogos/logos/cosmos:opct_1/_native.png",
+   "symbol": null,
+   "name": "OPCT Chain",
+   "coingecko_id": null
+  },
+  "cosmos:optio": {
+   "path": "/coinlogos/logos/cosmos:optio/_native.png",
+   "symbol": null,
+   "name": "Optio",
+   "coingecko_id": null
+  },
+  "cosmos:panacea-3": {
+   "path": "/coinlogos/logos/cosmos:panacea-3/_native.svg",
+   "symbol": null,
+   "name": "Medibloc",
+   "coingecko_id": null
+  },
+  "cosmos:passage-1": {
+   "path": "/coinlogos/logos/cosmos:passage-1/_native.png",
+   "symbol": null,
+   "name": "Passage",
+   "coingecko_id": null
+  },
+  "cosmos:passage-2": {
+   "path": "/coinlogos/logos/cosmos:passage-2/_native.png",
+   "symbol": null,
+   "name": "Passage",
+   "coingecko_id": null
+  },
+  "cosmos:paxi-mainnet": {
+   "path": "/coinlogos/logos/cosmos:paxi-mainnet/_native.png",
+   "symbol": null,
+   "name": "Paxi",
+   "coingecko_id": null
+  },
+  "cosmos:perun-1": {
+   "path": "/coinlogos/logos/cosmos:perun-1/_native.png",
+   "symbol": null,
+   "name": "C4E",
+   "coingecko_id": null
+  },
+  "cosmos:pio-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:pio-mainnet-1/_native.svg",
+   "symbol": null,
+   "name": "Provenance",
+   "coingecko_id": null
+  },
+  "cosmos:pirin-1": {
+   "path": "/coinlogos/logos/cosmos:pirin-1/_native.svg",
+   "symbol": null,
+   "name": "Nolus",
+   "coingecko_id": null
+  },
+  "cosmos:planq_7070-2": {
+   "path": "/coinlogos/logos/cosmos:planq_7070-2/_native.svg",
+   "symbol": null,
+   "name": "Planq",
+   "coingecko_id": null
+  },
+  "cosmos:pocket": {
+   "path": "/coinlogos/logos/cosmos:pocket/_native.png",
+   "symbol": null,
+   "name": "Pocket Network",
+   "coingecko_id": null
+  },
+  "cosmos:point_10687-1": {
+   "path": "/coinlogos/logos/cosmos:point_10687-1/_native.svg",
+   "symbol": null,
+   "name": "Point Network",
+   "coingecko_id": null
+  },
+  "cosmos:pryzm-1": {
+   "path": "/coinlogos/logos/cosmos:pryzm-1/_native.svg",
+   "symbol": null,
+   "name": "Pryzm",
+   "coingecko_id": null
+  },
+  "cosmos:pylons-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:pylons-mainnet-1/_native.png",
+   "symbol": null,
+   "name": "Pylons",
+   "coingecko_id": null
+  },
+  "cosmos:qfs-1": {
+   "path": "/coinlogos/logos/cosmos:qfs-1/_native.svg",
+   "symbol": null,
+   "name": "Quantum Financial Systems",
+   "coingecko_id": null
+  },
+  "cosmos:qie_1990-1": {
+   "path": "/coinlogos/logos/cosmos:qie_1990-1/_native.png",
+   "symbol": null,
+   "name": "QIE",
+   "coingecko_id": null
+  },
+  "cosmos:qorechain-vladi": {
+   "path": "/coinlogos/logos/cosmos:qorechain-vladi/_native.png",
+   "symbol": null,
+   "name": "QoreChain",
+   "coingecko_id": null
+  },
+  "cosmos:qubetics_9030-1": {
+   "path": "/coinlogos/logos/cosmos:qubetics_9030-1/_native.png",
+   "symbol": null,
+   "name": "Qubetics",
+   "coingecko_id": null
+  },
+  "cosmos:quicksilver-2": {
+   "path": "/coinlogos/logos/cosmos:quicksilver-2/_native.svg",
+   "symbol": null,
+   "name": "Quicksilver",
+   "coingecko_id": null
+  },
+  "cosmos:qwoyn-1": {
+   "path": "/coinlogos/logos/cosmos:qwoyn-1/_native.png",
+   "symbol": null,
+   "name": "Qwoyn",
+   "coingecko_id": null
+  },
+  "cosmos:realionetwork_3301-1": {
+   "path": "/coinlogos/logos/cosmos:realionetwork_3301-1/_native.png",
+   "symbol": null,
+   "name": "Realio Network",
+   "coingecko_id": null
+  },
+  "cosmos:reb_1111-1": {
+   "path": "/coinlogos/logos/cosmos:reb_1111-1/_native.svg",
+   "symbol": null,
+   "name": "Rebus",
+   "coingecko_id": null
+  },
+  "cosmos:regen-1": {
+   "path": "/coinlogos/logos/cosmos:regen-1/_native.svg",
+   "symbol": null,
+   "name": "Regen",
+   "coingecko_id": null
+  },
+  "cosmos:ritbit-mainnet": {
+   "path": "/coinlogos/logos/cosmos:ritbit-mainnet/_native.png",
+   "symbol": null,
+   "name": "Rubin",
+   "coingecko_id": null
+  },
+  "cosmos:router_9600-1": {
+   "path": "/coinlogos/logos/cosmos:router_9600-1/_native.svg",
+   "symbol": null,
+   "name": "Router Protocol",
+   "coingecko_id": null
+  },
+  "cosmos:safrochain-1": {
+   "path": "/coinlogos/logos/cosmos:safrochain-1/_native.svg",
+   "symbol": null,
+   "name": "Safrochain",
+   "coingecko_id": null
+  },
+  "cosmos:scorum-1": {
+   "path": "/coinlogos/logos/cosmos:scorum-1/_native.svg",
+   "symbol": null,
+   "name": "Scorum Network",
+   "coingecko_id": null
+  },
+  "cosmos:seda-1": {
+   "path": "/coinlogos/logos/cosmos:seda-1/_native.png",
+   "symbol": null,
+   "name": "SEDA",
+   "coingecko_id": null
+  },
+  "cosmos:self-1": {
+   "path": "/coinlogos/logos/cosmos:self-1/_native.png",
+   "symbol": null,
+   "name": "Self Chain",
+   "coingecko_id": null
+  },
+  "cosmos:sentinelhub-2": {
+   "path": "/coinlogos/logos/cosmos:sentinelhub-2/_native.svg",
+   "symbol": null,
+   "name": "Sentinel",
+   "coingecko_id": null
+  },
+  "cosmos:sgenet-1": {
+   "path": "/coinlogos/logos/cosmos:sgenet-1/_native.svg",
+   "symbol": null,
+   "name": "SGE",
+   "coingecko_id": null
+  },
+  "cosmos:shentu-2.2": {
+   "path": "/coinlogos/logos/cosmos:shentu-2.2/_native.svg",
+   "symbol": null,
+   "name": "Shentu",
+   "coingecko_id": null
+  },
+  "cosmos:shido_9008-1": {
+   "path": "/coinlogos/logos/cosmos:shido_9008-1/_native.png",
+   "symbol": null,
+   "name": "Shido",
+   "coingecko_id": null
+  },
+  "cosmos:sidechain-1": {
+   "path": "/coinlogos/logos/cosmos:sidechain-1/_native.svg",
+   "symbol": null,
+   "name": "Side Chain",
+   "coingecko_id": null
+  },
+  "cosmos:sifchain-1": {
+   "path": "/coinlogos/logos/cosmos:sifchain-1/_native.svg",
+   "symbol": null,
+   "name": "Sifchain",
+   "coingecko_id": null
+  },
+  "cosmos:source-1": {
+   "path": "/coinlogos/logos/cosmos:source-1/_native.svg",
+   "symbol": null,
+   "name": "Source",
+   "coingecko_id": null
+  },
+  "cosmos:ssc-1": {
+   "path": "/coinlogos/logos/cosmos:ssc-1/_native.svg",
+   "symbol": null,
+   "name": "Saga",
+   "coingecko_id": null
+  },
+  "cosmos:stafihub-1": {
+   "path": "/coinlogos/logos/cosmos:stafihub-1/_native.png",
+   "symbol": null,
+   "name": "StaFi Hub",
+   "coingecko_id": null
+  },
+  "cosmos:stoc": {
+   "path": "/coinlogos/logos/cosmos:stoc/_native.png",
+   "symbol": null,
+   "name": "STO Chain",
+   "coingecko_id": null
+  },
+  "cosmos:stratos-1": {
+   "path": "/coinlogos/logos/cosmos:stratos-1/_native.svg",
+   "symbol": null,
+   "name": "Stratos",
+   "coingecko_id": null
+  },
+  "cosmos:sunrise-1": {
+   "path": "/coinlogos/logos/cosmos:sunrise-1/_native.svg",
+   "symbol": null,
+   "name": "Sunrise",
+   "coingecko_id": null
+  },
+  "cosmos:symphony-1": {
+   "path": "/coinlogos/logos/cosmos:symphony-1/_native.png",
+   "symbol": null,
+   "name": "Symphony",
+   "coingecko_id": null
+  },
+  "cosmos:synternet-1": {
+   "path": "/coinlogos/logos/cosmos:synternet-1/_native.svg",
+   "symbol": null,
+   "name": "Synternet",
+   "coingecko_id": null
+  },
+  "cosmos:taketitan-1": {
+   "path": "/coinlogos/logos/cosmos:taketitan-1/_native.svg",
+   "symbol": null,
+   "name": "TakeTitan",
+   "coingecko_id": null
+  },
+  "cosmos:taketitan-12": {
+   "path": "/coinlogos/logos/cosmos:taketitan-12/_native.svg",
+   "symbol": null,
+   "name": "TakeTitan",
+   "coingecko_id": null
+  },
+  "cosmos:tenet_1559-1": {
+   "path": "/coinlogos/logos/cosmos:tenet_1559-1/_native.svg",
+   "symbol": null,
+   "name": "Tenet",
+   "coingecko_id": null
+  },
+  "cosmos:teritori-1": {
+   "path": "/coinlogos/logos/cosmos:teritori-1/_native.svg",
+   "symbol": null,
+   "name": "Teritori",
+   "coingecko_id": null
+  },
+  "cosmos:tgrade-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:tgrade-mainnet-1/_native.svg",
+   "symbol": null,
+   "name": "Tgrade",
+   "coingecko_id": null
+  },
+  "cosmos:thejaynetwork": {
+   "path": "/coinlogos/logos/cosmos:thejaynetwork/_native.png",
+   "symbol": null,
+   "name": "The Jay Network",
+   "coingecko_id": null
+  },
+  "cosmos:titan-1": {
+   "path": "/coinlogos/logos/cosmos:titan-1/_native.svg",
+   "symbol": null,
+   "name": "Rizon",
+   "coingecko_id": null
+  },
+  "cosmos:titan_18888-1": {
+   "path": "/coinlogos/logos/cosmos:titan_18888-1/_native.svg",
+   "symbol": null,
+   "name": "Titan",
+   "coingecko_id": null
+  },
+  "cosmos:tumbler": {
+   "path": "/coinlogos/logos/cosmos:tumbler/_native.svg",
+   "symbol": null,
+   "name": "Paloma",
+   "coingecko_id": null
+  },
+  "cosmos:union-1": {
+   "path": "/coinlogos/logos/cosmos:union-1/_native.svg",
+   "symbol": null,
+   "name": "Union",
+   "coingecko_id": null
+  },
+  "cosmos:ununifi-beta-v1": {
+   "path": "/coinlogos/logos/cosmos:ununifi-beta-v1/_native.png",
+   "symbol": null,
+   "name": "UnUniFi",
+   "coingecko_id": null
+  },
+  "cosmos:uptick_117-1": {
+   "path": "/coinlogos/logos/cosmos:uptick_117-1/_native.svg",
+   "symbol": null,
+   "name": "Uptick",
+   "coingecko_id": null
+  },
+  "cosmos:vector-1": {
+   "path": "/coinlogos/logos/cosmos:vector-1/_native.svg",
+   "symbol": null,
+   "name": "Vector",
+   "coingecko_id": null
+  },
+  "cosmos:vidulum-1": {
+   "path": "/coinlogos/logos/cosmos:vidulum-1/_native.svg",
+   "symbol": null,
+   "name": "Vidulum",
+   "coingecko_id": null
+  },
+  "cosmos:warden_8765-1": {
+   "path": "/coinlogos/logos/cosmos:warden_8765-1/_native.svg",
+   "symbol": null,
+   "name": "Warden",
+   "coingecko_id": null
+  },
+  "cosmos:wolo-1": {
+   "path": "/coinlogos/logos/cosmos:wolo-1/_native.png",
+   "symbol": null,
+   "name": "WoloChain",
+   "coingecko_id": null
+  },
+  "cosmos:wormchain": {
+   "path": "/coinlogos/logos/cosmos:wormchain/_native.svg",
+   "symbol": null,
+   "name": "Wormhole Gateway",
+   "coingecko_id": null
+  },
+  "cosmos:xarchain": {
+   "path": "/coinlogos/logos/cosmos:xarchain/_native.svg",
+   "symbol": null,
+   "name": "XarChain Coral",
+   "coingecko_id": null
+  },
+  "cosmos:xion-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:xion-mainnet-1/_native.svg",
+   "symbol": null,
+   "name": "Verona",
+   "coingecko_id": null
+  },
+  "cosmos:xrplevm_1440000-1": {
+   "path": "/coinlogos/logos/cosmos:xrplevm_1440000-1/_native.svg",
+   "symbol": null,
+   "name": "XRPL EVM",
+   "coingecko_id": null
+  },
+  "cosmos:xstaxy-1": {
+   "path": "/coinlogos/logos/cosmos:xstaxy-1/_native.svg",
+   "symbol": null,
+   "name": "Aura Network",
+   "coingecko_id": null
+  },
+  "cosmos:xyra-2": {
+   "path": "/coinlogos/logos/cosmos:xyra-2/_native.svg",
+   "symbol": null,
+   "name": "Xyra Chain",
+   "coingecko_id": null
+  },
+  "cosmos:zerone-1": {
+   "path": "/coinlogos/logos/cosmos:zerone-1/_native.svg",
+   "symbol": null,
+   "name": "Zerone",
+   "coingecko_id": null
+  },
+  "cosmos:zigchain-1": {
+   "path": "/coinlogos/logos/cosmos:zigchain-1/_native.svg",
+   "symbol": null,
+   "name": "ZIGChain",
+   "coingecko_id": null
+  },
+  "eip155:1001": {
+   "path": "/coinlogos/logos/eip155:1001/_native.svg",
+   "symbol": "kaia",
+   "name": "Kaia Kairos Testnet",
+   "coingecko_id": null
+  },
+  "eip155:10143": {
+   "path": "/coinlogos/logos/eip155:10143/_native.svg",
+   "symbol": "MON",
+   "name": "Monad Testnet",
+   "coingecko_id": null
+  },
+  "eip155:1024": {
+   "path": "/coinlogos/logos/eip155:1024/_native.svg",
+   "symbol": "clover-finance",
+   "name": "Clover",
+   "coingecko_id": null
+  },
+  "eip155:106": {
+   "path": "/coinlogos/logos/eip155:106/_native.svg",
+   "symbol": "velas",
+   "name": "Velas",
+   "coingecko_id": null
+  },
+  "eip155:1111": {
+   "path": "/coinlogos/logos/eip155:1111/_native.svg",
+   "symbol": "wemix",
+   "name": "Wemix",
+   "coingecko_id": null
+  },
+  "eip155:11124": {
+   "path": "/coinlogos/logos/eip155:11124/_native.svg",
+   "symbol": "eth",
+   "name": "Abstract Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:11155111": {
+   "path": "/coinlogos/logos/eip155:11155111/_native.svg",
+   "symbol": "ETH",
+   "name": "Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:11155420": {
+   "path": "/coinlogos/logos/eip155:11155420/_native.svg",
+   "symbol": "eth",
+   "name": "OP Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:1135": {
+   "path": "/coinlogos/logos/eip155:1135/_native.svg",
+   "symbol": "lisk",
+   "name": "Lisk",
+   "coingecko_id": null
+  },
+  "eip155:117": {
+   "path": "/coinlogos/logos/eip155:117/_native.svg",
+   "symbol": "UPTICK",
+   "name": "Uptick",
+   "coingecko_id": null
+  },
+  "eip155:119": {
+   "path": "/coinlogos/logos/eip155:119/_native.svg",
+   "symbol": "nuls",
+   "name": "enuls",
+   "coingecko_id": null
+  },
+  "eip155:122": {
+   "path": "/coinlogos/logos/eip155:122/_native.svg",
+   "symbol": "fuse-network-token",
+   "name": "Fuse",
+   "coingecko_id": null
+  },
+  "eip155:1231": {
+   "path": "/coinlogos/logos/eip155:1231/_native.svg",
+   "symbol": "ultron",
+   "name": "Ultron",
+   "coingecko_id": null
+  },
+  "eip155:12324": {
+   "path": "/coinlogos/logos/eip155:12324/_native.svg",
+   "symbol": "eth",
+   "name": "L3X Protocol",
+   "coingecko_id": null
+  },
+  "eip155:1234": {
+   "path": "/coinlogos/logos/eip155:1234/_native.svg",
+   "symbol": "step",
+   "name": "step",
+   "coingecko_id": null
+  },
+  "eip155:1287": {
+   "path": "/coinlogos/logos/eip155:1287/_native.svg",
+   "symbol": null,
+   "name": "moonbase",
+   "coingecko_id": null
+  },
+  "eip155:129399": {
+   "path": "/coinlogos/logos/eip155:129399/_native.svg",
+   "symbol": "eth",
+   "name": "Katana",
+   "coingecko_id": null
+  },
+  "eip155:130": {
+   "path": "/coinlogos/logos/eip155:130/_native.svg",
+   "symbol": "eth",
+   "name": "Unichain",
+   "coingecko_id": null
+  },
+  "eip155:13371": {
+   "path": "/coinlogos/logos/eip155:13371/_native.svg",
+   "symbol": "immutable-x",
+   "name": "Immutable zkEVM",
+   "coingecko_id": null
+  },
+  "eip155:1380012617": {
+   "path": "/coinlogos/logos/eip155:1380012617/_native.svg",
+   "symbol": "rari",
+   "name": "Rari",
+   "coingecko_id": null
+  },
+  "eip155:13863860": {
+   "path": "/coinlogos/logos/eip155:13863860/_native.svg",
+   "symbol": "SIS",
+   "name": "Symbiosis",
+   "coingecko_id": null
+  },
+  "eip155:14": {
+   "path": "/coinlogos/logos/eip155:14/_native.svg",
+   "symbol": "flr",
+   "name": "flare",
+   "coingecko_id": null
+  },
+  "eip155:148": {
+   "path": "/coinlogos/logos/eip155:148/_native.svg",
+   "symbol": "smr",
+   "name": "shimmer evm",
+   "coingecko_id": null
+  },
+  "eip155:1480": {
+   "path": "/coinlogos/logos/eip155:1480/_native.svg",
+   "symbol": "VANA",
+   "name": "Vana",
+   "coingecko_id": null
+  },
+  "eip155:15": {
+   "path": "/coinlogos/logos/eip155:15/_native.svg",
+   "symbol": "diode",
+   "name": "Diode",
+   "coingecko_id": null
+  },
+  "eip155:1559": {
+   "path": "/coinlogos/logos/eip155:1559/_native.svg",
+   "symbol": "tenet-1b000f7b-59cb-4e06-89ce-d62b32d362b9",
+   "name": "Tenet",
+   "coingecko_id": null
+  },
+  "eip155:1625": {
+   "path": "/coinlogos/logos/eip155:1625/_native.svg",
+   "symbol": "g",
+   "name": "gravity-network",
+   "coingecko_id": null
+  },
+  "eip155:1660990954": {
+   "path": "/coinlogos/logos/eip155:1660990954/_native.svg",
+   "symbol": "ETH",
+   "name": "Status",
+   "coingecko_id": null
+  },
+  "eip155:167000": {
+   "path": "/coinlogos/logos/eip155:167000/_native.svg",
+   "symbol": "taiko",
+   "name": "Taiko",
+   "coingecko_id": null
+  },
+  "eip155:167009": {
+   "path": "/coinlogos/logos/eip155:167009/_native.svg",
+   "symbol": "eth",
+   "name": "Taiko Hekla Testnet",
+   "coingecko_id": null
+  },
+  "eip155:168587773": {
+   "path": "/coinlogos/logos/eip155:168587773/_native.svg",
+   "symbol": "blast",
+   "name": "Blast Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:17000": {
+   "path": "/coinlogos/logos/eip155:17000/_native.svg",
+   "symbol": "ETH",
+   "name": "Holesky Testnet",
+   "coingecko_id": null
+  },
+  "eip155:1729": {
+   "path": "/coinlogos/logos/eip155:1729/_native.svg",
+   "symbol": "eth",
+   "name": "reya",
+   "coingecko_id": null
+  },
+  "eip155:177": {
+   "path": "/coinlogos/logos/eip155:177/_native.svg",
+   "symbol": "HSK",
+   "name": "Hashkey Chain",
+   "coingecko_id": null
+  },
+  "eip155:17777": {
+   "path": "/coinlogos/logos/eip155:17777/_native.svg",
+   "symbol": "eos",
+   "name": "EOS evm",
+   "coingecko_id": null
+  },
+  "eip155:180": {
+   "path": "/coinlogos/logos/eip155:180/_native.svg",
+   "symbol": "AME",
+   "name": "Ame Chain",
+   "coingecko_id": null
+  },
+  "eip155:185": {
+   "path": "/coinlogos/logos/eip155:185/_native.svg",
+   "symbol": "weth",
+   "name": "Mint",
+   "coingecko_id": null
+  },
+  "eip155:1868": {
+   "path": "/coinlogos/logos/eip155:1868/_native.svg",
+   "symbol": "eth",
+   "name": "Soneium",
+   "coingecko_id": null
+  },
+  "eip155:18880": {
+   "path": "/coinlogos/logos/eip155:18880/_native.svg",
+   "symbol": null,
+   "name": "EXPchain",
+   "coingecko_id": null
+  },
+  "eip155:19": {
+   "path": "/coinlogos/logos/eip155:19/_native.svg",
+   "symbol": "songbird",
+   "name": "Songbird",
+   "coingecko_id": null
+  },
+  "eip155:1923": {
+   "path": "/coinlogos/logos/eip155:1923/_native.svg",
+   "symbol": "ETH",
+   "name": "Swell Network",
+   "coingecko_id": null
+  },
+  "eip155:196": {
+   "path": "/coinlogos/logos/eip155:196/_native.svg",
+   "symbol": "okb",
+   "name": "X Layer",
+   "coingecko_id": null
+  },
+  "eip155:1992": {
+   "path": "/coinlogos/logos/eip155:1992/_native.svg",
+   "symbol": "usdc",
+   "name": "hubble exchange",
+   "coingecko_id": null
+  },
+  "eip155:20": {
+   "path": "/coinlogos/logos/eip155:20/_native.svg",
+   "symbol": "elastos",
+   "name": "Elastos Smart Contract Chain",
+   "coingecko_id": null
+  },
+  "eip155:2000": {
+   "path": "/coinlogos/logos/eip155:2000/_native.svg",
+   "symbol": "doge",
+   "name": "Dogechain",
+   "coingecko_id": null
+  },
+  "eip155:2001": {
+   "path": "/coinlogos/logos/eip155:2001/_native.svg",
+   "symbol": "mADA",
+   "name": "milkomeda C1",
+   "coingecko_id": null
+  },
+  "eip155:2002": {
+   "path": "/coinlogos/logos/eip155:2002/_native.svg",
+   "symbol": "mALGO",
+   "name": "milkomeda A1",
+   "coingecko_id": null
+  },
+  "eip155:2020": {
+   "path": "/coinlogos/logos/eip155:2020/_native.svg",
+   "symbol": "ronin",
+   "name": "Ronin",
+   "coingecko_id": null
+  },
+  "eip155:2026": {
+   "path": "/coinlogos/logos/eip155:2026/_native.svg",
+   "symbol": "eweth",
+   "name": "Edgeless Network",
+   "coingecko_id": null
+  },
+  "eip155:2040": {
+   "path": "/coinlogos/logos/eip155:2040/_native.svg",
+   "symbol": null,
+   "name": "Vanar",
+   "coingecko_id": null
+  },
+  "eip155:21000000": {
+   "path": "/coinlogos/logos/eip155:21000000/_native.svg",
+   "symbol": "btc",
+   "name": "Corn",
+   "coingecko_id": null
+  },
+  "eip155:2221": {
+   "path": "/coinlogos/logos/eip155:2221/_native.svg",
+   "symbol": "kava",
+   "name": "Kava Testnet",
+   "coingecko_id": null
+  },
+  "eip155:227": {
+   "path": "/coinlogos/logos/eip155:227/_native.svg",
+   "symbol": "PROM",
+   "name": "Prom",
+   "coingecko_id": null
+  },
+  "eip155:2355": {
+   "path": "/coinlogos/logos/eip155:2355/_native.svg",
+   "symbol": "eth",
+   "name": "Silicon zkEVM",
+   "coingecko_id": null
+  },
+  "eip155:2370": {
+   "path": "/coinlogos/logos/eip155:2370/_native.svg",
+   "symbol": "NZT",
+   "name": "Nexis Network",
+   "coingecko_id": null
+  },
+  "eip155:24": {
+   "path": "/coinlogos/logos/eip155:24/_native.svg",
+   "symbol": "kai",
+   "name": "kardia chain",
+   "coingecko_id": null
+  },
+  "eip155:2442": {
+   "path": "/coinlogos/logos/eip155:2442/_native.svg",
+   "symbol": "ETH",
+   "name": "Polygon zkEVM Cardona Testnet",
+   "coingecko_id": null
+  },
+  "eip155:246": {
+   "path": "/coinlogos/logos/eip155:246/_native.svg",
+   "symbol": "ewt",
+   "name": "energy web",
+   "coingecko_id": null
+  },
+  "eip155:248": {
+   "path": "/coinlogos/logos/eip155:248/_native.svg",
+   "symbol": "oasys",
+   "name": "Oasys",
+   "coingecko_id": null
+  },
+  "eip155:252": {
+   "path": "/coinlogos/logos/eip155:252/_native.svg",
+   "symbol": "fraxtal",
+   "name": "Fraxtal",
+   "coingecko_id": null
+  },
+  "eip155:25363": {
+   "path": "/coinlogos/logos/eip155:25363/_native.svg",
+   "symbol": "ETH",
+   "name": "Fluent",
+   "coingecko_id": null
+  },
+  "eip155:255": {
+   "path": "/coinlogos/logos/eip155:255/_native.svg",
+   "symbol": "eth",
+   "name": "kroma",
+   "coingecko_id": null
+  },
+  "eip155:2662": {
+   "path": "/coinlogos/logos/eip155:2662/_native.svg",
+   "symbol": "eth",
+   "name": "apex layer",
+   "coingecko_id": null
+  },
+  "eip155:2741": {
+   "path": "/coinlogos/logos/eip155:2741/_native.svg",
+   "symbol": "eth",
+   "name": "Abstract",
+   "coingecko_id": null
+  },
+  "eip155:28882": {
+   "path": "/coinlogos/logos/eip155:28882/_native.svg",
+   "symbol": "ETH",
+   "name": "Boba Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:29": {
+   "path": "/coinlogos/logos/eip155:29/_native.svg",
+   "symbol": "L1",
+   "name": "Genesis L1",
+   "coingecko_id": null
+  },
+  "eip155:291": {
+   "path": "/coinlogos/logos/eip155:291/_native.svg",
+   "symbol": "eth",
+   "name": "Orderly",
+   "coingecko_id": null
+  },
+  "eip155:295": {
+   "path": "/coinlogos/logos/eip155:295/_native.svg",
+   "symbol": "hedera-hashgraph",
+   "name": "Hedera Hashgraph",
+   "coingecko_id": null
+  },
+  "eip155:300": {
+   "path": "/coinlogos/logos/eip155:300/_native.svg",
+   "symbol": "ETH",
+   "name": "zkSync Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:314": {
+   "path": "/coinlogos/logos/eip155:314/_native.svg",
+   "symbol": "filecoin",
+   "name": "Filecoin",
+   "coingecko_id": null
+  },
+  "eip155:314159": {
+   "path": "/coinlogos/logos/eip155:314159/_native.svg",
+   "symbol": "filecoin",
+   "name": "Filecoin Calibration Testnet",
+   "coingecko_id": null
+  },
+  "eip155:31911": {
+   "path": "/coinlogos/logos/eip155:31911/_native.svg",
+   "symbol": null,
+   "name": "Ozean",
+   "coingecko_id": null
+  },
+  "eip155:32769": {
+   "path": "/coinlogos/logos/eip155:32769/_native.svg",
+   "symbol": "zilliqa",
+   "name": "Zilliqa",
+   "coingecko_id": null
+  },
+  "eip155:33139": {
+   "path": "/coinlogos/logos/eip155:33139/_native.svg",
+   "symbol": "APE",
+   "name": "Apechain",
+   "coingecko_id": null
+  },
+  "eip155:3338": {
+   "path": "/coinlogos/logos/eip155:3338/_native.svg",
+   "symbol": "PEAQ",
+   "name": "peaq",
+   "coingecko_id": null
+  },
+  "eip155:336": {
+   "path": "/coinlogos/logos/eip155:336/_native.svg",
+   "symbol": "sdn",
+   "name": "shiden",
+   "coingecko_id": null
+  },
+  "eip155:338": {
+   "path": "/coinlogos/logos/eip155:338/_native.svg",
+   "symbol": "crypto-com-chain",
+   "name": "Cronos Testnet",
+   "coingecko_id": null
+  },
+  "eip155:3441006": {
+   "path": "/coinlogos/logos/eip155:3441006/_native.svg",
+   "symbol": "weth",
+   "name": "Manta Pacific Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:34443": {
+   "path": "/coinlogos/logos/eip155:34443/_native.svg",
+   "symbol": "mode",
+   "name": "Mode",
+   "coingecko_id": null
+  },
+  "eip155:3637": {
+   "path": "/coinlogos/logos/eip155:3637/_native.svg",
+   "symbol": "btc",
+   "name": "Botanix",
+   "coingecko_id": null
+  },
+  "eip155:369": {
+   "path": "/coinlogos/logos/eip155:369/_native.svg",
+   "symbol": "PLS",
+   "name": "Pulsechain",
+   "coingecko_id": null
+  },
+  "eip155:37111": {
+   "path": "/coinlogos/logos/eip155:37111/_native.svg",
+   "symbol": "GHO",
+   "name": "Lens",
+   "coingecko_id": null
+  },
+  "eip155:388": {
+   "path": "/coinlogos/logos/eip155:388/_native.svg",
+   "symbol": "cronos-zkevm-cro",
+   "name": "Cronos zkEVM",
+   "coingecko_id": null
+  },
+  "eip155:40": {
+   "path": "/coinlogos/logos/eip155:40/_native.svg",
+   "symbol": "telos",
+   "name": "Telos",
+   "coingecko_id": null
+  },
+  "eip155:4002": {
+   "path": "/coinlogos/logos/eip155:4002/_native.svg",
+   "symbol": "fantom",
+   "name": "Fantom Testnet",
+   "coingecko_id": null
+  },
+  "eip155:4061": {
+   "path": "/coinlogos/logos/eip155:4061/_native.svg",
+   "symbol": "nahmii",
+   "name": "Nahmii",
+   "coingecko_id": null
+  },
+  "eip155:41": {
+   "path": "/coinlogos/logos/eip155:41/_native.svg",
+   "symbol": "telos",
+   "name": "Telos EVM Testnet",
+   "coingecko_id": null
+  },
+  "eip155:4114": {
+   "path": "/coinlogos/logos/eip155:4114/_native.svg",
+   "symbol": "CBTC",
+   "name": "Citrea",
+   "coingecko_id": null
+  },
+  "eip155:42": {
+   "path": "/coinlogos/logos/eip155:42/_native.svg",
+   "symbol": "lukso-token-2",
+   "name": "Lukso",
+   "coingecko_id": null
+  },
+  "eip155:421614": {
+   "path": "/coinlogos/logos/eip155:421614/_native.svg",
+   "symbol": "ETH",
+   "name": "Arbitrum Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:42793": {
+   "path": "/coinlogos/logos/eip155:42793/_native.svg",
+   "symbol": "xtz",
+   "name": "etherlink",
+   "coingecko_id": null
+  },
+  "eip155:43113": {
+   "path": "/coinlogos/logos/eip155:43113/_native.svg",
+   "symbol": "avax",
+   "name": "Avalanche Fuji Testnet",
+   "coingecko_id": null
+  },
+  "eip155:4337": {
+   "path": "/coinlogos/logos/eip155:4337/_native.svg",
+   "symbol": "beam",
+   "name": "Beam",
+   "coingecko_id": null
+  },
+  "eip155:43419": {
+   "path": "/coinlogos/logos/eip155:43419/_native.svg",
+   "symbol": "GUN",
+   "name": "GUNZ",
+   "coingecko_id": null
+  },
+  "eip155:44": {
+   "path": "/coinlogos/logos/eip155:44/_native.svg",
+   "symbol": "CRAB",
+   "name": "Crab",
+   "coingecko_id": null
+  },
+  "eip155:44787": {
+   "path": "/coinlogos/logos/eip155:44787/_native.svg",
+   "symbol": "celo",
+   "name": "Celo Alfajores Testnet",
+   "coingecko_id": null
+  },
+  "eip155:46": {
+   "path": "/coinlogos/logos/eip155:46/_native.svg",
+   "symbol": "RING",
+   "name": "Darwinia",
+   "coingecko_id": null
+  },
+  "eip155:46630": {
+   "path": "/coinlogos/logos/eip155:46630/_native.svg",
+   "symbol": "ETH",
+   "name": "Robinhood",
+   "coingecko_id": null
+  },
+  "eip155:47763": {
+   "path": "/coinlogos/logos/eip155:47763/_native.svg",
+   "symbol": "neo",
+   "name": "neo-x",
+   "coingecko_id": null
+  },
+  "eip155:47805": {
+   "path": "/coinlogos/logos/eip155:47805/_native.svg",
+   "symbol": null,
+   "name": "Rei",
+   "coingecko_id": null
+  },
+  "eip155:480": {
+   "path": "/coinlogos/logos/eip155:480/_native.svg",
+   "symbol": "eth",
+   "name": "World Chain",
+   "coingecko_id": null
+  },
+  "eip155:48900": {
+   "path": "/coinlogos/logos/eip155:48900/_native.svg",
+   "symbol": "ETH",
+   "name": "Zircuit",
+   "coingecko_id": null
+  },
+  "eip155:490000": {
+   "path": "/coinlogos/logos/eip155:490000/_native.svg",
+   "symbol": null,
+   "name": "Autonomys EVM",
+   "coingecko_id": null
+  },
+  "eip155:5": {
+   "path": "/coinlogos/logos/eip155:5/_native.svg",
+   "symbol": "ETH",
+   "name": "Goerli Testnet",
+   "coingecko_id": null
+  },
+  "eip155:50": {
+   "path": "/coinlogos/logos/eip155:50/_native.svg",
+   "symbol": "xdc",
+   "name": "xdc network",
+   "coingecko_id": null
+  },
+  "eip155:5003": {
+   "path": "/coinlogos/logos/eip155:5003/_native.svg",
+   "symbol": "mantle",
+   "name": "Mantle Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:5042002": {
+   "path": "/coinlogos/logos/eip155:5042002/_native.svg",
+   "symbol": "USDC",
+   "name": "Arc",
+   "coingecko_id": null
+  },
+  "eip155:5165": {
+   "path": "/coinlogos/logos/eip155:5165/_native.svg",
+   "symbol": "FTN",
+   "name": "Bahamut",
+   "coingecko_id": null
+  },
+  "eip155:52": {
+   "path": "/coinlogos/logos/eip155:52/_native.svg",
+   "symbol": "coinex-token",
+   "name": "CoinEx Smart Chain",
+   "coingecko_id": null
+  },
+  "eip155:5330": {
+   "path": "/coinlogos/logos/eip155:5330/_native.svg",
+   "symbol": null,
+   "name": "Super Seed",
+   "coingecko_id": null
+  },
+  "eip155:534351": {
+   "path": "/coinlogos/logos/eip155:534351/_native.svg",
+   "symbol": "weth",
+   "name": "Scroll Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:543210": {
+   "path": "/coinlogos/logos/eip155:543210/_native.svg",
+   "symbol": "ETH",
+   "name": "Zero Network",
+   "coingecko_id": null
+  },
+  "eip155:55": {
+   "path": "/coinlogos/logos/eip155:55/_native.svg",
+   "symbol": "zyx",
+   "name": "zyx",
+   "coingecko_id": null
+  },
+  "eip155:57": {
+   "path": "/coinlogos/logos/eip155:57/_native.svg",
+   "symbol": "sys",
+   "name": "Syscoin",
+   "coingecko_id": null
+  },
+  "eip155:570": {
+   "path": "/coinlogos/logos/eip155:570/_native.svg",
+   "symbol": "syscoin",
+   "name": "Rollux",
+   "coingecko_id": null
+  },
+  "eip155:57073": {
+   "path": "/coinlogos/logos/eip155:57073/_native.svg",
+   "symbol": "ETH",
+   "name": "Ink",
+   "coingecko_id": null
+  },
+  "eip155:58": {
+   "path": "/coinlogos/logos/eip155:58/_native.svg",
+   "symbol": "ONG",
+   "name": "Ontology",
+   "coingecko_id": null
+  },
+  "eip155:59141": {
+   "path": "/coinlogos/logos/eip155:59141/_native.svg",
+   "symbol": "ETH",
+   "name": "Linea Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:592": {
+   "path": "/coinlogos/logos/eip155:592/_native.svg",
+   "symbol": "astar",
+   "name": "Astar",
+   "coingecko_id": null
+  },
+  "eip155:59902": {
+   "path": "/coinlogos/logos/eip155:59902/_native.svg",
+   "symbol": "metis-token",
+   "name": "Metis Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:60808": {
+   "path": "/coinlogos/logos/eip155:60808/_native.svg",
+   "symbol": "eth",
+   "name": "Bob",
+   "coingecko_id": null
+  },
+  "eip155:61166": {
+   "path": "/coinlogos/logos/eip155:61166/_native.svg",
+   "symbol": "magic",
+   "name": "Treasure",
+   "coingecko_id": null
+  },
+  "eip155:62050": {
+   "path": "/coinlogos/logos/eip155:62050/_native.svg",
+   "symbol": "eth",
+   "name": "Optopia AI",
+   "coingecko_id": null
+  },
+  "eip155:63": {
+   "path": "/coinlogos/logos/eip155:63/_native.svg",
+   "symbol": "ethereum-classic",
+   "name": "Ethereum Classic Mordor Testnet",
+   "coingecko_id": null
+  },
+  "eip155:6342": {
+   "path": "/coinlogos/logos/eip155:6342/_native.svg",
+   "symbol": "eth",
+   "name": "Mega ETH",
+   "coingecko_id": null
+  },
+  "eip155:660279": {
+   "path": "/coinlogos/logos/eip155:660279/_native.svg",
+   "symbol": "xai-blockchain",
+   "name": "XAI",
+   "coingecko_id": null
+  },
+  "eip155:686": {
+   "path": "/coinlogos/logos/eip155:686/_native.svg",
+   "symbol": "karura",
+   "name": "Karura",
+   "coingecko_id": null
+  },
+  "eip155:6900": {
+   "path": "/coinlogos/logos/eip155:6900/_native.svg",
+   "symbol": "nibiru",
+   "name": "Nibiru",
+   "coingecko_id": null
+  },
+  "eip155:6969": {
+   "path": "/coinlogos/logos/eip155:6969/_native.svg",
+   "symbol": "tomb",
+   "name": "Tombchain",
+   "coingecko_id": null
+  },
+  "eip155:7001": {
+   "path": "/coinlogos/logos/eip155:7001/_native.svg",
+   "symbol": "zetachain",
+   "name": "ZetaChain Testnet",
+   "coingecko_id": null
+  },
+  "eip155:721": {
+   "path": "/coinlogos/logos/eip155:721/_native.svg",
+   "symbol": "lyc",
+   "name": "Lycan",
+   "coingecko_id": null
+  },
+  "eip155:743111": {
+   "path": "/coinlogos/logos/eip155:743111/_native.svg",
+   "symbol": "eth",
+   "name": "Hemi",
+   "coingecko_id": null
+  },
+  "eip155:7777777": {
+   "path": "/coinlogos/logos/eip155:7777777/_native.svg",
+   "symbol": "weth",
+   "name": "zora",
+   "coingecko_id": null
+  },
+  "eip155:8": {
+   "path": "/coinlogos/logos/eip155:8/_native.svg",
+   "symbol": "ubq",
+   "name": "ubiq",
+   "coingecko_id": null
+  },
+  "eip155:80002": {
+   "path": "/coinlogos/logos/eip155:80002/_native.svg",
+   "symbol": "matic-network",
+   "name": "Polygon Amoy Testnet",
+   "coingecko_id": null
+  },
+  "eip155:80094": {
+   "path": "/coinlogos/logos/eip155:80094/_native.svg",
+   "symbol": "BERA",
+   "name": "Berachain",
+   "coingecko_id": null
+  },
+  "eip155:81": {
+   "path": "/coinlogos/logos/eip155:81/_native.svg",
+   "symbol": "JOC",
+   "name": "Japan Open Chain",
+   "coingecko_id": null
+  },
+  "eip155:81224": {
+   "path": "/coinlogos/logos/eip155:81224/_native.svg",
+   "symbol": "ETH",
+   "name": "Codex",
+   "coingecko_id": null
+  },
+  "eip155:84532": {
+   "path": "/coinlogos/logos/eip155:84532/_native.svg",
+   "symbol": "ETH",
+   "name": "Base Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:8822": {
+   "path": "/coinlogos/logos/eip155:8822/_native.svg",
+   "symbol": "IOTA",
+   "name": "Iota EVM",
+   "coingecko_id": null
+  },
+  "eip155:8866": {
+   "path": "/coinlogos/logos/eip155:8866/_native.svg",
+   "symbol": "eth",
+   "name": "Super Lumio",
+   "coingecko_id": null
+  },
+  "eip155:88888": {
+   "path": "/coinlogos/logos/eip155:88888/_native.svg",
+   "symbol": "chiliz",
+   "name": "Chiliz",
+   "coingecko_id": null
+  },
+  "eip155:919": {
+   "path": "/coinlogos/logos/eip155:919/_native.svg",
+   "symbol": "mode",
+   "name": "Mode Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "eip155:957": {
+   "path": "/coinlogos/logos/eip155:957/_native.svg",
+   "symbol": "eth",
+   "name": "lyra chain",
+   "coingecko_id": null
+  },
+  "eip155:96": {
+   "path": "/coinlogos/logos/eip155:96/_native.svg",
+   "symbol": "bitkub-coin",
+   "name": "Bitkub Chain",
+   "coingecko_id": null
+  },
+  "eip155:97": {
+   "path": "/coinlogos/logos/eip155:97/_native.svg",
+   "symbol": "binancecoin",
+   "name": "BNB Smart Chain Testnet",
+   "coingecko_id": null
+  },
+  "eip155:988": {
+   "path": "/coinlogos/logos/eip155:988/_native.svg",
+   "symbol": "USDT",
+   "name": "Stablechain",
+   "coingecko_id": null
+  },
+  "eip155:98866": {
+   "path": "/coinlogos/logos/eip155:98866/_native.svg",
+   "symbol": "PLUME",
+   "name": "Plume",
+   "coingecko_id": null
+  },
+  "eip155:9889": {
+   "path": "/coinlogos/logos/eip155:9889/_native.svg",
+   "symbol": null,
+   "name": "Fuel",
+   "coingecko_id": null
+  },
+  "eip155:994873017": {
+   "path": "/coinlogos/logos/eip155:994873017/_native.svg",
+   "symbol": null,
+   "name": "Lumia",
+   "coingecko_id": null
+  },
+  "eip155:9999999": {
+   "path": "/coinlogos/logos/eip155:9999999/_native.svg",
+   "symbol": "flt",
+   "name": "Fluence",
+   "coingecko_id": null
+  },
+  "gear:vara-mainnet": {
+   "path": "/coinlogos/logos/gear:vara-mainnet/_native.svg",
+   "symbol": "VARA",
+   "name": "Vara",
+   "coingecko_id": null
+  },
+  "stacks:1": {
+   "path": "/coinlogos/logos/stacks:1/_native.svg",
+   "symbol": null,
+   "name": "Stacks",
+   "coingecko_id": null
+  },
+  "twchain:acala": {
+   "path": "/coinlogos/logos/twchain:acala/_native.png",
+   "symbol": "ACA",
+   "name": "Acala",
+   "coingecko_id": null
+  },
+  "twchain:aeternity": {
+   "path": "/coinlogos/logos/twchain:aeternity/_native.png",
+   "symbol": "AE",
+   "name": "Aeternity",
+   "coingecko_id": null
+  },
+  "twchain:aion": {
+   "path": "/coinlogos/logos/twchain:aion/_native.png",
+   "symbol": "AION",
+   "name": "Aion",
+   "coingecko_id": null
+  },
+  "twchain:arbitrumgoerli": {
+   "path": "/coinlogos/logos/twchain:arbitrumgoerli/_native.png",
+   "symbol": "TAGOR",
+   "name": "Arbitrum Goerli Testnet",
+   "coingecko_id": null
+  },
+  "twchain:ark": {
+   "path": "/coinlogos/logos/twchain:ark/_native.png",
+   "symbol": "ARK",
+   "name": "Ark",
+   "coingecko_id": null
+  },
+  "twchain:aryacoin": {
+   "path": "/coinlogos/logos/twchain:aryacoin/_native.png",
+   "symbol": "AYA",
+   "name": "Aryacoin",
+   "coingecko_id": null
+  },
+  "twchain:avalanchecfuji": {
+   "path": "/coinlogos/logos/twchain:avalanchecfuji/_native.png",
+   "symbol": "TAVAX",
+   "name": "Avalanche C-Chain Fuji Testnet",
+   "coingecko_id": null
+  },
+  "twchain:avalanchex": {
+   "path": "/coinlogos/logos/twchain:avalanchex/_native.png",
+   "symbol": "AVAX",
+   "name": "Avalanche X-Chain",
+   "coingecko_id": null
+  },
+  "twchain:bitcoingold": {
+   "path": "/coinlogos/logos/twchain:bitcoingold/_native.png",
+   "symbol": "BTG",
+   "name": "Bitcoin Gold",
+   "coingecko_id": null
+  },
+  "twchain:bluzelle": {
+   "path": "/coinlogos/logos/twchain:bluzelle/_native.png",
+   "symbol": "BLZ",
+   "name": "Bluzelle",
+   "coingecko_id": null
+  },
+  "twchain:bnbt": {
+   "path": "/coinlogos/logos/twchain:bnbt/_native.png",
+   "symbol": "TBNB",
+   "name": "Binance Smart Chain Testnet",
+   "coingecko_id": null
+  },
+  "twchain:btcdiamond": {
+   "path": "/coinlogos/logos/twchain:btcdiamond/_native.png",
+   "symbol": "BCD",
+   "name": "Bitcoin Diamond",
+   "coingecko_id": null
+  },
+  "twchain:decred": {
+   "path": "/coinlogos/logos/twchain:decred/_native.png",
+   "symbol": "DCR",
+   "name": "Decred",
+   "coingecko_id": null
+  },
+  "twchain:digibyte": {
+   "path": "/coinlogos/logos/twchain:digibyte/_native.png",
+   "symbol": "DGB",
+   "name": "DigiByte",
+   "coingecko_id": null
+  },
+  "twchain:ellaism": {
+   "path": "/coinlogos/logos/twchain:ellaism/_native.png",
+   "symbol": "ELLA",
+   "name": "Ellaism",
+   "coingecko_id": null
+  },
+  "twchain:energyweb": {
+   "path": "/coinlogos/logos/twchain:energyweb/_native.png",
+   "symbol": "EWT",
+   "name": "Energy Web Token",
+   "coingecko_id": null
+  },
+  "twchain:ether-1": {
+   "path": "/coinlogos/logos/twchain:ether-1/_native.png",
+   "symbol": "ETHO",
+   "name": "Ether-1",
+   "coingecko_id": null
+  },
+  "twchain:ethereumpow": {
+   "path": "/coinlogos/logos/twchain:ethereumpow/_native.png",
+   "symbol": "ETHW",
+   "name": "EthereumPoW",
+   "coingecko_id": null
+  },
+  "twchain:everscale": {
+   "path": "/coinlogos/logos/twchain:everscale/_native.png",
+   "symbol": "EVER",
+   "name": "Everscale",
+   "coingecko_id": null
+  },
+  "twchain:fetch": {
+   "path": "/coinlogos/logos/twchain:fetch/_native.png",
+   "symbol": "FET",
+   "name": "FETCH.AI",
+   "coingecko_id": null
+  },
+  "twchain:fio": {
+   "path": "/coinlogos/logos/twchain:fio/_native.png",
+   "symbol": "FIO",
+   "name": "FIO Protocol",
+   "coingecko_id": null
+  },
+  "twchain:firo": {
+   "path": "/coinlogos/logos/twchain:firo/_native.png",
+   "symbol": "FIRO",
+   "name": "Firo",
+   "coingecko_id": null
+  },
+  "twchain:fusion": {
+   "path": "/coinlogos/logos/twchain:fusion/_native.png",
+   "symbol": "FSN",
+   "name": "Fusion",
+   "coingecko_id": null
+  },
+  "twchain:gbnb": {
+   "path": "/coinlogos/logos/twchain:gbnb/_native.png",
+   "symbol": "GBNB",
+   "name": "BNB Greenfield",
+   "coingecko_id": null
+  },
+  "twchain:goerlitestnet": {
+   "path": "/coinlogos/logos/twchain:goerlitestnet/_native.png",
+   "symbol": "TETH",
+   "name": "Goerli Testnet",
+   "coingecko_id": null
+  },
+  "twchain:greenfield": {
+   "path": "/coinlogos/logos/twchain:greenfield/_native.png",
+   "symbol": "BNB",
+   "name": "BNB Greenfield",
+   "coingecko_id": null
+  },
+  "twchain:groestlcoin": {
+   "path": "/coinlogos/logos/twchain:groestlcoin/_native.png",
+   "symbol": "GRS",
+   "name": "Groestlcoin",
+   "coingecko_id": null
+  },
+  "twchain:hoo": {
+   "path": "/coinlogos/logos/twchain:hoo/_native.png",
+   "symbol": "HOO",
+   "name": "Hoo Token",
+   "coingecko_id": null
+  },
+  "twchain:hypeevm": {
+   "path": "/coinlogos/logos/twchain:hypeevm/_native.png",
+   "symbol": "HYPE",
+   "name": "HyperEVM",
+   "coingecko_id": null
+  },
+  "twchain:internet_computer": {
+   "path": "/coinlogos/logos/twchain:internet_computer/_native.png",
+   "symbol": "ICP",
+   "name": "Internet Computer",
+   "coingecko_id": null
+  },
+  "twchain:iost": {
+   "path": "/coinlogos/logos/twchain:iost/_native.png",
+   "symbol": "IOST",
+   "name": "IOST",
+   "coingecko_id": null
+  },
+  "twchain:iris": {
+   "path": "/coinlogos/logos/twchain:iris/_native.png",
+   "symbol": "IRIS",
+   "name": "IRISnet",
+   "coingecko_id": null
+  },
+  "twchain:kin": {
+   "path": "/coinlogos/logos/twchain:kin/_native.png",
+   "symbol": "KIN",
+   "name": "Kin",
+   "coingecko_id": null
+  },
+  "twchain:klaytn": {
+   "path": "/coinlogos/logos/twchain:klaytn/_native.png",
+   "symbol": "KAIA",
+   "name": "kaia",
+   "coingecko_id": null
+  },
+  "twchain:komodo": {
+   "path": "/coinlogos/logos/twchain:komodo/_native.png",
+   "symbol": "KMD",
+   "name": "Komodo",
+   "coingecko_id": null
+  },
+  "twchain:loom": {
+   "path": "/coinlogos/logos/twchain:loom/_native.png",
+   "symbol": "LOOM",
+   "name": "Loom Network",
+   "coingecko_id": null
+  },
+  "twchain:moonbasealpha": {
+   "path": "/coinlogos/logos/twchain:moonbasealpha/_native.png",
+   "symbol": "DEV",
+   "name": "Moonbase Alpha Testnet",
+   "coingecko_id": null
+  },
+  "twchain:nano": {
+   "path": "/coinlogos/logos/twchain:nano/_native.png",
+   "symbol": "XNO",
+   "name": "Nano",
+   "coingecko_id": null
+  },
+  "twchain:nativeevmos": {
+   "path": "/coinlogos/logos/twchain:nativeevmos/_native.png",
+   "symbol": "EVMOS",
+   "name": "Native Evmos",
+   "coingecko_id": null
+  },
+  "twchain:nativeinjective": {
+   "path": "/coinlogos/logos/twchain:nativeinjective/_native.png",
+   "symbol": "INJ",
+   "name": "NativeInjective",
+   "coingecko_id": null
+  },
+  "twchain:neblio": {
+   "path": "/coinlogos/logos/twchain:neblio/_native.png",
+   "symbol": "NEBL",
+   "name": "Neblio",
+   "coingecko_id": null
+  },
+  "twchain:nebulas": {
+   "path": "/coinlogos/logos/twchain:nebulas/_native.png",
+   "symbol": "NAS",
+   "name": "Nebulas",
+   "coingecko_id": null
+  },
+  "twchain:neo": {
+   "path": "/coinlogos/logos/twchain:neo/_native.png",
+   "symbol": "NEO",
+   "name": "Neo",
+   "coingecko_id": null
+  },
+  "twchain:neutrontestnet": {
+   "path": "/coinlogos/logos/twchain:neutrontestnet/_native.png",
+   "symbol": "TNTRN",
+   "name": "Neutron Testnet",
+   "coingecko_id": null
+  },
+  "twchain:nimiq": {
+   "path": "/coinlogos/logos/twchain:nimiq/_native.png",
+   "symbol": "NIM",
+   "name": "Nimiq",
+   "coingecko_id": null
+  },
+  "twchain:nuls": {
+   "path": "/coinlogos/logos/twchain:nuls/_native.png",
+   "symbol": "NULS",
+   "name": "NULS",
+   "coingecko_id": null
+  },
+  "twchain:oasis": {
+   "path": "/coinlogos/logos/twchain:oasis/_native.png",
+   "symbol": "ROSE",
+   "name": "Oasis Network",
+   "coingecko_id": null
+  },
+  "twchain:okx": {
+   "path": "/coinlogos/logos/twchain:okx/_native.png",
+   "symbol": "OKT",
+   "name": "OKXChain Mainnet",
+   "coingecko_id": null
+  },
+  "twchain:okxchain": {
+   "path": "/coinlogos/logos/twchain:okxchain/_native.png",
+   "symbol": "OKT",
+   "name": "OKC Token",
+   "coingecko_id": null
+  },
+  "twchain:ontology": {
+   "path": "/coinlogos/logos/twchain:ontology/_native.png",
+   "symbol": "ONT",
+   "name": "Ontology",
+   "coingecko_id": null
+  },
+  "twchain:optimismgoerli": {
+   "path": "/coinlogos/logos/twchain:optimismgoerli/_native.png",
+   "symbol": "ETH",
+   "name": "Optimism Goerli Testnet",
+   "coingecko_id": null
+  },
+  "twchain:pactus": {
+   "path": "/coinlogos/logos/twchain:pactus/_native.png",
+   "symbol": "PAC",
+   "name": "Pactus",
+   "coingecko_id": null
+  },
+  "twchain:pivx": {
+   "path": "/coinlogos/logos/twchain:pivx/_native.png",
+   "symbol": "PIVX",
+   "name": "PIVX",
+   "coingecko_id": null
+  },
+  "twchain:platon": {
+   "path": "/coinlogos/logos/twchain:platon/_native.png",
+   "symbol": "LAT",
+   "name": "PlatON",
+   "coingecko_id": null
+  },
+  "twchain:polygonmumbai": {
+   "path": "/coinlogos/logos/twchain:polygonmumbai/_native.png",
+   "symbol": "TMATIC",
+   "name": "Polygon Mumbai Testnet",
+   "coingecko_id": null
+  },
+  "twchain:qtum": {
+   "path": "/coinlogos/logos/twchain:qtum/_native.png",
+   "symbol": "QTUM",
+   "name": "Qtum",
+   "coingecko_id": null
+  },
+  "twchain:ronin": {
+   "path": "/coinlogos/logos/twchain:ronin/_native.png",
+   "symbol": "RON",
+   "name": "Ronin",
+   "coingecko_id": null
+  },
+  "twchain:sepolia": {
+   "path": "/coinlogos/logos/twchain:sepolia/_native.png",
+   "symbol": "ETH",
+   "name": "Sepolia Testnet",
+   "coingecko_id": null
+  },
+  "twchain:steem": {
+   "path": "/coinlogos/logos/twchain:steem/_native.png",
+   "symbol": "STEEM",
+   "name": "Steem",
+   "coingecko_id": null
+  },
+  "twchain:stratis": {
+   "path": "/coinlogos/logos/twchain:stratis/_native.png",
+   "symbol": "STRAX",
+   "name": "Stratis",
+   "coingecko_id": null
+  },
+  "twchain:syscoin": {
+   "path": "/coinlogos/logos/twchain:syscoin/_native.png",
+   "symbol": "SYS",
+   "name": "Syscoin",
+   "coingecko_id": null
+  },
+  "twchain:teritori": {
+   "path": "/coinlogos/logos/twchain:teritori/_native.png",
+   "symbol": "TORI",
+   "name": "Teritori",
+   "coingecko_id": null
+  },
+  "twchain:tftm": {
+   "path": "/coinlogos/logos/twchain:tftm/_native.png",
+   "symbol": "TFTM",
+   "name": "Fantom Testnet",
+   "coingecko_id": null
+  },
+  "twchain:theta": {
+   "path": "/coinlogos/logos/twchain:theta/_native.png",
+   "symbol": "THETA",
+   "name": "THETA",
+   "coingecko_id": null
+  },
+  "twchain:tomochain": {
+   "path": "/coinlogos/logos/twchain:tomochain/_native.png",
+   "symbol": "VIC",
+   "name": "Viction",
+   "coingecko_id": null
+  },
+  "twchain:vechain": {
+   "path": "/coinlogos/logos/twchain:vechain/_native.png",
+   "symbol": "VET",
+   "name": "VeChain",
+   "coingecko_id": null
+  },
+  "twchain:verge": {
+   "path": "/coinlogos/logos/twchain:verge/_native.png",
+   "symbol": "XVG",
+   "name": "Verge",
+   "coingecko_id": null
+  },
+  "twchain:viacoin": {
+   "path": "/coinlogos/logos/twchain:viacoin/_native.png",
+   "symbol": "VIA",
+   "name": "Viacoin",
+   "coingecko_id": null
+  },
+  "twchain:wemix": {
+   "path": "/coinlogos/logos/twchain:wemix/_native.png",
+   "symbol": "WEMIX",
+   "name": "WEMIX",
+   "coingecko_id": null
+  },
+  "twchain:xdc": {
+   "path": "/coinlogos/logos/twchain:xdc/_native.png",
+   "symbol": "XDC",
+   "name": "XinFin Network",
+   "coingecko_id": null
+  },
+  "twchain:xrplevm": {
+   "path": "/coinlogos/logos/twchain:xrplevm/_native.png",
+   "symbol": "XRP",
+   "name": "XRPL EVM Sidechain",
+   "coingecko_id": null
+  },
+  "twchain:zelcash": {
+   "path": "/coinlogos/logos/twchain:zelcash/_native.png",
+   "symbol": "FLUX",
+   "name": "Flux",
+   "coingecko_id": null
+  },
+  "twchain:zen": {
+   "path": "/coinlogos/logos/twchain:zen/_native.png",
+   "symbol": "ZEN",
+   "name": "Horizen",
+   "coingecko_id": null
+  },
+  "twchain:zklink": {
+   "path": "/coinlogos/logos/twchain:zklink/_native.png",
+   "symbol": "ZKL",
+   "name": "zkLink",
+   "coingecko_id": null
+  },
+  "cip34:1-764824073": {
+   "path": "/coinlogos/logos/cip34:1-764824073/_native.png",
+   "symbol": "ADA",
+   "name": "Cardano",
+   "coingecko_id": "cardano"
+  },
+  "cosmos:Binance-Chain-Tigris": {
+   "path": "/coinlogos/logos/cosmos:Binance-Chain-Tigris/_native.png",
+   "symbol": "BNB",
+   "name": "BNB Beacon Chain",
+   "coingecko_id": null
+  },
+  "cosmos:agoric-3": {
+   "path": "/coinlogos/logos/cosmos:agoric-3/_native.svg",
+   "symbol": "BLD",
+   "name": "Agoric",
+   "coingecko_id": null
+  },
+  "cosmos:akashnet-2": {
+   "path": "/coinlogos/logos/cosmos:akashnet-2/_native.svg",
+   "symbol": "AKT",
+   "name": "Akash Network",
+   "coingecko_id": null
+  },
+  "cosmos:axelar-dojo-1": {
+   "path": "/coinlogos/logos/cosmos:axelar-dojo-1/_native.svg",
+   "symbol": "AXL",
+   "name": "Axelar",
+   "coingecko_id": null
+  },
+  "cosmos:canto_7700-1": {
+   "path": "/coinlogos/logos/cosmos:canto_7700-1/_native.svg",
+   "symbol": "CANTO",
+   "name": "Native Canto",
+   "coingecko_id": null
+  },
+  "cosmos:celestia": {
+   "path": "/coinlogos/logos/cosmos:celestia/_native.svg",
+   "symbol": "TIA",
+   "name": "Celestia",
+   "coingecko_id": null
+  },
+  "cosmos:columbus-5": {
+   "path": "/coinlogos/logos/cosmos:columbus-5/_native.svg",
+   "symbol": "LUNC",
+   "name": "Terra Classic",
+   "coingecko_id": null
+  },
+  "cosmos:comdex-1": {
+   "path": "/coinlogos/logos/cosmos:comdex-1/_native.svg",
+   "symbol": "CMDX",
+   "name": "Comdex",
+   "coingecko_id": null
+  },
+  "cosmos:core-1": {
+   "path": "/coinlogos/logos/cosmos:core-1/_native.svg",
+   "symbol": "XPRT",
+   "name": "Persistence",
+   "coingecko_id": null
+  },
+  "cosmos:coreum-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:coreum-mainnet-1/_native.png",
+   "symbol": "CORE",
+   "name": "Coreum",
+   "coingecko_id": null
+  },
+  "cosmos:cosmoshub-4": {
+   "path": "/coinlogos/logos/cosmos:cosmoshub-4/_native.svg",
+   "symbol": "cosmos",
+   "name": "Cosmos",
+   "coingecko_id": null
+  },
+  "cosmos:crescent-1": {
+   "path": "/coinlogos/logos/cosmos:crescent-1/_native.svg",
+   "symbol": "CRE",
+   "name": "Crescent",
+   "coingecko_id": null
+  },
+  "cosmos:crypto-org-chain-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:crypto-org-chain-mainnet-1/_native.png",
+   "symbol": "CRO",
+   "name": "Crypto.org",
+   "coingecko_id": null
+  },
+  "cosmos:dydx-mainnet-1": {
+   "path": "/coinlogos/logos/cosmos:dydx-mainnet-1/_native.svg",
+   "symbol": null,
+   "name": "dYdX Protocol",
+   "coingecko_id": null
+  },
+  "cosmos:fetchhub-4": {
+   "path": "/coinlogos/logos/cosmos:fetchhub-4/_native.svg",
+   "symbol": null,
+   "name": "Fetch.ai",
+   "coingecko_id": null
+  },
+  "cosmos:juno-1": {
+   "path": "/coinlogos/logos/cosmos:juno-1/_native.svg",
+   "symbol": "JUNO",
+   "name": "Juno",
+   "coingecko_id": null
+  },
+  "cosmos:kaiyo-1": {
+   "path": "/coinlogos/logos/cosmos:kaiyo-1/_native.svg",
+   "symbol": "kujira",
+   "name": "Kujira",
+   "coingecko_id": null
+  },
+  "cosmos:kava_2222-10": {
+   "path": "/coinlogos/logos/cosmos:kava_2222-10/_native.svg",
+   "symbol": "KAVA",
+   "name": "Kava",
+   "coingecko_id": null
+  },
+  "cosmos:laozi-mainnet": {
+   "path": "/coinlogos/logos/cosmos:laozi-mainnet/_native.svg",
+   "symbol": "BAND",
+   "name": "BandChain",
+   "coingecko_id": null
+  },
+  "cosmos:mars-1": {
+   "path": "/coinlogos/logos/cosmos:mars-1/_native.png",
+   "symbol": "MARS",
+   "name": "Mars Protocol",
+   "coingecko_id": null
+  },
+  "cosmos:neutron-1": {
+   "path": "/coinlogos/logos/cosmos:neutron-1/_native.svg",
+   "symbol": "NTRN",
+   "name": "Neutron",
+   "coingecko_id": null
+  },
+  "cosmos:noble-1": {
+   "path": "/coinlogos/logos/cosmos:noble-1/_native.svg",
+   "symbol": "USDC",
+   "name": "Noble",
+   "coingecko_id": null
+  },
+  "cosmos:osmosis-1": {
+   "path": "/coinlogos/logos/cosmos:osmosis-1/_native.svg",
+   "symbol": "OSMO",
+   "name": "Osmosis",
+   "coingecko_id": null
+  },
+  "cosmos:pacific-1": {
+   "path": "/coinlogos/logos/cosmos:pacific-1/_native.svg",
+   "symbol": "SEI",
+   "name": "Sei",
+   "coingecko_id": "sei-network"
+  },
+  "cosmos:phoenix-1": {
+   "path": "/coinlogos/logos/cosmos:phoenix-1/_native.svg",
+   "symbol": "LUNA",
+   "name": "Terra",
+   "coingecko_id": null
+  },
+  "cosmos:quasar-1": {
+   "path": "/coinlogos/logos/cosmos:quasar-1/_native.png",
+   "symbol": "QSR",
+   "name": "Quasar",
+   "coingecko_id": null
+  },
+  "cosmos:secret-4": {
+   "path": "/coinlogos/logos/cosmos:secret-4/_native.png",
+   "symbol": "SCRT",
+   "name": "Secret",
+   "coingecko_id": null
+  },
+  "cosmos:sommelier-3": {
+   "path": "/coinlogos/logos/cosmos:sommelier-3/_native.svg",
+   "symbol": "SOMM",
+   "name": "Sommelier",
+   "coingecko_id": null
+  },
+  "cosmos:stargaze-1": {
+   "path": "/coinlogos/logos/cosmos:stargaze-1/_native.svg",
+   "symbol": "STARS",
+   "name": "Stargaze",
+   "coingecko_id": null
+  },
+  "cosmos:stride-1": {
+   "path": "/coinlogos/logos/cosmos:stride-1/_native.svg",
+   "symbol": "STRD",
+   "name": "Stride",
+   "coingecko_id": null
+  },
+  "cosmos:thorchain-1": {
+   "path": "/coinlogos/logos/cosmos:thorchain-1/_native.png",
+   "symbol": "RUNE",
+   "name": "THORChain",
+   "coingecko_id": "thorchain"
+  },
+  "cosmos:umee-1": {
+   "path": "/coinlogos/logos/cosmos:umee-1/_native.svg",
+   "symbol": "UMEE",
+   "name": "Umee",
+   "coingecko_id": null
+  },
+  "cosmos:zetachain_7000-1": {
+   "path": "/coinlogos/logos/cosmos:zetachain_7000-1/_native.png",
+   "symbol": "ZETA",
+   "name": "Native ZetaChain",
+   "coingecko_id": null
+  },
+  "eip155:1": {
+   "path": "/coinlogos/logos/eip155:1/_native.svg",
+   "symbol": "ETH",
+   "name": "Ethereum",
+   "coingecko_id": "ethereum"
+  },
+  "eip155:10": {
+   "path": "/coinlogos/logos/eip155:10/_native.svg",
+   "symbol": "eth",
+   "name": "Optimistic Ethereum",
+   "coingecko_id": null
+  },
+  "eip155:100": {
+   "path": "/coinlogos/logos/eip155:100/_native.svg",
+   "symbol": "xDai",
+   "name": "Gnosis Chain",
+   "coingecko_id": null
+  },
+  "eip155:10000": {
+   "path": "/coinlogos/logos/eip155:10000/_native.png",
+   "symbol": "BCH",
+   "name": "Bitcoin Cash",
+   "coingecko_id": null
+  },
+  "eip155:1030": {
+   "path": "/coinlogos/logos/eip155:1030/_native.svg",
+   "symbol": "CFX",
+   "name": "Conflux",
+   "coingecko_id": "conflux-token"
+  },
+  "eip155:108": {
+   "path": "/coinlogos/logos/eip155:108/_native.svg",
+   "symbol": "thunder-token",
+   "name": "ThunderCore (TT)",
+   "coingecko_id": null
+  },
+  "eip155:1088": {
+   "path": "/coinlogos/logos/eip155:1088/_native.svg",
+   "symbol": "metis-token",
+   "name": "Metis",
+   "coingecko_id": null
+  },
+  "eip155:1101": {
+   "path": "/coinlogos/logos/eip155:1101/_native.svg",
+   "symbol": "ETH",
+   "name": "Polygon zkEVM",
+   "coingecko_id": null
+  },
+  "eip155:128": {
+   "path": "/coinlogos/logos/eip155:128/_native.png",
+   "symbol": "HT",
+   "name": "Huobi ECO Chain",
+   "coingecko_id": null
+  },
+  "eip155:1284": {
+   "path": "/coinlogos/logos/eip155:1284/_native.svg",
+   "symbol": "moonbeam",
+   "name": "Moonbeam",
+   "coingecko_id": null
+  },
+  "eip155:1285": {
+   "path": "/coinlogos/logos/eip155:1285/_native.svg",
+   "symbol": "moonriver",
+   "name": "Moonriver",
+   "coingecko_id": null
+  },
+  "eip155:1313161554": {
+   "path": "/coinlogos/logos/eip155:1313161554/_native.svg",
+   "symbol": "aurora-near",
+   "name": "Aurora",
+   "coingecko_id": null
+  },
+  "eip155:1329": {
+   "path": "/coinlogos/logos/eip155:1329/_native.svg",
+   "symbol": "sei-network",
+   "name": "Sei",
+   "coingecko_id": null
+  },
+  "eip155:137": {
+   "path": "/coinlogos/logos/eip155:137/_native.svg",
+   "symbol": "matic-network",
+   "name": "POL (ex-MATIC)",
+   "coingecko_id": null
+  },
+  "eip155:143": {
+   "path": "/coinlogos/logos/eip155:143/_native.svg",
+   "symbol": "MON",
+   "name": "Monad",
+   "coingecko_id": "monad"
+  },
+  "eip155:146": {
+   "path": "/coinlogos/logos/eip155:146/_native.svg",
+   "symbol": "S",
+   "name": "Sonic",
+   "coingecko_id": "sonic-3"
+  },
+  "eip155:1666600000": {
+   "path": "/coinlogos/logos/eip155:1666600000/_native.svg",
+   "symbol": "ONE",
+   "name": "Harmony",
+   "coingecko_id": "harmony"
+  },
+  "eip155:169": {
+   "path": "/coinlogos/logos/eip155:169/_native.svg",
+   "symbol": "weth",
+   "name": "Manta Pacific",
+   "coingecko_id": null
+  },
+  "eip155:1890": {
+   "path": "/coinlogos/logos/eip155:1890/_native.svg",
+   "symbol": "ETH",
+   "name": "LightLink",
+   "coingecko_id": null
+  },
+  "eip155:204": {
+   "path": "/coinlogos/logos/eip155:204/_native.png",
+   "symbol": "BNB",
+   "name": "opBNB",
+   "coingecko_id": null
+  },
+  "eip155:2222": {
+   "path": "/coinlogos/logos/eip155:2222/_native.png",
+   "symbol": "KAVA",
+   "name": "Kava",
+   "coingecko_id": null
+  },
+  "eip155:245022934": {
+   "path": "/coinlogos/logos/eip155:245022934/_native.svg",
+   "symbol": "neon",
+   "name": "Neon EVM",
+   "coingecko_id": null
+  },
+  "eip155:25": {
+   "path": "/coinlogos/logos/eip155:25/_native.svg",
+   "symbol": "crypto-com-chain",
+   "name": "Cronos",
+   "coingecko_id": null
+  },
+  "eip155:250": {
+   "path": "/coinlogos/logos/eip155:250/_native.svg",
+   "symbol": "FTM",
+   "name": "Fantom",
+   "coingecko_id": "fantom"
+  },
+  "eip155:288": {
+   "path": "/coinlogos/logos/eip155:288/_native.svg",
+   "symbol": "ETH",
+   "name": "Boba",
+   "coingecko_id": null
+  },
+  "eip155:30": {
+   "path": "/coinlogos/logos/eip155:30/_native.svg",
+   "symbol": "rootstock",
+   "name": "Rootstock",
+   "coingecko_id": null
+  },
+  "eip155:321": {
+   "path": "/coinlogos/logos/eip155:321/_native.png",
+   "symbol": "KCS",
+   "name": "KuCoin",
+   "coingecko_id": "kucoin-shares"
+  },
+  "eip155:324": {
+   "path": "/coinlogos/logos/eip155:324/_native.svg",
+   "symbol": "ETH",
+   "name": "ZkSync Era",
+   "coingecko_id": null
+  },
+  "eip155:361": {
+   "path": "/coinlogos/logos/eip155:361/_native.svg",
+   "symbol": "THETA",
+   "name": "Theta Network",
+   "coingecko_id": "theta-token"
+  },
+  "eip155:4200": {
+   "path": "/coinlogos/logos/eip155:4200/_native.png",
+   "symbol": "BTC",
+   "name": "BTC",
+   "coingecko_id": null
+  },
+  "eip155:42161": {
+   "path": "/coinlogos/logos/eip155:42161/_native.svg",
+   "symbol": "ETH",
+   "name": "Arbitrum",
+   "coingecko_id": null
+  },
+  "eip155:42170": {
+   "path": "/coinlogos/logos/eip155:42170/_native.svg",
+   "symbol": "ETH",
+   "name": "Arbitrum Nova",
+   "coingecko_id": null
+  },
+  "eip155:42220": {
+   "path": "/coinlogos/logos/eip155:42220/_native.svg",
+   "symbol": "celo",
+   "name": "Celo",
+   "coingecko_id": null
+  },
+  "eip155:43114": {
+   "path": "/coinlogos/logos/eip155:43114/_native.svg",
+   "symbol": "AVAX",
+   "name": "Avalanche",
+   "coingecko_id": "avalanche-2"
+  },
+  "eip155:4326": {
+   "path": "/coinlogos/logos/eip155:4326/_native.png",
+   "symbol": "ETH",
+   "name": "Ether",
+   "coingecko_id": null
+  },
+  "eip155:4663": {
+   "path": "/coinlogos/logos/eip155:4663/_native.png",
+   "symbol": "ETH",
+   "name": "Ether",
+   "coingecko_id": null
+  },
+  "eip155:4689": {
+   "path": "/coinlogos/logos/eip155:4689/_native.svg",
+   "symbol": "iotex",
+   "name": "IoTeX",
+   "coingecko_id": null
+  },
+  "eip155:5000": {
+   "path": "/coinlogos/logos/eip155:5000/_native.svg",
+   "symbol": "mantle",
+   "name": "Mantle Chain",
+   "coingecko_id": null
+  },
+  "eip155:534352": {
+   "path": "/coinlogos/logos/eip155:534352/_native.svg",
+   "symbol": "weth",
+   "name": "Scroll",
+   "coingecko_id": null
+  },
+  "eip155:56": {
+   "path": "/coinlogos/logos/eip155:56/_native.svg",
+   "symbol": "binancecoin",
+   "name": "BNB Smart Chain",
+   "coingecko_id": null
+  },
+  "eip155:59144": {
+   "path": "/coinlogos/logos/eip155:59144/_native.svg",
+   "symbol": "ETH",
+   "name": "Linea",
+   "coingecko_id": null
+  },
+  "eip155:60": {
+   "path": "/coinlogos/logos/eip155:60/_native.png",
+   "symbol": "GO",
+   "name": "GoChain Ether",
+   "coingecko_id": null
+  },
+  "eip155:6001": {
+   "path": "/coinlogos/logos/eip155:6001/_native.svg",
+   "symbol": "bouncebit",
+   "name": "BounceBit",
+   "coingecko_id": null
+  },
+  "eip155:61": {
+   "path": "/coinlogos/logos/eip155:61/_native.svg",
+   "symbol": "ETC",
+   "name": "Ethereum Classic",
+   "coingecko_id": "ethereum-classic"
+  },
+  "eip155:66": {
+   "path": "/coinlogos/logos/eip155:66/_native.svg",
+   "symbol": "okex",
+   "name": "OKX Chain",
+   "coingecko_id": null
+  },
+  "eip155:7000": {
+   "path": "/coinlogos/logos/eip155:7000/_native.svg",
+   "symbol": "zetachain",
+   "name": "ZetaChain",
+   "coingecko_id": null
+  },
+  "eip155:787": {
+   "path": "/coinlogos/logos/eip155:787/_native.svg",
+   "symbol": "acala",
+   "name": "Acala EVM",
+   "coingecko_id": null
+  },
+  "eip155:81457": {
+   "path": "/coinlogos/logos/eip155:81457/_native.svg",
+   "symbol": "blast",
+   "name": "Blast",
+   "coingecko_id": null
+  },
+  "eip155:82": {
+   "path": "/coinlogos/logos/eip155:82/_native.svg",
+   "symbol": "meter",
+   "name": "Meter",
+   "coingecko_id": null
+  },
+  "eip155:820": {
+   "path": "/coinlogos/logos/eip155:820/_native.png",
+   "symbol": "CLO",
+   "name": "Callisto",
+   "coingecko_id": null
+  },
+  "eip155:8217": {
+   "path": "/coinlogos/logos/eip155:8217/_native.svg",
+   "symbol": "KAIA",
+   "name": "Kaia",
+   "coingecko_id": "kaia"
+  },
+  "eip155:8453": {
+   "path": "/coinlogos/logos/eip155:8453/_native.svg",
+   "symbol": "ETH",
+   "name": "Base",
+   "coingecko_id": null
+  },
+  "eip155:88": {
+   "path": "/coinlogos/logos/eip155:88/_native.svg",
+   "symbol": "VIC",
+   "name": "Viction",
+   "coingecko_id": "tomochain"
+  },
+  "eip155:888": {
+   "path": "/coinlogos/logos/eip155:888/_native.png",
+   "symbol": "WAN",
+   "name": "Wanchain",
+   "coingecko_id": "wanchain"
+  },
+  "eip155:9001": {
+   "path": "/coinlogos/logos/eip155:9001/_native.png",
+   "symbol": "EVMOS",
+   "name": "Evmos",
+   "coingecko_id": null
+  },
+  "eip155:9745": {
+   "path": "/coinlogos/logos/eip155:9745/_native.svg",
+   "symbol": "XPL",
+   "name": "Plasma",
+   "coingecko_id": "plasma"
+  },
+  "eip155:99": {
+   "path": "/coinlogos/logos/eip155:99/_native.png",
+   "symbol": "POA",
+   "name": "POA Network Core Ether",
+   "coingecko_id": null
+  },
+  "eip155:999": {
+   "path": "/coinlogos/logos/eip155:999/_native.svg",
+   "symbol": "HYPE",
+   "name": "HyperEVM",
+   "coingecko_id": null
+  },
+  "eos:aca376f206b8fc25a6ed44dbdc66547c": {
+   "path": "/coinlogos/logos/eos:aca376f206b8fc25a6ed44dbdc66547c/_native.png",
+   "symbol": "EOS",
+   "name": "EOS",
+   "coingecko_id": "eos"
+  },
+  "filecoin:f": {
+   "path": "/coinlogos/logos/filecoin:f/_native.png",
+   "symbol": "FIL",
+   "name": "Filecoin",
+   "coingecko_id": "filecoin"
+  },
+  "hedera:mainnet": {
+   "path": "/coinlogos/logos/hedera:mainnet/_native.png",
+   "symbol": "HBAR",
+   "name": "Hedera",
+   "coingecko_id": "hedera-hashgraph"
+  },
+  "icon:0x1": {
+   "path": "/coinlogos/logos/icon:0x1/_native.png",
+   "symbol": "ICX",
+   "name": "ICON",
+   "coingecko_id": "icon"
+  },
+  "multiversx:1": {
+   "path": "/coinlogos/logos/multiversx:1/_native.png",
+   "symbol": "EGLD",
+   "name": "MultiversX",
+   "coingecko_id": "elrond-erd-2"
+  },
+  "near:mainnet": {
+   "path": "/coinlogos/logos/near:mainnet/_native.svg",
+   "symbol": "NEAR",
+   "name": "NEAR Protocol",
+   "coingecko_id": "near"
+  },
+  "nervos:0x0": {
+   "path": "/coinlogos/logos/nervos:0x0/_native.png",
+   "symbol": "CKB",
+   "name": "Nervos Network",
+   "coingecko_id": "nervos-network"
+  },
+  "polkadot:91b171bb158e2d3848fa23a9f1c25182": {
+   "path": "/coinlogos/logos/polkadot:91b171bb158e2d3848fa23a9f1c25182/_native.svg",
+   "symbol": "DOT",
+   "name": "Polkadot",
+   "coingecko_id": "polkadot"
+  },
+  "polkadot:b0a8d493285c2df73290dfb7e61f870f": {
+   "path": "/coinlogos/logos/polkadot:b0a8d493285c2df73290dfb7e61f870f/_native.png",
+   "symbol": "KSM",
+   "name": "Kusama",
+   "coingecko_id": null
+  },
+  "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp": {
+   "path": "/coinlogos/logos/solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/_native.svg",
+   "symbol": "SOL",
+   "name": "Solana",
+   "coingecko_id": "solana"
+  },
+  "stellar:pubnet": {
+   "path": "/coinlogos/logos/stellar:pubnet/_native.svg",
+   "symbol": "stellar",
+   "name": "Stellar",
+   "coingecko_id": null
+  },
+  "sui:mainnet": {
+   "path": "/coinlogos/logos/sui:mainnet/_native.png",
+   "symbol": "SUI",
+   "name": "Sui",
+   "coingecko_id": null
+  },
+  "tezos:NetXdQprcVkpaWU": {
+   "path": "/coinlogos/logos/tezos:NetXdQprcVkpaWU/_native.png",
+   "symbol": "XTZ",
+   "name": "Tezos",
+   "coingecko_id": "tezos"
+  },
+  "ton:-239": {
+   "path": "/coinlogos/logos/ton:-239/_native.svg",
+   "symbol": "GRAM",
+   "name": "Gram (prev. Toncoin)",
+   "coingecko_id": null
+  },
+  "tron:0x2b6653dc": {
+   "path": "/coinlogos/logos/tron:0x2b6653dc/_native.png",
+   "symbol": "TRX",
+   "name": "TRON",
+   "coingecko_id": "tron"
+  },
+  "waves:W": {
+   "path": "/coinlogos/logos/waves:W/_native.png",
+   "symbol": "WAVES",
+   "name": "Waves",
+   "coingecko_id": null
+  },
+  "xrpl:0": {
+   "path": "/coinlogos/logos/xrpl:0/_native.svg",
+   "symbol": "XRP",
+   "name": "XRP",
+   "coingecko_id": "ripple"
+  },
+  "zil:1": {
+   "path": "/coinlogos/logos/zil:1/_native.png",
+   "symbol": "ZIL",
+   "name": "Zilliqa",
+   "coingecko_id": null
+  }
+ },
+ "evm": {
+  "1001": "/coinlogos/logos/eip155:1001/_native.svg",
+  "10143": "/coinlogos/logos/eip155:10143/_native.svg",
+  "1024": "/coinlogos/logos/eip155:1024/_native.svg",
+  "106": "/coinlogos/logos/eip155:106/_native.svg",
+  "1111": "/coinlogos/logos/eip155:1111/_native.svg",
+  "11124": "/coinlogos/logos/eip155:11124/_native.svg",
+  "11155111": "/coinlogos/logos/eip155:11155111/_native.svg",
+  "11155420": "/coinlogos/logos/eip155:11155420/_native.svg",
+  "1135": "/coinlogos/logos/eip155:1135/_native.svg",
+  "117": "/coinlogos/logos/eip155:117/_native.svg",
+  "119": "/coinlogos/logos/eip155:119/_native.svg",
+  "122": "/coinlogos/logos/eip155:122/_native.svg",
+  "1231": "/coinlogos/logos/eip155:1231/_native.svg",
+  "12324": "/coinlogos/logos/eip155:12324/_native.svg",
+  "1234": "/coinlogos/logos/eip155:1234/_native.svg",
+  "1287": "/coinlogos/logos/eip155:1287/_native.svg",
+  "129399": "/coinlogos/logos/eip155:129399/_native.svg",
+  "130": "/coinlogos/logos/eip155:130/_native.svg",
+  "13371": "/coinlogos/logos/eip155:13371/_native.svg",
+  "1380012617": "/coinlogos/logos/eip155:1380012617/_native.svg",
+  "13863860": "/coinlogos/logos/eip155:13863860/_native.svg",
+  "14": "/coinlogos/logos/eip155:14/_native.svg",
+  "148": "/coinlogos/logos/eip155:148/_native.svg",
+  "1480": "/coinlogos/logos/eip155:1480/_native.svg",
+  "15": "/coinlogos/logos/eip155:15/_native.svg",
+  "1559": "/coinlogos/logos/eip155:1559/_native.svg",
+  "1625": "/coinlogos/logos/eip155:1625/_native.svg",
+  "1660990954": "/coinlogos/logos/eip155:1660990954/_native.svg",
+  "167000": "/coinlogos/logos/eip155:167000/_native.svg",
+  "167009": "/coinlogos/logos/eip155:167009/_native.svg",
+  "168587773": "/coinlogos/logos/eip155:168587773/_native.svg",
+  "17000": "/coinlogos/logos/eip155:17000/_native.svg",
+  "1729": "/coinlogos/logos/eip155:1729/_native.svg",
+  "177": "/coinlogos/logos/eip155:177/_native.svg",
+  "17777": "/coinlogos/logos/eip155:17777/_native.svg",
+  "180": "/coinlogos/logos/eip155:180/_native.svg",
+  "185": "/coinlogos/logos/eip155:185/_native.svg",
+  "1868": "/coinlogos/logos/eip155:1868/_native.svg",
+  "18880": "/coinlogos/logos/eip155:18880/_native.svg",
+  "19": "/coinlogos/logos/eip155:19/_native.svg",
+  "1923": "/coinlogos/logos/eip155:1923/_native.svg",
+  "196": "/coinlogos/logos/eip155:196/_native.svg",
+  "1992": "/coinlogos/logos/eip155:1992/_native.svg",
+  "20": "/coinlogos/logos/eip155:20/_native.svg",
+  "2000": "/coinlogos/logos/eip155:2000/_native.svg",
+  "2001": "/coinlogos/logos/eip155:2001/_native.svg",
+  "2002": "/coinlogos/logos/eip155:2002/_native.svg",
+  "2020": "/coinlogos/logos/eip155:2020/_native.svg",
+  "2026": "/coinlogos/logos/eip155:2026/_native.svg",
+  "2040": "/coinlogos/logos/eip155:2040/_native.svg",
+  "21000000": "/coinlogos/logos/eip155:21000000/_native.svg",
+  "2221": "/coinlogos/logos/eip155:2221/_native.svg",
+  "227": "/coinlogos/logos/eip155:227/_native.svg",
+  "2355": "/coinlogos/logos/eip155:2355/_native.svg",
+  "2370": "/coinlogos/logos/eip155:2370/_native.svg",
+  "24": "/coinlogos/logos/eip155:24/_native.svg",
+  "2442": "/coinlogos/logos/eip155:2442/_native.svg",
+  "246": "/coinlogos/logos/eip155:246/_native.svg",
+  "248": "/coinlogos/logos/eip155:248/_native.svg",
+  "252": "/coinlogos/logos/eip155:252/_native.svg",
+  "25363": "/coinlogos/logos/eip155:25363/_native.svg",
+  "255": "/coinlogos/logos/eip155:255/_native.svg",
+  "2662": "/coinlogos/logos/eip155:2662/_native.svg",
+  "2741": "/coinlogos/logos/eip155:2741/_native.svg",
+  "28882": "/coinlogos/logos/eip155:28882/_native.svg",
+  "29": "/coinlogos/logos/eip155:29/_native.svg",
+  "291": "/coinlogos/logos/eip155:291/_native.svg",
+  "295": "/coinlogos/logos/eip155:295/_native.svg",
+  "300": "/coinlogos/logos/eip155:300/_native.svg",
+  "314": "/coinlogos/logos/eip155:314/_native.svg",
+  "314159": "/coinlogos/logos/eip155:314159/_native.svg",
+  "31911": "/coinlogos/logos/eip155:31911/_native.svg",
+  "32769": "/coinlogos/logos/eip155:32769/_native.svg",
+  "33139": "/coinlogos/logos/eip155:33139/_native.svg",
+  "3338": "/coinlogos/logos/eip155:3338/_native.svg",
+  "336": "/coinlogos/logos/eip155:336/_native.svg",
+  "338": "/coinlogos/logos/eip155:338/_native.svg",
+  "3441006": "/coinlogos/logos/eip155:3441006/_native.svg",
+  "34443": "/coinlogos/logos/eip155:34443/_native.svg",
+  "3637": "/coinlogos/logos/eip155:3637/_native.svg",
+  "369": "/coinlogos/logos/eip155:369/_native.svg",
+  "37111": "/coinlogos/logos/eip155:37111/_native.svg",
+  "388": "/coinlogos/logos/eip155:388/_native.svg",
+  "40": "/coinlogos/logos/eip155:40/_native.svg",
+  "4002": "/coinlogos/logos/eip155:4002/_native.svg",
+  "4061": "/coinlogos/logos/eip155:4061/_native.svg",
+  "41": "/coinlogos/logos/eip155:41/_native.svg",
+  "4114": "/coinlogos/logos/eip155:4114/_native.svg",
+  "42": "/coinlogos/logos/eip155:42/_native.svg",
+  "421614": "/coinlogos/logos/eip155:421614/_native.svg",
+  "42793": "/coinlogos/logos/eip155:42793/_native.svg",
+  "43113": "/coinlogos/logos/eip155:43113/_native.svg",
+  "4337": "/coinlogos/logos/eip155:4337/_native.svg",
+  "43419": "/coinlogos/logos/eip155:43419/_native.svg",
+  "44": "/coinlogos/logos/eip155:44/_native.svg",
+  "44787": "/coinlogos/logos/eip155:44787/_native.svg",
+  "46": "/coinlogos/logos/eip155:46/_native.svg",
+  "46630": "/coinlogos/logos/eip155:46630/_native.svg",
+  "47763": "/coinlogos/logos/eip155:47763/_native.svg",
+  "47805": "/coinlogos/logos/eip155:47805/_native.svg",
+  "480": "/coinlogos/logos/eip155:480/_native.svg",
+  "48900": "/coinlogos/logos/eip155:48900/_native.svg",
+  "490000": "/coinlogos/logos/eip155:490000/_native.svg",
+  "5": "/coinlogos/logos/eip155:5/_native.svg",
+  "50": "/coinlogos/logos/eip155:50/_native.svg",
+  "5003": "/coinlogos/logos/eip155:5003/_native.svg",
+  "5042002": "/coinlogos/logos/eip155:5042002/_native.svg",
+  "5165": "/coinlogos/logos/eip155:5165/_native.svg",
+  "52": "/coinlogos/logos/eip155:52/_native.svg",
+  "5330": "/coinlogos/logos/eip155:5330/_native.svg",
+  "534351": "/coinlogos/logos/eip155:534351/_native.svg",
+  "543210": "/coinlogos/logos/eip155:543210/_native.svg",
+  "55": "/coinlogos/logos/eip155:55/_native.svg",
+  "57": "/coinlogos/logos/eip155:57/_native.svg",
+  "570": "/coinlogos/logos/eip155:570/_native.svg",
+  "57073": "/coinlogos/logos/eip155:57073/_native.svg",
+  "58": "/coinlogos/logos/eip155:58/_native.svg",
+  "59141": "/coinlogos/logos/eip155:59141/_native.svg",
+  "592": "/coinlogos/logos/eip155:592/_native.svg",
+  "59902": "/coinlogos/logos/eip155:59902/_native.svg",
+  "60808": "/coinlogos/logos/eip155:60808/_native.svg",
+  "61166": "/coinlogos/logos/eip155:61166/_native.svg",
+  "62050": "/coinlogos/logos/eip155:62050/_native.svg",
+  "63": "/coinlogos/logos/eip155:63/_native.svg",
+  "6342": "/coinlogos/logos/eip155:6342/_native.svg",
+  "660279": "/coinlogos/logos/eip155:660279/_native.svg",
+  "686": "/coinlogos/logos/eip155:686/_native.svg",
+  "6900": "/coinlogos/logos/eip155:6900/_native.svg",
+  "6969": "/coinlogos/logos/eip155:6969/_native.svg",
+  "7001": "/coinlogos/logos/eip155:7001/_native.svg",
+  "721": "/coinlogos/logos/eip155:721/_native.svg",
+  "743111": "/coinlogos/logos/eip155:743111/_native.svg",
+  "7777777": "/coinlogos/logos/eip155:7777777/_native.svg",
+  "8": "/coinlogos/logos/eip155:8/_native.svg",
+  "80002": "/coinlogos/logos/eip155:80002/_native.svg",
+  "80094": "/coinlogos/logos/eip155:80094/_native.svg",
+  "81": "/coinlogos/logos/eip155:81/_native.svg",
+  "81224": "/coinlogos/logos/eip155:81224/_native.svg",
+  "84532": "/coinlogos/logos/eip155:84532/_native.svg",
+  "8822": "/coinlogos/logos/eip155:8822/_native.svg",
+  "8866": "/coinlogos/logos/eip155:8866/_native.svg",
+  "88888": "/coinlogos/logos/eip155:88888/_native.svg",
+  "919": "/coinlogos/logos/eip155:919/_native.svg",
+  "957": "/coinlogos/logos/eip155:957/_native.svg",
+  "96": "/coinlogos/logos/eip155:96/_native.svg",
+  "97": "/coinlogos/logos/eip155:97/_native.svg",
+  "988": "/coinlogos/logos/eip155:988/_native.svg",
+  "98866": "/coinlogos/logos/eip155:98866/_native.svg",
+  "9889": "/coinlogos/logos/eip155:9889/_native.svg",
+  "994873017": "/coinlogos/logos/eip155:994873017/_native.svg",
+  "9999999": "/coinlogos/logos/eip155:9999999/_native.svg",
+  "1": "/coinlogos/logos/eip155:1/_native.svg",
+  "10": "/coinlogos/logos/eip155:10/_native.svg",
+  "100": "/coinlogos/logos/eip155:100/_native.svg",
+  "10000": "/coinlogos/logos/eip155:10000/_native.png",
+  "1030": "/coinlogos/logos/eip155:1030/_native.svg",
+  "108": "/coinlogos/logos/eip155:108/_native.svg",
+  "1088": "/coinlogos/logos/eip155:1088/_native.svg",
+  "1101": "/coinlogos/logos/eip155:1101/_native.svg",
+  "128": "/coinlogos/logos/eip155:128/_native.png",
+  "1284": "/coinlogos/logos/eip155:1284/_native.svg",
+  "1285": "/coinlogos/logos/eip155:1285/_native.svg",
+  "1313161554": "/coinlogos/logos/eip155:1313161554/_native.svg",
+  "1329": "/coinlogos/logos/eip155:1329/_native.svg",
+  "137": "/coinlogos/logos/eip155:137/_native.svg",
+  "143": "/coinlogos/logos/eip155:143/_native.svg",
+  "146": "/coinlogos/logos/eip155:146/_native.svg",
+  "1666600000": "/coinlogos/logos/eip155:1666600000/_native.svg",
+  "169": "/coinlogos/logos/eip155:169/_native.svg",
+  "1890": "/coinlogos/logos/eip155:1890/_native.svg",
+  "204": "/coinlogos/logos/eip155:204/_native.png",
+  "2222": "/coinlogos/logos/eip155:2222/_native.png",
+  "245022934": "/coinlogos/logos/eip155:245022934/_native.svg",
+  "25": "/coinlogos/logos/eip155:25/_native.svg",
+  "250": "/coinlogos/logos/eip155:250/_native.svg",
+  "288": "/coinlogos/logos/eip155:288/_native.svg",
+  "30": "/coinlogos/logos/eip155:30/_native.svg",
+  "321": "/coinlogos/logos/eip155:321/_native.png",
+  "324": "/coinlogos/logos/eip155:324/_native.svg",
+  "361": "/coinlogos/logos/eip155:361/_native.svg",
+  "4200": "/coinlogos/logos/eip155:4200/_native.png",
+  "42161": "/coinlogos/logos/eip155:42161/_native.svg",
+  "42170": "/coinlogos/logos/eip155:42170/_native.svg",
+  "42220": "/coinlogos/logos/eip155:42220/_native.svg",
+  "43114": "/coinlogos/logos/eip155:43114/_native.svg",
+  "4326": "/coinlogos/logos/eip155:4326/_native.png",
+  "4663": "/coinlogos/logos/eip155:4663/_native.png",
+  "4689": "/coinlogos/logos/eip155:4689/_native.svg",
+  "5000": "/coinlogos/logos/eip155:5000/_native.svg",
+  "534352": "/coinlogos/logos/eip155:534352/_native.svg",
+  "56": "/coinlogos/logos/eip155:56/_native.svg",
+  "59144": "/coinlogos/logos/eip155:59144/_native.svg",
+  "60": "/coinlogos/logos/eip155:60/_native.png",
+  "6001": "/coinlogos/logos/eip155:6001/_native.svg",
+  "61": "/coinlogos/logos/eip155:61/_native.svg",
+  "66": "/coinlogos/logos/eip155:66/_native.svg",
+  "7000": "/coinlogos/logos/eip155:7000/_native.svg",
+  "787": "/coinlogos/logos/eip155:787/_native.svg",
+  "81457": "/coinlogos/logos/eip155:81457/_native.svg",
+  "82": "/coinlogos/logos/eip155:82/_native.svg",
+  "820": "/coinlogos/logos/eip155:820/_native.png",
+  "8217": "/coinlogos/logos/eip155:8217/_native.svg",
+  "8453": "/coinlogos/logos/eip155:8453/_native.svg",
+  "88": "/coinlogos/logos/eip155:88/_native.svg",
+  "888": "/coinlogos/logos/eip155:888/_native.png",
+  "9001": "/coinlogos/logos/eip155:9001/_native.png",
+  "9745": "/coinlogos/logos/eip155:9745/_native.svg",
+  "99": "/coinlogos/logos/eip155:99/_native.png",
+  "999": "/coinlogos/logos/eip155:999/_native.svg",
+  "0": "/coinlogos/logos/bip122:000000000019d6689c085ae165831e93/_native.svg"
+ }
+}

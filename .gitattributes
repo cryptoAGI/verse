@@ -1,0 +1,186 @@
+# cryptoAGI/verse — .gitattributes
+#
+# This repository carries the live deltaverse.pythai.net docroot raw: 24,236
+# files, 730,838,902 bytes, of which 23,593 are images under www/coinlogos/.
+# Left unmarked, GitHub reports "SVG" as a top language (7,604 .svg) and every
+# pull request touching the mirror renders thousands of unreadable rows.
+#
+# ORDER MATTERS. Attributes are LAST-MATCH-WINS. Broad vendored/generated
+# marks come first; the first-party exceptions that must NOT be marked come
+# last. Reversing the order hides DeltaVerse-authored code inside vendor/.
+
+# ---------------------------------------------------------------------------
+# 0. Baseline
+# ---------------------------------------------------------------------------
+# No global `text=auto`: with 700M of binary we do not want git sniffing every
+# blob. Text handling is declared per type below.
+*                                       -text
+
+*.md                                    text eol=lf
+*.txt                                   text eol=lf
+*.html                                  text eol=lf
+*.css                                   text eol=lf
+*.js                                    text eol=lf
+*.mjs                                   text eol=lf
+*.cjs                                   text eol=lf
+*.json                                  text eol=lf
+*.xml                                   text eol=lf
+*.py                                    text eol=lf
+*.sql                                   text eol=lf
+*.sh                                    text eol=lf
+*.yml                                   text eol=lf
+*.yaml                                  text eol=lf
+*.ndjson                                text eol=lf
+*.webmanifest                           text eol=lf
+LICENSE                                 text eol=lf
+LICENSE-*                               text eol=lf
+LICENSE.*                               text eol=lf
+NOTICE                                  text eol=lf
+LICENSING.md                            text eol=lf diff
+
+# .wjs is DeltaVerse's WebGL sub-lane extension of the .js lane. It is
+# executable client code (www/engine/ngn/periphery-frame.wjs, served as
+# text/javascript by an nginx types mapping). Make GitHub treat it as such.
+*.wjs                                   text eol=lf linguist-language=JavaScript
+*.wjs.xml                               text eol=lf
+
+# ---------------------------------------------------------------------------
+# 1. Binary formats — never diff, never merge, never munge line endings
+# ---------------------------------------------------------------------------
+*.png                                   binary
+*.jpg                                   binary
+*.jpeg                                  binary
+*.gif                                   binary
+*.webp                                  binary
+*.ico                                   binary
+*.opus                                  binary
+*.mp3                                   binary
+*.ogg                                   binary
+*.wav                                   binary
+*.wasm                                  binary
+*.glb                                   binary
+*.gltf                                  binary
+*.task                                  binary
+*.woff                                  binary
+*.woff2                                 binary
+*.ttf                                   binary
+*.otf                                   binary
+*.pdf                                   binary
+*.zip                                   binary
+*.tgz                                   binary
+*.gz                                    binary
+*.deb                                   binary
+
+# SVG is a text format, but 7,604 of them live under coinlogos/. Suppress
+# diffing globally; the handful of first-party SVGs are re-enabled in §5.
+*.svg                                   text eol=lf -diff
+
+# ---------------------------------------------------------------------------
+# 2. www/coinlogos/ — 697M, 23,593 images, ~92% of the repo by bytes.
+#    Third-party art from nine upstreams (see www/coinlogos/SOURCES.md).
+#    Harvested by scripts/coinlogos-index.py, not hand-authored.
+# ---------------------------------------------------------------------------
+www/coinlogos/**                        linguist-vendored linguist-generated -diff -merge
+www/coinlogos/logos/**                  binary linguist-vendored linguist-generated
+www/coinlogos/index/**                  linguist-generated -diff
+www/coinlogos/manifest.ndjson           linguist-generated -diff -merge
+www/coinlogos/ipfs-map.json             linguist-generated -diff -merge
+
+# ...but SOURCES.md and report.md are the provenance record for 92% of the
+# repo. They must stay diffable and readable — they carry the trademark
+# caveat and the CoinGecko attribution requirement.
+www/coinlogos/SOURCES.md                text eol=lf diff -linguist-generated
+www/coinlogos/report.md                 text eol=lf diff -linguist-generated
+www/coinlogos/resolve.py                text eol=lf diff -linguist-generated
+
+# ---------------------------------------------------------------------------
+# 3. www/vendor/ — 31M of upstream code kept under its own licence.
+#    three.js r184 (MIT) + MediaPipe tasks-vision (Apache-2.0).
+# ---------------------------------------------------------------------------
+www/vendor/**                           linguist-vendored
+www/vendor/three/build/*.min.js         binary linguist-vendored
+www/vendor/three/addons/**              linguist-vendored -diff
+www/vendor/mediapipe/vision_bundle.mjs  binary linguist-vendored
+www/vendor/mediapipe/wasm/*.js          binary linguist-vendored
+www/vendor/mediapipe/wasm/*.wasm        binary linguist-vendored
+www/vendor/mediapipe/face_landmarker.task  binary linguist-vendored
+
+# EXRLoader.js reproduces two full BSD-3-Clause notices inline (TinyEXR +
+# OpenEXR). Keep it diffable so a licence edit is visible in review.
+www/vendor/three/addons/loaders/EXRLoader.js    text eol=lf diff linguist-vendored
+
+# The six typeface JSONs carry embedded font licences (SIL OFL 1.1 for
+# gentilis_*, MgOpen for helvetiker_*/optimer_*) that are NOT conveyable
+# under GPL-3.0-or-later. Marked generated so nobody diffs 400KB of glyph
+# outlines; the carve-out lives in .reuse/dep5, not here.
+www/vendor/three/addons/fonts/*.typeface.json   linguist-vendored linguist-generated -diff
+
+# ---------------------------------------------------------------------------
+# 4. Generated first-party output
+# ---------------------------------------------------------------------------
+# 40 .opus parts across 5 documents x 5 voices, machine-rendered by
+# scripts/render-listen.mjs (espeak-ng + opusenc). Regenerable, not authored.
+www/audio/**                            linguist-generated -diff
+www/audio/**/*.opus                     binary linguist-generated
+www/audio/README.txt                    text eol=lf diff -linguist-generated
+
+# 200KB constellation dump, regenerated, not hand-edited.
+www/deltaverse-repos.txt                linguist-generated -diff
+
+# 230KB esbuild roll-up of React 18.3.1 + react-dom + scheduler +
+# react-jsx-runtime + dreamknob 1.1.4 around a first-party mindX rack.
+# Exists ONLY on the live server: absent from ~/DeltaVerse and ~/mindX git
+# history. Mixed-licence — see NOTICE and .reuse/dep5.
+www/engine/ngn/audio_rack.js            binary linguist-vendored linguist-generated
+
+# ---------------------------------------------------------------------------
+# 5. EXCEPTIONS — first-party code that must stay visible and counted.
+#    These override §2-§4 by position. Do not move them upward.
+# ---------------------------------------------------------------------------
+# DeltaVerse-authored files living inside www/vendor/. A blanket
+# "vendor/ is vendored" rule mislicenses and hides these; both matter.
+www/vendor/three/machine.mjs            text eol=lf diff -linguist-vendored
+www/vendor/three/MANIFEST.json          text eol=lf diff -linguist-vendored
+
+# The 49 DV-FOLDER-GUARD stubs (1,932 bytes each) generated by
+# scripts/guard-folders.mjs. First-party executable client code, but
+# generated — so: generated yes, vendored no.
+www/vendor/**/index.html                text eol=lf linguist-generated -linguist-vendored
+
+# www/gfx/ is first-party DeltaVerse and ChainMarketCap artwork. Binary, so
+# not diffable — but NOT vendored. Calling it vendored would be a provenance
+# misstatement in a file auditors read.
+www/gfx/**                              -linguist-vendored
+www/gfx/fav/favicon.svg                 text eol=lf -diff -linguist-vendored
+
+# The first-party executable surface: 12 root pages, 15 engine/ngn modules,
+# 7 ollywoo modules, the .wjs, the one .css. ~40 files, 1% of the file count,
+# 100% of the application. These are what the language bar should report.
+www/*.html                              text eol=lf diff
+www/engine/**/*.js                      text eol=lf diff
+www/engine/**/*.xml                     text eol=lf diff
+www/nGn/**/*.js                         text eol=lf diff
+www/nGn/**/*.xml                        text eol=lf diff
+www/ollywoo/**/*.js                     text eol=lf diff
+www/pages/*.css                         text eol=lf diff
+
+# ...except audio_rack.js, which is under www/engine/ngn/ but is a bundle.
+# Restated after the §5 globs because last match wins.
+www/engine/ngn/audio_rack.js            binary linguist-vendored linguist-generated
+
+# ---------------------------------------------------------------------------
+# 6. rage/ — MIT server-side code. Fully counted, fully diffable.
+# ---------------------------------------------------------------------------
+rage/**                                 -linguist-vendored -linguist-generated
+rage/corpus/docs-access.json            linguist-generated -diff
+rage/corpus/rage-ingest.example.json    linguist-generated -diff
+
+# ---------------------------------------------------------------------------
+# 7. Repo hygiene
+# ---------------------------------------------------------------------------
+# Upstream licence texts. Vendored so they do not skew language stats, but
+# LICENSE-APACHE / LICENSE-GPL / LICENSE / NOTICE / LICENSING.md at the root
+# stay fully visible — GitHub's licence detector reads them.
+LICENSES/**                             text eol=lf linguist-vendored
+.reuse/dep5                             text eol=lf
+_staging/**                             export-ignore

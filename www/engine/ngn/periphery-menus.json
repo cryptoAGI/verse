@@ -1,0 +1,424 @@
+{
+  "name": "deltaverse-periphery-menus",
+  "version": "1.0.0",
+  "rule": "Nine aspects, counted 0…8, one per letter of DELTAVERSE: eight menus docked around the frame border in ring order (top-left, clockwise, to left) and the CENTRE, index 8, carried as the reference rather than as a dock. The tenth letter — the closing E — is the footer, the classic close of the document. Opening a menu expands its letter (dv:letter → DVDeltaverse.expand). Zones are the classic document division: head (the three top stations), body (the two side stations and the centre), footer (the three bottom stations).",
+  "word": "DELTAVERSE",
+  "zones": {
+    "head": [
+      0,
+      1,
+      2
+    ],
+    "body": [
+      3,
+      7,
+      8
+    ],
+    "footer": [
+      4,
+      5,
+      6
+    ]
+  },
+  "stations": [
+    {
+      "i": 0,
+      "station": "top-left",
+      "letter": "D",
+      "zone": "head",
+      "id": "deltaverse",
+      "label": "verse",
+      "selected": "play",
+      "items": [
+        {
+          "id": "play",
+          "label": "play",
+          "event": "dv:seq",
+          "detail": {
+            "action": "play"
+          }
+        },
+        {
+          "id": "pause",
+          "label": "hold",
+          "event": "dv:seq",
+          "detail": {
+            "action": "pause"
+          }
+        },
+        {
+          "id": "back",
+          "label": "back",
+          "event": "dv:seq",
+          "detail": {
+            "action": "back"
+          }
+        },
+        {
+          "id": "skip",
+          "label": "skip",
+          "event": "dv:seq",
+          "detail": {
+            "action": "skip"
+          }
+        },
+        {
+          "id": "bundle",
+          "label": "bundle ⤴",
+          "event": "dv:seq",
+          "detail": {
+            "action": "bundle"
+          }
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "station": "top",
+      "letter": "E",
+      "zone": "head",
+      "id": "emergence",
+      "label": "emergence",
+      "selected": "bundle",
+      "items": [
+        {
+          "id": "bundle",
+          "label": "bundle theme",
+          "event": "dv:palette",
+          "detail": {
+            "mode": "bundle"
+          }
+        },
+        {
+          "id": "wander",
+          "label": "wander",
+          "event": "dv:palette",
+          "detail": {
+            "mode": "bundle",
+            "wander": true
+          }
+        },
+        {
+          "id": "dark",
+          "label": "hold dark",
+          "event": "dv:palette",
+          "detail": {
+            "mode": "dark"
+          }
+        },
+        {
+          "id": "face",
+          "label": "from the face",
+          "event": "dv:palette",
+          "detail": {
+            "mode": "face"
+          }
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "station": "top-right",
+      "letter": "L",
+      "zone": "head",
+      "id": "layers",
+      "label": "layers",
+      "selected": "shimmer",
+      "items": [
+        {
+          "id": "shimmer",
+          "label": "shimmer",
+          "event": "dv:shimmer",
+          "detail": {
+            "on": true
+          }
+        },
+        {
+          "id": "still",
+          "label": "still",
+          "event": "dv:shimmer",
+          "detail": {
+            "on": false
+          }
+        },
+        {
+          "id": "refine",
+          "label": "refine",
+          "event": "dv:refine",
+          "detail": {
+            "on": true
+          }
+        },
+        {
+          "id": "replay",
+          "label": "replay",
+          "event": "dv:replay",
+          "detail": {}
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "station": "right",
+      "letter": "T",
+      "zone": "body",
+      "id": "time",
+      "label": "time",
+      "selected": "true",
+      "items": [
+        {
+          "id": "slow",
+          "label": "1/φ²",
+          "event": "dv:pace",
+          "detail": {
+            "value": 0.382
+          }
+        },
+        {
+          "id": "half",
+          "label": "1/φ",
+          "event": "dv:pace",
+          "detail": {
+            "value": 0.618
+          }
+        },
+        {
+          "id": "true",
+          "label": "true",
+          "event": "dv:pace",
+          "detail": {
+            "value": 1
+          }
+        },
+        {
+          "id": "quick",
+          "label": "φ",
+          "event": "dv:pace",
+          "detail": {
+            "value": 1.618
+          }
+        },
+        {
+          "id": "hyper",
+          "label": "φ²",
+          "event": "dv:pace",
+          "detail": {
+            "value": 2.618
+          }
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "station": "bottom-right",
+      "letter": "A",
+      "zone": "footer",
+      "id": "ai",
+      "label": "ai",
+      "selected": "off",
+      "items": [
+        {
+          "id": "off",
+          "label": "observe only",
+          "event": "dv:ai",
+          "detail": {
+            "action": "off"
+          }
+        },
+        {
+          "id": "pace",
+          "label": "pace me",
+          "event": "dv:ai",
+          "detail": {
+            "action": "pace"
+          }
+        },
+        {
+          "id": "follow",
+          "label": "follow me",
+          "event": "dv:ai",
+          "detail": {
+            "action": "follow"
+          }
+        },
+        {
+          "id": "senses",
+          "label": "ears + eyes",
+          "event": "dv:ai",
+          "detail": {
+            "action": "senses"
+          }
+        },
+        {
+          "id": "explain",
+          "label": "why?",
+          "event": "dv:ai",
+          "detail": {
+            "action": "explain"
+          }
+        },
+        {
+          "id": "forget",
+          "label": "forget me",
+          "event": "dv:ai",
+          "detail": {
+            "action": "reset"
+          }
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "station": "bottom",
+      "letter": "V",
+      "zone": "footer",
+      "id": "view",
+      "label": "view",
+      "selected": "mid",
+      "items": [
+        {
+          "id": "flat",
+          "label": "flat",
+          "event": "dv:scope",
+          "detail": {
+            "value": 0
+          }
+        },
+        {
+          "id": "mid",
+          "label": "1/φ",
+          "event": "dv:scope",
+          "detail": {
+            "value": 0.618
+          }
+        },
+        {
+          "id": "deep",
+          "label": "deep",
+          "event": "dv:scope",
+          "detail": {
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "station": "bottom-left",
+      "letter": "E",
+      "zone": "footer",
+      "id": "engine",
+      "label": "engine",
+      "selected": "auto",
+      "items": [
+        {
+          "id": "auto",
+          "label": "auto",
+          "event": "dv:engine",
+          "detail": {
+            "renderer": "auto"
+          }
+        },
+        {
+          "id": "webgl",
+          "label": "webgl (.wjs)",
+          "event": "dv:engine",
+          "detail": {
+            "renderer": "webgl"
+          }
+        },
+        {
+          "id": "flat2d",
+          "label": "canvas 2d",
+          "event": "dv:engine",
+          "detail": {
+            "renderer": "2d"
+          }
+        },
+        {
+          "id": "dense",
+          "label": "dense pixels",
+          "event": "dv:engine",
+          "detail": {
+            "motes": 640
+          }
+        },
+        {
+          "id": "sparse",
+          "label": "sparse",
+          "event": "dv:engine",
+          "detail": {
+            "motes": 128
+          }
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "station": "left",
+      "letter": "R",
+      "zone": "body",
+      "id": "reference",
+      "label": "reference",
+      "selected": "none",
+      "items": [
+        {
+          "id": "none",
+          "label": "clear",
+          "event": "dv:input",
+          "detail": {
+            "mode": "hide"
+          }
+        },
+        {
+          "id": "text",
+          "label": "input field",
+          "event": "dv:input",
+          "detail": {
+            "mode": "text"
+          }
+        },
+        {
+          "id": "terminal",
+          "label": "terminal",
+          "event": "dv:input",
+          "detail": {
+            "mode": "terminal"
+          }
+        },
+        {
+          "id": "clock",
+          "label": "binary clock",
+          "event": "dv:clock",
+          "detail": {
+            "on": true
+          }
+        },
+        {
+          "id": "noclock",
+          "label": "clock off",
+          "event": "dv:clock",
+          "detail": {
+            "on": false
+          }
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "station": "center",
+      "letter": "S",
+      "zone": "body",
+      "id": "substrate",
+      "label": "substrate",
+      "reference": true,
+      "note": "The origin. Not a dock — the reference the motion pixels return to, and what the centre says when it is full: the arriving substrate, the bundle, and the frame's own x·y·z."
+    }
+  ],
+  "footer": {
+    "letter": "E",
+    "i": 9,
+    "id": "footer",
+    "note": "The tenth letter closes the word and the document: the classic footer band — provenance, the sequence position, and the frame's conservation readout."
+  }
+}

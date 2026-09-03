@@ -1,0 +1,147 @@
+{
+ "doc": "voices",
+ "voice": "participant",
+ "voiceName": "Participant",
+ "derivedFrom": "neural x1.00 rate, x1.00 pitch",
+ "engine": "piper en_GB-alan-medium -> opusenc 24kbps mono",
+ "engineNote": "a derivation of the reference, not a different engine: length-scale 1.0000 for rate, 22050 Hz declared for pitch",
+ "model": "en_GB-alan-medium.onnx",
+ "modelNote": "the neural reference model, with a stated delta",
+ "delta": {
+  "rate": 1.0,
+  "pitch": 1.0
+ },
+ "sentenceSilence": 0.25,
+ "clonedFrom": null,
+ "lengthScale": 1.0,
+ "sampleRate": 22050,
+ "generated": "2026-09-03T01:47:05.000Z",
+ "blocks": 28,
+ "seconds": 355.605,
+ "bytes": 1126883,
+ "parts": [
+  {
+   "n": 1,
+   "file": "part-01.opus",
+   "url": "/audio/voices/participant/part-01.opus",
+   "seconds": 355.605,
+   "bytes": 1126883,
+   "from": 0,
+   "to": 27,
+   "marks": [
+    {
+     "block": 0,
+     "at": 0.0
+    },
+    {
+     "block": 1,
+     "at": 1.221
+    },
+    {
+     "block": 2,
+     "at": 4.52
+    },
+    {
+     "block": 3,
+     "at": 5.578
+    },
+    {
+     "block": 4,
+     "at": 14.247
+    },
+    {
+     "block": 5,
+     "at": 22.921
+    },
+    {
+     "block": 6,
+     "at": 37.192
+    },
+    {
+     "block": 7,
+     "at": 39.017
+    },
+    {
+     "block": 8,
+     "at": 52.533
+    },
+    {
+     "block": 9,
+     "at": 70.275
+    },
+    {
+     "block": 10,
+     "at": 85.399
+    },
+    {
+     "block": 11,
+     "at": 88.698
+    },
+    {
+     "block": 12,
+     "at": 89.895
+    },
+    {
+     "block": 13,
+     "at": 99.528
+    },
+    {
+     "block": 14,
+     "at": 101.898
+    },
+    {
+     "block": 15,
+     "at": 124.11
+    },
+    {
+     "block": 16,
+     "at": 162.061
+    },
+    {
+     "block": 17,
+     "at": 185.207
+    },
+    {
+     "block": 18,
+     "at": 186.416
+    },
+    {
+     "block": 19,
+     "at": 199.648
+    },
+    {
+     "block": 20,
+     "at": 229.319
+    },
+    {
+     "block": 21,
+     "at": 247.253
+    },
+    {
+     "block": 22,
+     "at": 257.355
+    },
+    {
+     "block": 23,
+     "at": 258.39
+    },
+    {
+     "block": 24,
+     "at": 282.024
+    },
+    {
+     "block": 25,
+     "at": 319.824
+    },
+    {
+     "block": 26,
+     "at": 320.893
+    },
+    {
+     "block": 27,
+     "at": 333.678
+    }
+   ]
+  }
+ ]
+}

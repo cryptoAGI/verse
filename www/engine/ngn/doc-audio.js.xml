@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc for="engine/ngn/doc-audio.js">
+  <lane>prototype</lane>
+  <kind>ngn-render-core</kind>
+  <github sha="f71b4da0c5fa0fba7d7a7027c000c75c0dcf2c46"/>
+  <store>
+    <host>/audio/&lt;doc&gt;/&lt;voice&gt;/ — immutable parts + manifest, rendered by scripts/render-listen.mjs</host>
+    <browser>IndexedDB, 64 MB cap, least-recently-used eviction; nothing leaves the browser</browser>
+  </store>
+  <migration target="none" status="prototype">
+    <how>Stays JS; it holds the site's own pages read aloud, never user data.</how>
+    <why>nGn substrate expression — visual prototyping lane.</why>
+  </migration>
+</doc>

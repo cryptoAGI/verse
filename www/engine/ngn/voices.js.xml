@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc for="engine/ngn/voices.js">
+  <lane>prototype</lane>
+  <kind>ngn-render-core</kind>
+  <github sha="5a1b27c3a1cbb3789e19f860dfec8d18ffefb4b3"/>
+  <migration target="none" status="prototype">
+    <how>Stays JS; promote to .ts only if it begins handling private/financial data.</how>
+    <why>nGn substrate expression — visual prototyping lane.</why>
+  </migration>
+</doc>

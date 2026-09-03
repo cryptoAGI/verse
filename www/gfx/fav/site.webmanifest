@@ -1,0 +1,21 @@
+{
+  "name": "chainmarketcap — DeltaVerse",
+  "short_name": "chainmarketcap",
+  "description": "2,700+ blockchain networks ranked by market cap, with live-verified RPCs, block explorers, token contracts and one-click wallet add.",
+  "start_url": "/chainmarketcap.html",
+  "scope": "/",
+  "id": "/chainmarketcap.html",
+  "icons": [
+    { "src": "/gfx/fav/favicon-96x96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "/gfx/fav/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/gfx/fav/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/gfx/fav/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/gfx/fav/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/gfx/fav/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/gfx/fav/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "theme_color": "#050810",
+  "background_color": "#050810",
+  "display": "standalone",
+  "categories": ["finance", "utilities", "developer"]
+}

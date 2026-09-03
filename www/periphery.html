@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DELTAVERSE — the periphery</title>
+<meta name="description" content="The DeltaVerse periphery: the transition between frames, where the motion pixels return to the centre; nine aspects, one per letter of D E L T A V E R S E, docked around the border in x·y·z; and a participant model that paces what you are given." />
+<meta name="author" content="DeltaVerse — bankon.eth (OVERLORD)" />
+<meta name="robots" content="index, follow, max-snippet:-1" />
+<meta name="theme-color" content="#000000" />
+<link rel="canonical" href="https://deltaverse.pythai.net/periphery" />
+<meta property="og:title" content="DELTAVERSE — the periphery" />
+<meta property="og:description" content="The frame is the transition. Nine aspects, one per letter. Open a menu and its letter grows." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://deltaverse.pythai.net/periphery" />
+<meta name="twitter:card" content="summary" />
+<link rel="stylesheet" href="/pages/periphery.css?v=d775f1f2" data-dv-periphery="1" />
+<style>
+:root{
+  --bg0:#000; --bg1:#080a16; --txt:#fff;
+  --muted:rgba(255,255,255,.72); --quiet:rgba(255,255,255,.38); --faint:rgba(255,255,255,.13);
+  --violet:#9d4edd; --cyan:#22d3ee;
+  --cy:34,211,238; --vi:157,78,221; --am:255,176,84;
+  --dv-ink:#fff; --dv-ink-dim:rgba(255,255,255,.72); --dv-ink-faint:rgba(255,255,255,.38);
+  --dv-cyan:#22d3ee; --dv-violet:#9d4edd; --dv-gold:#ffb054; --dv-bg:#000;
+  --dv-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --phi:1.6180339887;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 0%,var(--bg1) 0%,var(--bg0) 62%);
+  color:var(--muted);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+/* the mark, behind everything; the frame, above it; the document, above both */
+#mark{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.30;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:0 26px 140px}
+.top{padding:96px 0 34px;text-align:center;border-bottom:1px solid var(--faint)}
+.delta{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--txt);opacity:.92;
+  text-shadow:0 0 30px rgba(157,78,221,.35),0 0 20px rgba(34,211,238,.22);margin-bottom:.22em}
+.top h1{font-size:clamp(1.4rem,3.6vw,2.1rem);letter-spacing:.3em;padding-left:.3em;color:var(--txt);font-weight:400;
+  text-shadow:0 0 28px rgba(157,78,221,.14),0 0 22px rgba(34,211,238,.10)}
+.top .sub{margin-top:.9rem;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--quiet)}
+.back{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--quiet);text-decoration:none;transition:color .25s,text-shadow .25s}
+.back:hover{color:#fff;text-shadow:0 0 16px rgba(34,211,238,.55)}
+h2{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);
+  margin:52px 0 6px;opacity:.85}
+p{margin:10px 0;font-size:15px}
+p.lead{font-size:16.5px;color:var(--muted)}
+blockquote{margin:16px 0;padding:12px 0 12px 20px;border-left:2px solid var(--violet);
+  font-size:16px;color:var(--txt);opacity:.94}
+code{font-family:var(--mono);font-size:12.5px;color:var(--cyan);background:rgba(34,211,238,.07);
+  padding:1px 5px;border-radius:4px}
+.tryit{margin:22px 0;padding:14px 16px;border:1px solid rgba(34,211,238,.24);border-radius:10px;
+  background:rgba(34,211,238,.045);font-size:13.5px;color:var(--muted)}
+.tryit b{color:var(--cyan)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--faint);vertical-align:top}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet);font-weight:400}
+td.l{font-family:var(--mono);color:rgba(255,176,84,.92);font-weight:600;width:34px}
+td.a{font-family:var(--mono);color:var(--cyan);font-size:12px;width:112px}
+.zone{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--quiet)}
+.foot{margin-top:60px;padding-top:22px;border-top:1px solid var(--faint);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.foot a{color:var(--quiet);text-decoration:none;padding:6px 8px;transition:color .25s,text-shadow .25s}
+.foot a:hover{color:#fff;text-shadow:0 0 16px rgba(34,211,238,.55)}
+/* the periphery footer band is furniture, not part of the document */
+.dv-periphery-footer{bottom:0}
+</style>
+</head>
+<body>
+
+<canvas id="mark" aria-hidden="true"></canvas>
+<canvas id="periphery" aria-hidden="true"></canvas>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="delta">Δ</div>
+    <h1>THE PERIPHERY</h1>
+    <p class="sub">the frame is the transition</p>
+    <a class="back" href="/">← back to Δ DELTAVERSE</a>
+  </header>
+
+  <h2>What you are looking at</h2>
+  <p class="lead">This page is framed by the thing it describes. The border around it is not a stroke —
+    it is a volume, and it is populated. Move the pointer toward any edge and the aspect docked there
+    opens as you approach; the motion pixels pool where you are reaching.</p>
+
+  <div class="tryit" data-noread>
+    <b>Try it.</b> Move toward a corner — a menu opens before you arrive. Open one fully and watch the
+    letters of DELTAVERSE behind this text: the letter belonging to that dock grows a subdivision.
+    Press <b>LISTEN</b> and the page reads itself; then use <b>D · verse</b> to hold, skip and go back,
+    and <b>T · time</b> to change the pace of the reading. Nothing here is a mock-up.
+  </div>
+
+  <h2>The transition between frames</h2>
+  <p>The substrate does not cut from one thing to the next. Between two frames the motion pixels living
+    on the four-sided periphery leave it and return to the centre; at the instant the centre is full the
+    frame says so, and that is when what is playing is swapped. Then they issue back out around whatever
+    arrived. Out, in, swap, in, out.</p>
+
+  <blockquote>Nothing that plays has to know how this works. The frame announces that the centre is
+    full; the page swaps then.</blockquote>
+
+  <p>Light is conserved through the move: centre plus periphery equals one, so as the pixels drain
+    inward the rules dim by exactly what the centre gains. The frame hands its light over rather than
+    cross-fading, which is a different thing to watch and a truer one.</p>
+
+  <h2>The geometry, in x y z</h2>
+  <p>The outer rule stands at <code>z = 1</code>, the viewport inset by the border pad, nearest you. The
+    inner rule stands at <code>z = 1/√2</code>. The centre is the origin, at <code>z = 0</code>. The
+    volume between the rules is the border zone, joined by eight spokes — a frustum whose apex is the
+    centre.</p>
+  <p>A station's depth is derived from its place and never dialled: <code>z = |(x, y)| / √2</code>, so a
+    corner lands at exactly one and an edge midpoint at 0.7071. The projection is a real perspective
+    divide, <code>k(z) = C / (C − z)</code>, normalised so the outer rule sits precisely on the inset. A
+    pixel travelling from one to zero therefore recedes while it converges: the return to the centre is
+    a collapse in three axes, not a slide in two.</p>
+
+  <h2>Nine aspects, one per letter</h2>
+  <p>Eight menus are docked around the border in ring order, and the centre is carried as the reference
+    rather than as a dock. That is nine, counted zero through eight, one for each letter of
+    D E L T A V E R S — and the tenth letter, the closing E, is the footer, which closes the word the
+    way a footer closes a document. Head, body and footer are the frame's own zoning.</p>
+
+  <table>
+    <thead><tr><th>letter</th><th>aspect</th><th>zone</th><th>what it drives</th></tr></thead>
+    <tbody>
+      <tr><td class="l">D</td><td class="a">verse</td><td class="zone">head</td><td>read, hold, back, skip — on this page, the reading itself</td></tr>
+      <tr><td class="l">E</td><td class="a">emergence</td><td class="zone">head</td><td>the theme the surface wears</td></tr>
+      <tr><td class="l">L</td><td class="a">layers</td><td class="zone">head</td><td>shimmer, refine, replay — the mark behind this text</td></tr>
+      <tr><td class="l">T</td><td class="a">time</td><td class="zone">body</td><td>pace: 1/φ², 1/φ, true, φ, φ²</td></tr>
+      <tr><td class="l">A</td><td class="a">ai</td><td class="zone">footer</td><td>the participant model — and what it may decide</td></tr>
+      <tr><td class="l">V</td><td class="a">view</td><td class="zone">footer</td><td>the frame's own depth of field</td></tr>
+      <tr><td class="l">E</td><td class="a">engine</td><td class="zone">footer</td><td>WebGL or canvas, and how many pixels</td></tr>
+      <tr><td class="l">R</td><td class="a">reference</td><td class="zone">body</td><td>the input field, the terminal, the binary clock</td></tr>
+      <tr><td class="l">S</td><td class="a">substrate</td><td class="zone">body</td><td>the origin — the reference every pixel returns to</td></tr>
+      <tr><td class="l">E</td><td class="a">footer</td><td class="zone">—</td><td>the tenth letter, closing the word and the document</td></tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:18px">The menu is the letter. A dock's openness <em>is</em> that letter's charge,
+    and a menu opened all the way advances its letter one subdivision in the mark — capped by the same
+    device limit as maturity, so a slow phone is never talked into a mesh it cannot hold, and rate
+    limited, so a letter cannot be pumped by waving the pointer at its dock.</p>
+
+  <h2>The participant model</h2>
+  <p>Under <b>A · ai</b> there is a model of you, and it is small enough to be honest about: a
+    contextual bandit with a Beta–Bernoulli posterior per mode and family, sampled by Thompson sampling,
+    running entirely in this browser. Nothing is uploaded, no model is downloaded, and the whole state
+    is a few dozen numbers you can read and delete.</p>
+  <p>It decides three things, in ascending order of liberty. It sets the pace — how long a thing holds.
+    It weights the transition — how heavily the frame returns to the centre. And, only if you ask it to
+    follow you, it reorders the fillers of a bundle, leaving the verb, the ground, the membership and the
+    emerged theme exactly as they were. It will not reorder bundles and it will not substitute a
+    substrate; those are the sequence's to decide, not the model's. Ask it <b>why</b> and it will tell
+    you, in words, in the footer.</p>
+
+  <h2>Springs, derived</h2>
+  <p>For the step used here, critical damping is exactly <code>(1 + D − D·K)² = 4D</code>, so
+    <code>K = (1 + D − 2√D) / D</code>. With <code>D = 1/φ</code> that gives <code>K = 0.0740</code>:
+    zero overshoot, settled in twenty-seven frames. The centre is a reference, not a trampoline — a
+    pixel that sails past the origin and comes back reads as a bounce.</p>
+
+  <div class="foot">
+    <a href="/">Δ DELTAVERSE</a>
+    <a href="/map.html">THE MAP</a>
+    <a href="/voices.html">THE VOICES</a>
+    <a href="/chainmarketcap.html">CHAINMARKETCAP</a>
+  </div>
+</div>
+
+<script src="/engine/ngn/deltaverse-substrate.js?v=d775f1f2"></script>
+<script src="/engine/ngn/periphery-frame.wjs?v=d775f1f2"></script>
+<script src="/engine/ngn/periphery-frame.js?v=d775f1f2"></script>
+<script src="/engine/ngn/emergent-menu.js?v=d775f1f2"></script>
+<script src="/engine/ngn/periphery-menus.js?v=d775f1f2"></script>
+<script src="/engine/ngn/participant-ai.js?v=d775f1f2"></script>
+<script src="/engine/ngn/voices.js?v=d775f1f2"></script>
+<script src="/engine/ngn/doc-audio.js?v=d775f1f2"></script>
+<script src="/engine/ngn/doc-reader.js?v=d775f1f2"></script>
+<script>
+(function(){
+  'use strict';
+
+  // ── the mark, behind the document ────────────────────────────────────
+  var mark = null;
+  try { if (window.DVDeltaverse) mark = new DVDeltaverse.Field('#mark', { demo: true }).start(); } catch (e) {}
+
+  // ── the frame ────────────────────────────────────────────────────────
+  var frame = null;
+  try { if (window.DVPeriphery) frame = new DVPeriphery.Field('#periphery', { motes: 260, pad: 34 }).start(); } catch (e) {}
+
+  // ── the reader ───────────────────────────────────────────────────────
+  var reader = window.DVDocReader ? DVDocReader.mount({ root: document.querySelector('.wrap') }) : null;
+
+  // ── the participant model ────────────────────────────────────────────
+  var PA = window.DVParticipant ? DVParticipant.create({}) : null;
+
+  // ── the nine aspects, and what they drive HERE ───────────────────────
+  // The manifest is the same one the substrate player uses. What differs is only what answers: on a
+  // document, "verse: play" means read it. The event contract is the whole reason that works — no
+  // control on this page knows what a reader is.
+  var menus = null;
+  if (window.DVPeripheryMenus) {
+    DVPeripheryMenus.mount({ field: frame, manifest: '/engine/ngn/periphery-menus.json', css: '/pages/periphery.css' })
+      .then(function (m) { menus = m; m.announce('the periphery', '⧉', 'a document, framed by what it describes');
+                           m.say('DELTAVERSE · the periphery'); })
+      .catch(function () {});
+  }
+
+  document.addEventListener('dv:aspect', function (e) { if (PA) PA.observe('menu'); });
+
+  document.addEventListener('dv:seq', function (e) {
+    if (!reader) return;
+    var a = (e.detail || {}).action;
+    if (a === 'play') reader.play();
+    else if (a === 'pause') reader.pause();
+    else if (a === 'back') { transit(); reader.prev(); }
+    else if (a === 'skip') { transit(); reader.next(); }
+    else if (a === 'bundle') { transit(); reader.stop(); }
+  });
+
+  // T · time paces the reading as well as the mark — the same lever, everywhere it means something
+  document.addEventListener('dv:pace', function (e) {
+    var v = (e.detail || {}).value || 1;
+    var r = document.querySelector('#dv-reader-panel [data-a="rate"]');
+    if (r) { r.value = Math.max(0.6, Math.min(1.6, 0.6 + v * 0.42)).toFixed(2);
+             r.dispatchEvent(new Event('input')); r.dispatchEvent(new Event('change')); }
+  });
+
+  document.addEventListener('dv:ai', function (e) {
+    if (!PA) return;
+    var a = (e.detail || {}).action;
+    if (a === 'off') { PA.pacing(false); PA.follow(false); }
+    else if (a === 'pace') { PA.pacing(true); PA.follow(false); }
+    else if (a === 'follow') { PA.pacing(true); PA.follow(true); }
+    else if (a === 'reset') PA.reset();
+    else if (a === 'senses') { if (menus) menus.say('senses live in the substrate player · here the model reads pointer and reach only'); return; }
+    if (menus) menus.say(PA.explain().text);
+  });
+
+  document.addEventListener('dv:engine', function (e) {
+    var d = e.detail || {};
+    if (d.motes != null && frame) { frame.wantMotes = d.motes; frame._cap = d.motes; frame._seed(); }
+    if (d.renderer && frame) {
+      var wantGL = d.renderer !== '2d';
+      if (!!frame.gl === wantGL) return;
+      try { frame.stop(); } catch (er) {}
+      frame = new DVPeriphery.Field('#periphery', { motes: frame.wantMotes, webgl: wantGL, pad: 34 }).start();
+    }
+  });
+
+  // R · reference — the in-house elements, brought in only when asked for
+  document.addEventListener('dv:input', function (e) {
+    var d = e.detail || {}, f = document.querySelector('ultimate-input');
+    if (d.mode === 'hide') { if (f) f.hidden = true; return; }
+    if (!f) {
+      var s = document.createElement('script'); s.src = '/nGn/ultimate-input/ultimate-input.js';
+      s.onload = function () { document.dispatchEvent(new CustomEvent('dv:input', { detail: d })); };
+      if (!document.querySelector('script[src*="ultimate-input"]')) { document.body.appendChild(s); return; }
+      return;
+    }
+    f.hidden = false; if (f.setMode) f.setMode(d.mode);
+  });
+  document.addEventListener('dv:clock', function (e) {
+    var on = (e.detail || {}).on !== false, k = document.querySelector('binary-clock');
+    if (!on) { if (k) k.remove(); return; }
+    if (k) return;
+    if (window.customElements && customElements.get('binary-clock')) {
+      k = document.createElement('binary-clock');
+      k.setAttribute('storage-key', 'periphery'); k.setAttribute('scale', '18'); k.setAttribute('dock', 'right');
+      document.body.appendChild(k); return;
+    }
+    var s = document.createElement('script'); s.src = '/nGn/binary-clock/binary-clock.js';
+    s.onload = function () { document.dispatchEvent(new CustomEvent('dv:clock', { detail: { on: true } })); };
+    document.body.appendChild(s);
+  });
+
+  // the frame answers a jump the way it answers a frame change: it returns to the centre first
+  function transit() {
+    if (!frame || frame.phase() !== 'settled') return;
+    frame.transit({ ms: PA ? PA.transitFor({ family: 'gui' }, 700) : 700 });
+  }
+
+  window.addEventListener('pointermove', function () { if (PA) PA.observe('pointer', 0.25); }, { passive: true });
+})();
+</script>
+</body>
+</html>

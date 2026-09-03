@@ -1,0 +1,201 @@
+{
+ "key": "fd1fd959c35e5c46e78dcaac",
+ "voice": "neural",
+ "voiceName": "NEURAL",
+ "source": "https://deltaverse.pythai.net/docsreader",
+ "title": "docsreader",
+ "engine": "mindX docspeech: auto (default) -> libsndfile Ogg/Opus",
+ "engineNote": "neural (piper alan) \u2014 southern English, the default",
+ "layered": false,
+ "wpm": null,
+ "sampleRate": 22050,
+ "generated": "2026-09-03T04:47:36.000Z",
+ "renderSeconds": 156.38,
+ "realtimeFactor": 2.7,
+ "blocks": 42,
+ "words": 978,
+ "seconds": 417.068,
+ "bytes": 1232154,
+ "download": "/audio/paste/fd1fd959c35e5c46e78dcaac/part-01.opus",
+ "parts": [
+  {
+   "n": 1,
+   "file": "part-01.opus",
+   "url": "/audio/paste/fd1fd959c35e5c46e78dcaac/part-01.opus",
+   "seconds": 417.068,
+   "bytes": 1232154,
+   "from": 0,
+   "to": 41,
+   "marks": [
+    {
+     "block": 0,
+     "at": 0.0
+    },
+    {
+     "block": 1,
+     "at": 1.859
+    },
+    {
+     "block": 2,
+     "at": 9.309
+    },
+    {
+     "block": 3,
+     "at": 10.925
+    },
+    {
+     "block": 4,
+     "at": 32.063
+    },
+    {
+     "block": 5,
+     "at": 34.781
+    },
+    {
+     "block": 6,
+     "at": 66.833
+    },
+    {
+     "block": 7,
+     "at": 76.187
+    },
+    {
+     "block": 8,
+     "at": 79.811
+    },
+    {
+     "block": 9,
+     "at": 93.147
+    },
+    {
+     "block": 10,
+     "at": 114.041
+    },
+    {
+     "block": 11,
+     "at": 115.355
+    },
+    {
+     "block": 12,
+     "at": 120.337
+    },
+    {
+     "block": 13,
+     "at": 128.57
+    },
+    {
+     "block": 14,
+     "at": 135.84
+    },
+    {
+     "block": 15,
+     "at": 137.177
+    },
+    {
+     "block": 16,
+     "at": 149.798
+    },
+    {
+     "block": 17,
+     "at": 168.736
+    },
+    {
+     "block": 18,
+     "at": 169.957
+    },
+    {
+     "block": 19,
+     "at": 192.006
+    },
+    {
+     "block": 20,
+     "at": 234.305
+    },
+    {
+     "block": 21,
+     "at": 248.273
+    },
+    {
+     "block": 22,
+     "at": 250.028
+    },
+    {
+     "block": 23,
+     "at": 255.161
+    },
+    {
+     "block": 24,
+     "at": 273.775
+    },
+    {
+     "block": 25,
+     "at": 282.809
+    },
+    {
+     "block": 26,
+     "at": 287.42
+    },
+    {
+     "block": 27,
+     "at": 298.968
+    },
+    {
+     "block": 28,
+     "at": 317.54
+    },
+    {
+     "block": 29,
+     "at": 331.944
+    },
+    {
+     "block": 30,
+     "at": 334.036
+    },
+    {
+     "block": 31,
+     "at": 354.953
+    },
+    {
+     "block": 32,
+     "at": 376.567
+    },
+    {
+     "block": 33,
+     "at": 378.101
+    },
+    {
+     "block": 34,
+     "at": 382.747
+    },
+    {
+     "block": 35,
+     "at": 388.542
+    },
+    {
+     "block": 36,
+     "at": 393.408
+    },
+    {
+     "block": 37,
+     "at": 397.102
+    },
+    {
+     "block": 38,
+     "at": 398.241
+    },
+    {
+     "block": 39,
+     "at": 402.91
+    },
+    {
+     "block": 40,
+     "at": 407.173
+    },
+    {
+     "block": 41,
+     "at": 410.983
+    }
+   ]
+  }
+ ]
+}

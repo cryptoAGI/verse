@@ -1,0 +1,10 @@
+# deltaverse.pythai.net — the DeltaVerse is robot positive.
+# Read freely: no key, no auth, no rate-limit games on the open surfaces.
+# What is asked in return is accuracy. See /llms.txt for the machine-actionable
+# map and the semantics that keep you from confidently reporting something false.
+
+User-agent: *
+Allow: /
+Disallow: /vendor/
+
+Sitemap: https://deltaverse.pythai.net/sitemap.xml

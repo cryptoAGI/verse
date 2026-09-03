@@ -1,0 +1,130 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: verse
+Upstream-Contact: cryptoAGI <https://github.com/cryptoAGI>
+Source: https://github.com/cryptoAGI/verse
+Comment: The machine-readable form of LICENSING.md. Where the two disagree,
+ LICENSING.md is the prose of record and this file is the defect. The rule is
+ positional: everything under www/ is downloaded and executed by a browser and
+ carries the dual client grant; everything outside www/ is server-side and is
+ MIT. The stanzas below exist for the cases position alone gets wrong.
+
+Files: *
+Copyright: 2026 Professor Codephreak / PYTHAI / AgenticPlace
+License: MIT
+Comment: The repository default. Applies to rage/ and tools/ — the server-side
+ ingest stack, which never reaches a browser. A deliberate strategic release.
+
+Files: www/*
+Copyright: 2026 Professor Codephreak / PYTHAI / AgenticPlace
+License: Apache-2.0 OR GPL-3.0-or-later
+Comment: The client surface. Apache-2.0 supplies the explicit patent grant and
+ the NOTICE trail an auditor asks for; GPL-3.0-or-later supplies copyleft and
+ anti-tivoization. The recipient chooses. This code reaches the microphone, the
+ camera, and in one case runs inside third parties' WordPress installs, so the
+ dual grant answers client-security review rather than being a formality.
+
+Files: www/vendor/three/*
+Copyright: 2010-2026 three.js authors
+License: MIT
+Comment: three.js r184, vendored under the clean-room / no-CDN policy.
+ Redistributed, not relicensed. See www/vendor/three/LICENSE.
+
+Files: www/vendor/three/addons/libs/lil-gui*
+Copyright: 2019 George Michael Brower
+License: MIT
+Comment: A foreign copyright inside the three.js addons tree, NOT covered by
+ three.js's own LICENSE. Named separately because a blanket "vendor/three is
+ three.js MIT" rule attributes it to the wrong authors.
+
+Files: www/vendor/three/addons/libs/potpack*
+Copyright: 2022 Mapbox, Vladimir Agafonkin
+License: ISC
+Comment: As above — a distinct upstream and a distinct licence inside the
+ addons tree.
+
+Files: www/vendor/three/addons/fonts/gentilis_*.typeface.json
+Copyright: 2003 by Bitstream, Inc.
+License: OFL-1.1
+Comment: CARVED OUT OF THE DUAL GRANT. SIL OFL 1.1 clause 5 forbids
+ distribution under any other licence, so these cannot be conveyed under
+ GPL-3.0. Freely redistributable as part of this larger work, which is what
+ happens here; the carve-out avoids making a false claim.
+
+Files: www/vendor/three/addons/fonts/helvetiker_*.typeface.json
+ www/vendor/three/addons/fonts/optimer_*.typeface.json
+Copyright: 2004 MAGENTA Ltd.
+License: MgOpen
+Comment: CARVED OUT OF THE DUAL GRANT. MgOpen adds a field-of-use restriction
+ that GPL-3.0 section 7 does not permit as an additional term.
+
+Files: www/vendor/mediapipe/*
+Copyright: 2023 The MediaPipe Authors
+License: Apache-2.0
+Comment: KNOWN DEFECT, recorded rather than hidden. The vendored copy has its
+ licence header STRIPPED from vision_bundle.mjs, the wasm loaders are bare
+ Emscripten output, and the directory carries no LICENSE file. Apache-2.0
+ section 4 requires that text to travel with the work. This stanza asserts the
+ licence; it does not repair the omission. Restore the upstream LICENSE file
+ into www/vendor/mediapipe/ to close it.
+
+Files: www/vendor/mediapipe/face_landmarker.task
+Copyright: 2023 Google LLC
+License: LicenseRef-Unverified
+Comment: Model WEIGHTS, licensed separately from MediaPipe library source. The
+ terms have NOT been verified. Do not assume Apache-2.0. Resolve before relying
+ on this file's licence.
+
+Files: www/vendor/three/machine.mjs
+ www/vendor/*/index.html
+Copyright: 2026 Professor Codephreak / PYTHAI / AgenticPlace
+License: Apache-2.0 OR GPL-3.0-or-later
+Comment: FIRST-PARTY CODE LIVING UNDER vendor/. The tier loader and the 49
+ folder-guard stubs are DeltaVerse-authored. Any "everything under vendor/ is
+ upstream" rule mislicenses them as three.js MIT; they are named here so the
+ rule cannot.
+
+Files: www/engine/ngn/audio_rack.js
+Copyright: 2026 Professor Codephreak / PYTHAI / AgenticPlace, 2024 Dreamodus Software Inc.
+License: Apache-2.0 OR GPL-3.0-or-later AND MIT
+Comment: Bundles dreamknob 1.1.4 (MIT, Dreamodus Software Inc.). The file's own
+ "Bundled license information" footer lists only four React licences and omits
+ dreamknob — a NOTICE gap in code the browser executes today.
+
+Files: www/nGn/binary-clock/*
+Copyright: 2026 Professor Codephreak
+License: LicenseRef-BANKON
+Comment: UNRESOLVED. The vendored header reads "License: BANKON", for which no
+ terms are published. Same author as this repository, so relicensable by fiat —
+ but that must be an explicit recorded decision, not an assumption, and it has
+ not been made. Vendored rather than rewritten (IMPORT.md: the only change was
+ removing a Google Fonts CDN injection).
+
+Files: www/ollywoo/facecap.glb
+Copyright: three.js authors
+License: LicenseRef-Unverified
+Comment: A three.js example model carrying per-asset credit distinct from
+ three.js's MIT. Terms NOT verified. Resolve before relying on it.
+
+Files: www/coinlogos/*
+Copyright: 2026 Professor Codephreak / PYTHAI / AgenticPlace
+License: Apache-2.0 OR GPL-3.0-or-later
+Comment: THE ADDRESSING LAYER ONLY — index/, manifest.ndjson, ipfs-map.json,
+ resolve.py, SOURCES.md. The ~23,600 images under logos/ are NOT distributed in
+ this repository: they are the trademarks of the projects they represent, and an
+ open repository licence is permission to redistribute a file, not permission to
+ imply endorsement. This stanza covers the index and the resolver, which are
+ ours; it conveys no mark. See README.md and SOURCES.md.
+
+Files: rage/tests/test_doc_embeddings_orphan_prune.py
+Copyright: 2026 Professor Codephreak / PYTHAI / AgenticPlace
+License: Apache-2.0
+Comment: OPEN ITEM, see LICENSING.md section 7. The file carries an upstream
+ SPDX-License-Identifier: Apache-2.0 header — the only SPDX header on any file
+ in the extract — which contradicts the MIT default. Preserved as the author
+ marked it rather than silently relicensed. Reconcile deliberately.
+
+Files: www/audio/*
+Copyright: 2026 Professor Codephreak / PYTHAI / AgenticPlace
+License: Apache-2.0 OR GPL-3.0-or-later
+Comment: Machine-rendered narration. Content rather than code, carried under the
+ same grant as the surface that serves it.

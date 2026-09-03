@@ -1,0 +1,167 @@
+# cryptoAGI/verse — .gitignore
+#
+# READ THIS FIRST: this repository exists to carry the live docroot RAW.
+# 758M ships. Nothing under www/ is ignored, and no pattern below may be
+# widened in a way that would silently drop a served file. If a rule here
+# ever starts matching something inside www/, the rule is wrong, not the file.
+#
+# The one settled exclusion is *.bak.* — 14 such files exist on the live
+# docroot and are already dropped by tools/sync-from-live.sh. They are listed
+# again here as defence in depth.
+
+# ---------------------------------------------------------------------------
+# 1. CREDENTIALS — first, because this is the one that has already bitten.
+# ---------------------------------------------------------------------------
+# Upstream ~/mindX ships a git-TRACKED .env.new carrying four populated LLM
+# provider keys: its .gitignore lists .env, .env.local and .env.*.local, none
+# of which match ".env.new". A glob, not a list.
+.env
+.env.*
+!.env.example
+!.env.sample
+*.envrc
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa
+id_rsa.*
+id_ecdsa
+id_ecdsa.*
+id_ed25519
+id_ed25519.*
+*.ppk
+known_hosts
+authorized_keys
+
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+service-account*.json
+*.credentials
+.netrc
+.pgpass
+.htpasswd
+
+# ---------------------------------------------------------------------------
+# 2. Database dumps and backups
+# ---------------------------------------------------------------------------
+# install_pgvectorscale.sh pg_dumps doc_embeddings/memories to
+# /var/backups/mindx before it touches an index. Nothing of that shape
+# belongs in a public repo.
+*.dump
+*.sql.gz
+*.sql.bz2
+*.sql.zst
+*.bak
+*.bak.*
+pg_dump*
+/backups/
+
+# ---------------------------------------------------------------------------
+# 3. Python — the rage/ tree
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.mindx_env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# ---------------------------------------------------------------------------
+# 4. Node — docs-map.mjs, render-listen.mjs and friends
+# ---------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+
+# ---------------------------------------------------------------------------
+# 5. Mirror machinery
+# ---------------------------------------------------------------------------
+# Working output of tools/sync-from-live.sh. The baseline manifest is
+# intentionally NOT ignored — see the negation below.
+.sync-tmp/
+.sync-partial/
+*.rsync-tmp
+rsync.log
+sync-*.log
+_staging/
+
+# The md5 baseline IS committed. It is the concurrent-change guard's memory:
+# without it in git, a fresh clone cannot tell a local edit from a live
+# deploy, and the guard degrades to "overwrite and hope".
+!.sync-baseline.md5
+
+# ---------------------------------------------------------------------------
+# 6. Editors and platforms
+# ---------------------------------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.sublime-workspace
+
+# ---------------------------------------------------------------------------
+# 7. Logs and scratch
+# ---------------------------------------------------------------------------
+*.log
+/tmp/
+/scratch/
+
+# Re-include the whole served docroot, so a generic rule above (*.log, *.bak,
+# a stray *.json) cannot quietly amputate part of the mirror.
+!www/**
+
+# ...but credentials are never re-included, in either direction. A docroot is
+# a live filesystem; the next sync is not this sync.
+www/**/.env
+www/**/.env.*
+www/**/*.pem
+www/**/*.key
+www/**/id_rsa*
+www/**/id_ed25519*
+www/**/secrets.json
+www/**/.htpasswd
+www/**/*.bak.*
+
+# ---------------------------------------------------------------------------
+# 8. GUARD
+# ---------------------------------------------------------------------------
+# The negation above re-includes everything served, so a future generic rule
+# (*.log, *.bak, a stray *.json) cannot quietly amputate part of the mirror.
+# Verify after any edit to this file:
+#
+#   git ls-files --others --ignored --exclude-standard -- www/ | wc -l
+#
+# Expected: 0 (the credential re-excludes above match nothing today — the
+# mirror scan found the docroot free of .env/.pem/.key/secrets). Any other
+# path in that output means a rule is eating the docroot.

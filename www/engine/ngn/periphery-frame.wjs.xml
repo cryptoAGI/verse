@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc for="engine/ngn/periphery-frame.wjs">
+  <lane>prototype</lane>
+  <sublane>webgl</sublane>
+  <kind>ngn-render-core</kind>
+  <github sha="75fbc84a1cbbc3b1a0312d9882298a341f3a41ad"/>
+  <extension name="wjs">
+    <what>The WebGL sub-lane of the .js prototype lane: a module that owns a GL context and GLSL source rather than a 2D context. It carries a .wjs.xml doc exactly as a .js carries a .js.xml.</what>
+    <mime>Must be served as text/javascript. nginx: types { text/javascript wjs; } — locally: node scripts/serve-substrate.mjs</mime>
+    <check>node --check does not know the extension; check it as .js (see nGn/PERIPHERY.md).</check>
+  </extension>
+  <migration target="none" status="prototype">
+    <how>Stays JS; the WebGL lane is visual by definition and carries no private or financial surface.</how>
+    <why>nGn substrate renderer — visual prototyping lane.</why>
+  </migration>
+</doc>

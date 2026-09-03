@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc for="engine/ngn/platonic-lattice.js">
+  <!-- DeltaVerse migration record. Preference: .js = pure Node prototyping; .ts/.tsx = production
+       (private/financial data). -->
+  <lane>prototype</lane>
+  <kind>ngn-render-core</kind>
+  <github sha="ab1f82073a9edf5e957cb519815a87b79c715e05"/><!-- content-addressed blob sha (stable across commits) -->
+  <migration target="none" status="prototype">
+    <how>Stays JS; promote to .ts only if it begins handling private/financial data.</how>
+    <why>nGn substrate expression — visual prototyping lane.</why>
+  </migration>
+</doc>

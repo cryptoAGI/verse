@@ -1,0 +1,147 @@
+{
+ "doc": "voices",
+ "voice": "jaimla",
+ "voiceName": "Jaimla",
+ "derivedFrom": "neural x0.96 rate, x1.00 pitch",
+ "engine": "piper en_GB-jenny_dioco-medium -> opusenc 24kbps mono",
+ "engineNote": "a derivation of the reference, not a different engine: length-scale 1.0417 for rate, 22050 Hz declared for pitch",
+ "model": "en_GB-jenny_dioco-medium.onnx",
+ "modelNote": "the mindX JAIMLA, rendered with mindX's own parameters",
+ "delta": {
+  "rate": 0.96,
+  "pitch": 1.0
+ },
+ "sentenceSilence": 0.271,
+ "clonedFrom": "mindX docspeech_voices.json",
+ "lengthScale": 1.041667,
+ "sampleRate": 22050,
+ "generated": "2026-09-03T01:43:42.000Z",
+ "blocks": 28,
+ "seconds": 331.301,
+ "bytes": 1036268,
+ "parts": [
+  {
+   "n": 1,
+   "file": "part-01.opus",
+   "url": "/audio/voices/jaimla/part-01.opus",
+   "seconds": 331.301,
+   "bytes": 1036268,
+   "from": 0,
+   "to": 27,
+   "marks": [
+    {
+     "block": 0,
+     "at": 0.0
+    },
+    {
+     "block": 1,
+     "at": 1.186
+    },
+    {
+     "block": 2,
+     "at": 4.044
+    },
+    {
+     "block": 3,
+     "at": 4.939
+    },
+    {
+     "block": 4,
+     "at": 13.107
+    },
+    {
+     "block": 5,
+     "at": 20.771
+    },
+    {
+     "block": 6,
+     "at": 33.157
+    },
+    {
+     "block": 7,
+     "at": 34.877
+    },
+    {
+     "block": 8,
+     "at": 46.752
+    },
+    {
+     "block": 9,
+     "at": 64.528
+    },
+    {
+     "block": 10,
+     "at": 77.955
+    },
+    {
+     "block": 11,
+     "at": 80.894
+    },
+    {
+     "block": 12,
+     "at": 82.033
+    },
+    {
+     "block": 13,
+     "at": 90.967
+    },
+    {
+     "block": 14,
+     "at": 93.082
+    },
+    {
+     "block": 15,
+     "at": 114.059
+    },
+    {
+     "block": 16,
+     "at": 148.144
+    },
+    {
+     "block": 17,
+     "at": 169.384
+    },
+    {
+     "block": 18,
+     "at": 170.361
+    },
+    {
+     "block": 19,
+     "at": 182.941
+    },
+    {
+     "block": 20,
+     "at": 212.505
+    },
+    {
+     "block": 21,
+     "at": 228.683
+    },
+    {
+     "block": 22,
+     "at": 238.229
+    },
+    {
+     "block": 23,
+     "at": 239.147
+    },
+    {
+     "block": 24,
+     "at": 262.675
+    },
+    {
+     "block": 25,
+     "at": 297.135
+    },
+    {
+     "block": 26,
+     "at": 298.008
+    },
+    {
+     "block": 27,
+     "at": 309.886
+    }
+   ]
+  }
+ ]
+}

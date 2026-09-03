@@ -1,0 +1,510 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>look &amp; listen — DeltaVerse</title>
+<meta name="description" content="DeltaVerse look and listen — the market as a substrate you move through, and a voice that reads it. A fluid dynamic between participants and AI.">
+<style>
+:root{
+  --bg0:#000; --bg1:#080a16; --txt:#fff;
+  --muted:rgba(255,255,255,.72); --quiet:rgba(255,255,255,.38);
+  --cy:34,211,238; --vi:157,78,221; --am:255,176,84;
+  --up:86,211,100; --dn:248,81,73;
+  --phi:1.6180339887; --pi:3.1415926536;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% 0%,var(--bg1) 0%,var(--bg0) 62%);
+  color:var(--txt);font-family:var(--sans);overflow:hidden}
+canvas#look{position:fixed;inset:0;width:100%;height:100%;z-index:0;cursor:crosshair}
+header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;align-items:baseline;gap:14px;
+  padding:14px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--quiet)}
+header b{color:rgb(var(--cy));font-weight:700}
+header .sp{flex:1}
+button.act{font-family:var(--mono);font-size:11px;letter-spacing:.14em;padding:7px 13px;cursor:pointer;
+  color:var(--muted);border:1px solid rgba(255,255,255,.16);border-radius:7px;background:rgba(255,255,255,.03);
+  transition:.16s}
+button.act:hover{color:#fff;border-color:rgba(var(--cy),.7);background:rgba(var(--cy),.10)}
+button.act.on{color:rgb(var(--am));border-color:rgba(var(--am),.6);background:rgba(var(--am),.10)}
+button.act[disabled]{opacity:.4;cursor:not-allowed}
+/* the readout: everything the field has measured about YOUR motion */
+#hud{position:fixed;left:18px;bottom:16px;z-index:3;font-family:var(--mono);font-size:10.5px;
+  line-height:1.75;color:var(--quiet);pointer-events:none}
+#hud b{color:rgb(var(--cy))} #hud i{font-style:normal;color:rgb(var(--am))}
+#card{position:fixed;z-index:4;display:none;min-width:216px;max-width:320px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.15);background:rgba(4,7,14,.97);backdrop-filter:blur(12px);
+  box-shadow:0 16px 46px rgba(0,0,0,.75);font-family:var(--mono)}
+#card.on{display:block}
+#card .h{padding:9px 11px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;
+  justify-content:space-between;align-items:baseline;gap:10px}
+#card .sym{font-size:15px;font-weight:700;letter-spacing:.06em}
+#card .d{font-size:12px;font-weight:700}
+#card .b{padding:9px 11px;display:flex;flex-direction:column;gap:5px;font-size:11px}
+#card .r{display:flex;justify-content:space-between;gap:12px}
+#card .r span:first-child{color:var(--quiet)}
+#card .m{display:flex;gap:5px;padding:9px 11px;border-top:1px solid rgba(255,255,255,.12)}
+#card .m button{flex:1;font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:6px;cursor:pointer;
+  color:var(--muted);background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:5px}
+#card .m button:hover{color:#fff;border-color:rgba(var(--cy),.7)}
+#menu,#self{position:fixed;top:52px;right:18px;z-index:5;display:none;width:288px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.15);background:rgba(4,7,14,.975);backdrop-filter:blur(14px);
+  box-shadow:0 18px 50px rgba(0,0,0,.78);font-family:var(--mono);font-size:11px}
+#menu.on,#self.on{display:block}
+#menu .sec{padding:9px 11px;border-bottom:1px solid rgba(255,255,255,.09)}
+#menu .sec:last-child{border-bottom:0}
+#menu .lab{font-size:9px;letter-spacing:.2em;color:rgb(var(--cy));margin-bottom:7px}
+#menu .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0}
+#menu .row span{color:var(--quiet)}
+#menu select{font-family:var(--mono);font-size:10.5px;padding:4px 6px;min-width:142px;
+  color:var(--txt);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:5px}
+#menu select:disabled{opacity:.4}
+#menu .links{display:flex;flex-wrap:wrap;gap:5px}
+#menu .links a{font-size:10px;letter-spacing:.1em;text-decoration:none;padding:5px 9px;border-radius:5px;
+  color:var(--muted);border:1px solid rgba(255,255,255,.16)}
+#menu .links a:hover{color:#fff;border-color:rgba(var(--cy),.7)}
+#menu .links a[aria-disabled="true"]{opacity:.35;pointer-events:none}
+#self .sh{padding:9px 11px;border-bottom:1px solid rgba(255,255,255,.1);font-size:9px;
+  letter-spacing:.18em;color:rgb(var(--am))}
+#self .cap{display:flex;align-items:baseline;gap:8px;padding:5px 11px}
+#self .cap b{min-width:74px;font-weight:600}
+#self .cap i{font-style:normal;min-width:56px;font-size:10px}
+#self .cap span{color:var(--quiet);font-size:10px;flex:1}
+#self .sf{padding:8px 11px;border-top:1px solid rgba(255,255,255,.1);color:var(--quiet);font-size:9.5px;line-height:1.6}
+.live{color:rgb(var(--up))} .gone{color:rgb(var(--dn))} .idle{color:var(--quiet)}
+#tip{position:fixed;z-index:4;display:none;padding:4px 8px;border-radius:5px;pointer-events:none;
+  border:1px solid rgba(255,255,255,.15);background:rgba(4,7,14,.95);font-family:var(--mono);font-size:10.5px}
+#tip.on{display:block}
+</style>
+
+<canvas id="look"></canvas>
+
+<header>
+  <b>DELTAVERSE</b><span>LOOK &amp; LISTEN</span>
+  <span class="sp"></span>
+  <button class="act" id="btn-listen">&#9654; LISTEN</button>
+  <button class="act" id="btn-depth">DEPTH</button>
+  <button class="act" id="btn-menu">MENU</button>
+  <button class="act" id="btn-self">SELF</button>
+</header>
+
+<!-- THE MENU. Every control here is bound to a capability that was PROBED at
+     load; anything unreachable is disabled and carries the reason, rather than
+     offering an action that will fail when pressed. -->
+<div id="menu">
+  <div class="sec">
+    <div class="lab">FIELD</div>
+    <div class="row"><span>assets</span>
+      <select id="m-count"><option>8</option><option selected>15</option><option>25</option><option>40</option></select></div>
+    <div class="row"><span>layout</span>
+      <select id="m-layout"><option value="rank">ring by rank</option>
+        <option value="move">cluster by 24h move</option>
+        <option value="cap">spiral by market cap</option></select></div>
+    <div class="row"><span>links</span>
+      <select id="m-links"><option value="depth">by depth</option>
+        <option value="screen">by distance</option><option value="off">off</option></select></div>
+  </div>
+  <div class="sec">
+    <div class="lab">VOICE</div>
+    <div class="row"><span>persona</span><select id="m-persona"></select></div>
+    <div class="row"><span>preset</span><select id="m-voice"></select></div>
+    <div class="row"><span>reads</span>
+      <select id="m-reads"><option value="market">the market</option>
+        <option value="opened">whatever you open</option>
+        <option value="hover">whatever you touch</option></select></div>
+  </div>
+  <div class="sec">
+    <div class="lab">GO</div>
+    <div class="links" id="m-links-out"></div>
+  </div>
+</div>
+
+<!-- SELF. What this page can do RIGHT NOW, asked rather than assumed. -->
+<div id="self">
+  <div class="sh">SELF &mdash; probed at load, not asserted</div>
+  <div id="self-body"></div>
+  <div class="sf" id="self-foot"></div>
+</div>
+
+<div id="tip"></div>
+<div id="card">
+  <div class="h"><span class="sym" id="c-sym">—</span><span class="d" id="c-d">—</span></div>
+  <div class="b" id="c-body"></div>
+  <div class="m">
+    <button id="c-listen">&#9654; SPEAK</button>
+    <button id="c-close">CLOSE</button>
+  </div>
+</div>
+
+<div id="hud">&nbsp;</div>
+<audio id="voice" preload="none"></audio>
+
+<script>
+/* ─────────────────────────────────────────────────────────────────────────────
+   LOOK AND LISTEN, AS DATA.
+   Two rules, and neither is decoration:
+     LOOK    every particle IS an asset from /cmc/quotes — radius from market
+             cap, colour from the 24h move, depth from rank. Nothing here is
+             invented to look busy.
+     LISTEN  the voice says what the field is showing, through /voicey, which
+             DeltaVerse already proxies to voaice. Free text is capped at 240
+             characters upstream, so the sentence is BUILT to fit rather than
+             truncated after the fact.
+
+   DEPTH FROM TRIANGULATION.
+   The participant's motion is the baseline. Move, and a near particle shifts
+   more across the glass than a far one — that is parallax, and it is the oldest
+   depth cue there is. The page does not merely *apply* parallax for effect: it
+   RECOVERS the depth back out of the disparity it just produced,
+       z_recovered = k * baseline / disparity,
+   and prints the recovered value beside the true one. If the two disagree, the
+   depth on screen is a lie, and you can see that it is not.
+   ───────────────────────────────────────────────────────────────────────────── */
+(function(){
+  var POOL = ('BTC,ETH,SOL,BNB,XRP,ADA,DOGE,AVAX,LINK,DOT,MATIC,LTC,ATOM,UNI,ARB,'+
+              'NEAR,OP,INJ,AAVE,MKR,FIL,ALGO,XLM,HBAR,VET,GRT,SAND,MANA,AXS,EGLD,'+
+              'RUNE,FTM,THETA,XTZ,EOS,CHZ,CRV,SNX,COMP,ZEC').split(',');
+  var COUNT = 15, LAYOUT = 'rank', LINKMODE = 'depth', READS = 'market';
+  var PERSONA = 'savante';            // the voice that reads the field
+  var PRESET = '';                    // M1..F5, or empty for the engine default
+  var FREE_TEXT_MAX = 240;            // voaice's own cap; build to fit, do not truncate
+  var cv=document.getElementById('look'), c=cv.getContext('2d'), W,H;
+  var nodes=[], hover=-1, open=-1, showDepth=false, speaking=false;
+  var P={x:-1e4,y:-1e4,here:false,px:0,py:0,vx:0,vy:0,seen:0};
+  var K=1.0;                          // parallax gain; the constant in the recovery
+  var recovered={n:0,err:0};
+
+  function rs(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+  addEventListener('resize',rs); rs();
+
+  var fmt=function(x,d){ if(x==null||!isFinite(x))return '—';
+    var a=Math.abs(x);
+    if(a>=1e12)return (x/1e12).toFixed(2)+'T'; if(a>=1e9)return (x/1e9).toFixed(2)+'B';
+    if(a>=1e6)return (x/1e6).toFixed(2)+'M'; if(a>=1e3)return (x/1e3).toFixed(2)+'k';
+    return x.toFixed(d==null?2:d); };
+  var esc=function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(ch){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); };
+
+  /* ── LOOK: the field is the market ── */
+  function symbols(){ return POOL.slice(0, Math.max(4, Math.min(COUNT, POOL.length))).join(','); }
+  function load(){
+    return fetch('/cmc/quotes?symbol='+encodeURIComponent(symbols()),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){
+        var d=j.data||{}, arr=[];
+        Object.keys(d).forEach(function(k){
+          var v=d[k], q=(v.quote||{}).USD||{};
+          if(q.price==null) return;
+          arr.push({sym:v.symbol, name:v.name, rank:v.cmc_rank||99,
+                    price:q.price, d1:q.percent_change_1h, d24:q.percent_change_24h,
+                    d7:q.percent_change_7d, mcap:q.market_cap, vol:q.volume_24h,
+                    dom:q.market_cap_dominance});
+        });
+        arr.sort(function(a,b){ return (a.rank||99)-(b.rank||99); });
+        var mx=Math.max.apply(null,arr.map(function(a){return a.mcap||0;}))||1;
+        nodes=arr.map(function(a,i){
+          return {d:a,
+            // TRUE depth: rank. Rank one is nearest; the tail recedes.
+            z: 0.35 + 0.65*Math.min(1,(a.rank-1)/24),
+            bx:0, by:0, x:0, y:0, lx:null,
+            r: 3 + 13*Math.sqrt((a.mcap||0)/mx) };
+        });
+        relayout(); hud();
+        return arr.length;
+      });
+  }
+
+  /* ── LAYOUT: three honest arrangements of the same field ── */
+  function relayout(){
+    var ring=Math.min(W,H)/(2*1.6180339887), n=nodes.length||1;
+    var caps=nodes.map(function(x){return x.d.mcap||0;});
+    var mx=Math.max.apply(null,caps)||1;
+    nodes.forEach(function(nd,i){
+      if(LAYOUT==='move'){
+        // cluster by the 24h move: gainers right, losers left, magnitude vertical
+        var m=Math.max(-15,Math.min(15,nd.d.d24||0));
+        nd.bx = W/2 + (m/15)*ring*1.15;
+        nd.by = H/2 + (i/n-0.5)*ring*1.5;
+      } else if(LAYOUT==='cap'){
+        // spiral by market cap, golden-angle so nothing shadows anything
+        var t=i*2.39996, rr=ring*(0.25+0.85*(1-Math.sqrt((nd.d.mcap||0)/mx)));
+        nd.bx = W/2 + Math.cos(t)*rr; nd.by = H/2 + Math.sin(t)*rr;
+      } else {
+        var ang=(i/n)*Math.PI*2;
+        nd.bx = W/2 + Math.cos(ang)*ring*(0.45+0.55*((i*37%100)/100));
+        nd.by = H/2 + Math.sin(ang)*ring*(0.45+0.55*((i*61%100)/100));
+      }
+      nd.lx=null;
+    });
+  }
+  function reload(){ load().then(hud).catch(function(){}); }
+
+  /* ── depth recovered from the participant's own motion ── */
+  function project(){
+    var bx=(P.x-W/2), by=(P.y-H/2);
+    var sumErr=0, n=0;
+    for(var i=0;i<nodes.length;i++){
+      var nd=nodes[i];
+      var prev = nd.x;
+      // parallax: near (small z) shifts MORE
+      nd.x = nd.bx + bx*K*(1/nd.z-1)*0.16;
+      nd.y = nd.by + by*K*(1/nd.z-1)*0.16;
+      if(nd.lx!=null && P.here){
+        var disparity = nd.x-nd.lx, baseline = P.x-P.px;
+        if(Math.abs(baseline)>1.2 && Math.abs(disparity)>1e-6){
+          // invert the projection: z = 1 / (1 + disparity/(baseline*K*0.16))
+          var zr = 1/(1 + (disparity/(baseline*K*0.16)));
+          if(isFinite(zr)&&zr>0){ sumErr += Math.abs(zr-nd.z); n++; }
+        }
+      }
+      nd.lx = nd.x;
+    }
+    if(n){ recovered={n:n, err:sumErr/n}; }
+  }
+
+  function hud(){
+    var el=document.getElementById('hud');
+    var spd=Math.round(Math.hypot(P.vx,P.vy));
+    el.innerHTML =
+      '<b>'+nodes.length+'</b> assets &middot; radius = market cap &middot; colour = 24h &middot; depth = rank<br>'+
+      'your motion: <i>'+spd+'</i> px/frame baseline'+
+      (recovered.n ? ' &middot; depth recovered from <b>'+recovered.n+'</b> particles, mean error <i>'+
+        recovered.err.toFixed(4)+'</i>' : ' &middot; move to triangulate depth')+
+      '<br>hover a particle to name it &middot; click to open it &middot; SPEAK reads it aloud';
+  }
+
+  /* ── LISTEN: /voicey, built to fit the 240-char cap ── */
+  function say(text){
+    text = String(text).replace(/\s+/g,' ').trim();
+    if(text.length>FREE_TEXT_MAX) text = text.slice(0,FREE_TEXT_MAX-1).replace(/[ ,.;]+\S*$/,'')+'.';
+    var a=document.getElementById('voice');
+    var b=document.getElementById('btn-listen');
+    b.classList.add('on'); b.textContent='■ SPEAKING';
+    a.src='/voicey?persona='+encodeURIComponent(PERSONA)+'&text='+encodeURIComponent(text)
+          +(PRESET?('&voice='+encodeURIComponent(PRESET)):'');
+    a.play().catch(function(){});
+    a.onended=a.onerror=function(){ b.classList.remove('on'); b.textContent='▶ LISTEN'; };
+  }
+  function marketSentence(){
+    if(!nodes.length) return 'The field is empty. No quotes arrived.';
+    var up=nodes.filter(function(n){return (n.d.d24||0)>0;}).length;
+    var top=nodes[0].d, best=nodes.slice().sort(function(a,b){return (b.d.d24||0)-(a.d.d24||0);})[0].d;
+    return top.name+' is at '+fmt(top.price)+' dollars, '+(top.d24||0).toFixed(1)+' percent over the day. '+
+           up+' of '+nodes.length+' assets are up. '+best.name+' leads at '+
+           (best.d24||0).toFixed(1)+' percent.';
+  }
+  function assetSentence(n){
+    var d=n.d;
+    return d.name+', rank '+d.rank+'. '+fmt(d.price)+' dollars, '+(d.d24||0).toFixed(1)+
+           ' percent over the day and '+(d.d7||0).toFixed(1)+' over the week. Market cap '+fmt(d.mcap)+'.';
+  }
+
+  /* ── interaction: move, gesture, open ── */
+  addEventListener('pointermove',function(e){
+    P.px=P.x; P.py=P.y;
+    P.x=e.clientX; P.y=e.clientY; P.here=true;
+    P.vx=P.x-P.px; P.vy=P.y-P.py;
+    var h=hit(P.x,P.y);
+    if(h!==hover){ hover=h; paintTip(); } else if(h>=0) paintTip();
+  },{passive:true});
+  addEventListener('pointerleave',function(){P.here=false;hover=-1;paintTip();},{passive:true});
+
+  function hit(x,y){ var best=-1,bd=1e9;
+    for(var i=0;i<nodes.length;i++){ var nd=nodes[i];
+      var d2=(nd.x-x)*(nd.x-x)+(nd.y-y)*(nd.y-y), rr=(nd.r+9)*(nd.r+9);
+      if(d2<rr&&d2<bd){bd=d2;best=i;} } return best; }
+
+  function paintTip(){
+    var t=document.getElementById('tip');
+    if(hover<0){ t.className=''; return; }
+    var n=nodes[hover];
+    t.innerHTML='<b>'+esc(n.d.sym)+'</b> '+fmt(n.d.price)+' &middot; '+
+      (n.d.d24>=0?'+':'')+(n.d.d24||0).toFixed(2)+'%';
+    t.style.left=Math.min(innerWidth-t.offsetWidth-8,n.x+14)+'px';
+    t.style.top=Math.max(6,n.y-32)+'px'; t.className='on';
+  }
+
+  cv.addEventListener('click',function(e){
+    var h=hit(e.clientX,e.clientY); if(h<0){ closeCard(); return; }
+    open=h; var n=nodes[h], d=n.d, card=document.getElementById('card');
+    document.getElementById('c-sym').textContent=d.sym;
+    var dd=document.getElementById('c-d');
+    dd.textContent=(d.d24>=0?'+':'')+(d.d24||0).toFixed(2)+'%';
+    dd.style.color=(d.d24>=0)?'rgb(var(--up))':'rgb(var(--dn))';
+    var rows=[['name',d.name],['rank','#'+d.rank],['price','$'+fmt(d.price)],
+              ['1h',(d.d1||0).toFixed(2)+'%'],['7d',(d.d7||0).toFixed(2)+'%'],
+              ['market cap','$'+fmt(d.mcap)],['volume 24h','$'+fmt(d.vol)],
+              ['dominance',(d.dom||0).toFixed(2)+'%'],
+              ['depth (rank)',n.z.toFixed(3)]];
+    document.getElementById('c-body').innerHTML=rows.map(function(r){
+      return '<div class="r"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'; }).join('');
+    card.classList.add('on');
+    card.style.left=Math.max(8,Math.min(innerWidth-card.offsetWidth-8,n.x+18))+'px';
+    card.style.top =Math.max(8,Math.min(innerHeight-card.offsetHeight-8,n.y-24))+'px';
+  });
+  function closeCard(){ open=-1; document.getElementById('card').classList.remove('on'); }
+  document.getElementById('c-close').onclick=closeCard;
+  document.getElementById('c-listen').onclick=function(){ if(open>=0) say(assetSentence(nodes[open])); };
+  document.getElementById('btn-listen').onclick=function(){
+    if(READS==='opened' && open>=0) return say(assetSentence(nodes[open]));
+    if(READS==='hover'  && hover>=0) return say(assetSentence(nodes[hover]));
+    say(marketSentence());
+  };
+  document.getElementById('btn-depth').onclick=function(){ showDepth=!showDepth; this.classList.toggle('on',showDepth); };
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     MENU SELF-AWARENESS.
+
+     The menu does not assume what it can do. At load it PROBES every capability
+     it offers, and a control whose capability did not answer is disabled with
+     the reason attached — because an option that fails when pressed is worse
+     than an option that is visibly unavailable.
+
+     This is not hypothetical on this host. /pricepoints is proxied in the
+     vhost and answers 404: it is wired but dead. A menu built from the vhost
+     would offer it; a menu built from a probe does not.
+     ───────────────────────────────────────────────────────────────────────── */
+  var CAPS = {
+    quotes:  {label:'QUOTES',  need:'/cmc/health',     state:'…', why:'', drives:'the field itself'},
+    voice:   {label:'VOICE',   need:'/voicey/health',  state:'…', why:'', drives:'LISTEN and SPEAK'},
+    cast:    {label:'CAST',    need:'/voicey/voices',  state:'…', why:'', drives:'persona and preset'},
+    prices:  {label:'PRICES',  need:'/pricepoints',    state:'…', why:'', drives:'nothing yet'},
+    chains:  {label:'ALLCHAIN',need:'/allchain.html',  state:'…', why:'', drives:'a link'},
+    cmcap:   {label:'CHAINMCAP',need:'/chainmarketcap.html',state:'…',why:'',drives:'a link'},
+    ollywoo: {label:'OLLYWOO', need:'/ollywoo.html',   state:'…', why:'', drives:'a link'},
+    map:     {label:'MAP',     need:'/map',            state:'…', why:'', drives:'a link'}
+  };
+  function probe(k){
+    var c=CAPS[k];
+    return fetch(c.need,{method:'GET',cache:'no-store'})
+      .then(function(r){
+        c.code=r.status;
+        if(r.ok){ c.state='live'; c.why='answered '+r.status; }
+        else { c.state='gone'; c.why='answered '+r.status+
+               (r.status===404?' — proxied but not serving':''); }
+      })
+      .catch(function(e){ c.state='gone'; c.why='unreachable: '+(e.message||e); });
+  }
+  function renderSelf(){
+    var b=document.getElementById('self-body'); if(!b) return;
+    b.innerHTML=Object.keys(CAPS).map(function(k){
+      var c=CAPS[k], cls=c.state==='live'?'live':(c.state==='gone'?'gone':'idle');
+      return '<div class="cap"><b>'+esc(c.label)+'</b><i class="'+cls+'">'+esc(c.state)+
+             '</i><span>'+esc(c.why||c.drives)+'</span></div>';
+    }).join('');
+    var live=Object.keys(CAPS).filter(function(k){return CAPS[k].state==='live';}).length;
+    var tot=Object.keys(CAPS).length;
+    document.getElementById('self-foot').innerHTML=
+      '<b>'+live+'</b> of '+tot+' capabilities answered. Anything not live is disabled in the '+
+      'menu with its reason, rather than offered and failing on the press.';
+  }
+  function applyCaps(){
+    // the menu binds to the probe, not to hope
+    var voiceOk=CAPS.voice.state==='live', castOk=CAPS.cast.state==='live';
+    ['m-persona','m-voice','m-reads'].forEach(function(id){
+      var el=document.getElementById(id); if(!el)return;
+      el.disabled=!(voiceOk&&castOk);
+      el.title=el.disabled?('voice unavailable — '+(CAPS.voice.why||CAPS.cast.why)):'';
+    });
+    var lb=document.getElementById('btn-listen');
+    lb.disabled=!voiceOk; lb.title=voiceOk?'':'voice unavailable — '+CAPS.voice.why;
+    var cl=document.getElementById('c-listen'); if(cl){ cl.disabled=!voiceOk; }
+    ['m-count','m-layout','m-links'].forEach(function(id){
+      var el=document.getElementById(id); if(!el)return;
+      el.disabled=CAPS.quotes.state!=='live';
+    });
+    // the GO links are built from what actually answered
+    var out=document.getElementById('m-links-out');
+    var want=[['chains','/allchain.html','ALLCHAIN'],['cmcap','/chainmarketcap.html','CHAINMARKETCAP'],
+              ['ollywoo','/ollywoo.html','OLLYWOO'],['map','/map','MAP'],['prices','/pricepoints','PRICEPOINTS']];
+    out.innerHTML=want.map(function(w){
+      var c=CAPS[w[0]], ok=c.state==='live';
+      return '<a href="'+w[1]+'"'+(ok?'':' aria-disabled="true"')+' title="'+esc(ok?w[1]:(c.why||'unavailable'))+
+             '">'+esc(w[2])+'</a>';
+    }).join('');
+  }
+  function fillCast(){
+    return fetch('/voicey/voices',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      var per=document.getElementById('m-persona'), vo=document.getElementById('m-voice');
+      (j.cast||[]).forEach(function(c){
+        var o=document.createElement('option'); o.value=c.id; o.textContent=c.id; per.appendChild(o); });
+      if(per.querySelector('option[value="'+PERSONA+'"]')) per.value=PERSONA;
+      (j.voices||[]).forEach(function(v){
+        var o=document.createElement('option'); o.value=v; o.textContent=v; vo.appendChild(o); });
+      if(!j.voices||!j.voices.length){ var o=document.createElement('option');
+        o.textContent='(engine default)'; vo.appendChild(o); }
+    }).catch(function(){});
+  }
+
+  document.getElementById('btn-menu').onclick=function(){
+    var m=document.getElementById('menu'), sf=document.getElementById('self');
+    sf.classList.remove('on'); document.getElementById('btn-self').classList.remove('on');
+    m.classList.toggle('on'); this.classList.toggle('on',m.classList.contains('on'));
+  };
+  document.getElementById('btn-self').onclick=function(){
+    var sf=document.getElementById('self'), m=document.getElementById('menu');
+    m.classList.remove('on'); document.getElementById('btn-menu').classList.remove('on');
+    renderSelf(); sf.classList.toggle('on'); this.classList.toggle('on',sf.classList.contains('on'));
+  };
+  document.getElementById('m-persona').onchange=function(){ PERSONA=this.value; };
+  document.getElementById('m-voice').onchange=function(){ PRESET=this.value; };
+  document.getElementById('m-reads').onchange=function(){ READS=this.value; };
+  document.getElementById('m-count').onchange=function(){ COUNT=parseInt(this.value,10)||15; reload(); };
+  document.getElementById('m-layout').onchange=function(){ LAYOUT=this.value; relayout(); };
+  document.getElementById('m-links').onchange=function(){ LINKMODE=this.value; };
+  addEventListener('keydown',function(e){ if(e.key==='Escape') closeCard(); });
+
+  /* ── the frame ── */
+  var last=0, hudTick=0;
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(document.hidden) return;
+    if(t-last<33) return; last=t;
+    if(P.here) P.seen=Math.min(1,P.seen+0.005); else P.seen=Math.max(0,P.seen-0.01);
+    project();
+    c.fillStyle='rgba(0,0,0,.22)'; c.fillRect(0,0,W,H);
+    // links: nearness in DEPTH, not just on screen — assets of like rank belong together
+    for(var i=0;i<nodes.length;i++){
+      for(var j=i+1;j<nodes.length;j++){
+        var a=nodes[i], b=nodes[j];
+        if(LINKMODE==='off') continue;
+        if(LINKMODE==='depth' && Math.abs(a.z-b.z)>0.12) continue;
+        var dx=a.x-b.x, dy=a.y-b.y, d2=dx*dx+dy*dy;
+        if(d2>44000) continue;
+        c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y);
+        c.strokeStyle='rgba(34,211,238,'+((1-d2/44000)*0.12*(1+P.seen))+')';
+        c.lineWidth=.6; c.stroke();
+      }
+    }
+    for(var k2=0;k2<nodes.length;k2++){
+      var n=nodes[k2], up=(n.d.d24||0)>=0;
+      var col= up ? '86,211,100' : '248,81,73';
+      var on=(k2===hover||k2===open);
+      var scale=1/n.z;                       // near draws larger: the same depth, honestly
+      var r=n.r*(0.6+0.5*scale)*(on?1.5:1);
+      c.beginPath(); c.arc(n.x,n.y,r,0,6.283);
+      c.fillStyle='rgba('+col+','+(0.30+0.45*(1-n.z))+')'; c.fill();
+      c.beginPath(); c.arc(n.x,n.y,r,0,6.283);
+      c.strokeStyle='rgba('+col+',.85)'; c.lineWidth=on?1.6:.9; c.stroke();
+      if(on){ c.beginPath(); c.arc(n.x,n.y,r+7,0,6.283);
+        c.strokeStyle='rgba(34,211,238,.5)'; c.lineWidth=.9; c.stroke(); }
+      if(showDepth||on){
+        c.font='10px ui-monospace,monospace'; c.fillStyle='rgba(255,255,255,.72)';
+        c.fillText(n.d.sym+(showDepth?('  z'+n.z.toFixed(2)):''), n.x+r+6, n.y+3);
+      }
+    }
+    if(P.here){
+      var pr=3+Math.sin(t*.004)*.9;
+      c.beginPath(); c.arc(P.x,P.y,pr,0,6.283); c.fillStyle='rgba(255,255,255,'+(.45+.4*P.seen)+')'; c.fill();
+      c.beginPath(); c.arc(P.x,P.y,pr+8+3*P.seen,0,6.283);
+      c.strokeStyle='rgba(255,255,255,'+(.10+.18*P.seen)+')'; c.lineWidth=.8; c.stroke();
+    }
+    if(t-hudTick>500){ hudTick=t; hud(); }
+  }
+  requestAnimationFrame(frame);
+
+  load().then(function(n){ hud(); })
+        .catch(function(e){ document.getElementById('hud').textContent='quotes unavailable: '+e.message;
+                            document.getElementById('btn-listen').disabled=true; });
+})();
+</script>

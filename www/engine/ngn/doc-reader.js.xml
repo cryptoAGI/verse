@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc for="engine/ngn/doc-reader.js">
+  <lane>prototype</lane>
+  <kind>ngn-render-core</kind>
+  <github sha="54b5b15a72db11f4cbf4f2c4ec018f69b20e601a"/>
+  <migration target="none" status="prototype">
+    <how>Stays JS; promote to .ts only if it begins handling private/financial data.</how>
+    <why>nGn substrate expression — visual prototyping lane.</why>
+  </migration>
+</doc>
