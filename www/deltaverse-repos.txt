@@ -2,7 +2,7 @@ DELTAVERSE — REPOSITORY MAP
 the whole constellation, not one account of it
 captured 2026-09-02 from the GitHub API
 
-104 accounts and organisations · 5117 repositories · 341 built · 4776 drawn from
+103 accounts and organisations · 5117 repositories · 341 built · 4776 drawn from
 
 ORIGINALS are the project’s own work. FORKS are kept rather than hidden: the fork list is
 itself a statement of what the DeltaVerse is assembled out of — 3D engines, web3 SDKs, agent
@@ -123,7 +123,6 @@ INDEX — by repositories built
   MYSTICALPYTHIA                        1 built     0 forked     1 total
   javascriptit                          0 built   346 forked   346 total
   mbGLMR                                0 built     0 forked     0 total
-  S-M-A-I-R-T                           0 built     0 forked     0 total
 
   1 account(s) in docs/links.md did not resolve at capture:
       deltav-deltavthrust — no such account (renamed or removed)
@@ -4288,12 +4287,6 @@ github.com/mbGLMR · 0 repositories · 0 built · 0 drawn from
 
 
 ==============================================================================
-S-M-A-I-R-T
-github.com/S-M-A-I-R-T · 0 repositories · 0 built · 0 drawn from
-==============================================================================
-
-
-==============================================================================
-104 accounts · 5117 repositories · 341 built · 4776 drawn from · captured 2026-09-02
+103 accounts · 5117 repositories · 341 built · 4776 drawn from · captured 2026-09-02
 DeltaVerse — a fluid dynamic between participants and AI · https://deltaverse.pythai.net/
 ==============================================================================
